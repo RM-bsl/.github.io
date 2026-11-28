@@ -1425,8 +1425,8 @@
           <span class="progress-dot" aria-hidden="true"></span>
           <span id="progressText">0 / 6 geöffnet</span>
         </div>
-        <button type="button" class="sort-launch-btn" id="openSortBtn" disabled aria-disabled="true" title="Wird aktiv, sobald alle 6 Kacheln geöffnet wurden und 45 Minuten vergangen sind">
-          <span id="openSortBtnText">🔒 Korrekturhilfe (45:00)</span>
+        <button type="button" class="sort-launch-btn" id="openSortBtn" disabled aria-disabled="true" title="Wird aktiv, sobald alle 6 Kacheln geöffnet wurden und 20 Minuten vergangen sind">
+          <span id="openSortBtnText">🔒 Korrekturhilfe (20:00)</span>
         </button>
         <button type="button" class="teacher-btn" id="teacherBtn">Lehrkraft</button>
         <button type="button" class="reset-btn" id="resetBtn" hidden>Zurücksetzen</button>
@@ -1661,7 +1661,7 @@
 
       const STORAGE_START_KEY = 'pug12_wirtschaftsmodelle_started_at_v1';
       const STORAGE_SORT_KEY = 'pug12_wirtschaftsmodelle_sort_v1';
-      const UNLOCK_DELAY_MS = 45 * 60 * 1000;
+      const UNLOCK_DELAY_MS = 20 * 60 * 1000;
       const TEACHER_CODE = '86';
 
       const DIMENSIONS = [
@@ -1975,10 +1975,10 @@
 
         if (!allClicked && remainingMs > 0) {
           openSortBtnText.textContent = '🔒 Korrekturhilfe (' + visited.size + '/6 · ' + formatRemaining(remainingMs) + ')';
-          openSortBtn.title = 'Öffne alle 6 Kacheln und warte insgesamt 45 Minuten ab App-Start';
+          openSortBtn.title = 'Öffne alle 6 Kacheln und warte insgesamt 20 Minuten ab App-Start';
         } else if (allClicked && remainingMs > 0) {
           openSortBtnText.textContent = '🔒 Korrekturhilfe (frei in ' + formatRemaining(remainingMs) + ')';
-          openSortBtn.title = 'Wird nach 45 Minuten automatisch freigeschaltet';
+          openSortBtn.title = 'Wird nach 20 Minuten automatisch freigeschaltet';
         } else {
           openSortBtnText.textContent = '🔒 Korrekturhilfe (noch ' + (TOPICS.length - visited.size) + ' Kacheln)';
           openSortBtn.title = 'Öffne zuerst alle 6 Kacheln';
