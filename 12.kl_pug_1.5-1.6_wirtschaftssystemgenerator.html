@@ -348,9 +348,36 @@
     .compare-accordion[open] .compare-accordion-label-open { display: none; }
     .compare-accordion:not([open]) .compare-accordion-label-close { display: none; }
 
+    .compare-intro-actor {
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid var(--ios-separator);
+      font-size: 0.8rem;
+      line-height: 1.44;
+      color: var(--ios-text-primary);
+    }
+
+    .compare-intro-actor strong {
+      color: var(--ios-blue-dark);
+    }
+
     .compare-accordion-body {
       padding: 0;
       border-top: 1px solid var(--ios-separator);
+    }
+
+    .compare-scroll-hint {
+      display: none;
+      padding: 7px 14px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--ios-text-secondary);
+      background: #F6F7FB;
+      border-bottom: 1px solid var(--ios-separator);
+    }
+
+    @media (max-width: 860px) {
+      .compare-scroll-hint { display: block; }
     }
 
     .compare-table-wrap {
@@ -362,18 +389,19 @@
 
     .compare-table {
       width: 100%;
-      min-width: 760px;
-      border-collapse: collapse;
-      font-size: 0.855rem;
-      line-height: 1.48;
+      min-width: 840px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+      line-height: 1.54;
     }
 
     .compare-table th,
     .compare-table td {
-      padding: 13px 14px;
+      padding: 14px 15px;
       text-align: left;
       vertical-align: top;
-      border-bottom: 1px solid var(--ios-separator);
+      border-bottom: 1px solid rgba(60, 60, 67, 0.14);
       border-right: 1px solid rgba(60, 60, 67, 0.08);
     }
 
@@ -386,12 +414,17 @@
       border-bottom: none;
     }
 
+    .compare-table tbody tr:hover td:not(.col-prop):not(.col-student) {
+      background: rgba(0, 122, 255, 0.03);
+    }
+
     .compare-table thead th {
-      background: var(--ios-surface-subtle);
+      background: #F2F3F8;
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--ios-text-primary);
       letter-spacing: -0.01em;
+      border-bottom: 2px solid rgba(60, 60, 67, 0.16);
     }
 
     .compare-table thead th .col-sub {
@@ -404,16 +437,35 @@
 
     .compare-table th.col-prop,
     .compare-table td.col-prop {
-      width: 16%;
-      background: #F9F9FC;
-      font-weight: 700;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      width: 165px;
+      min-width: 150px;
+      background: #F7F8FC;
+      font-weight: 800;
+      font-size: 0.83rem;
       color: var(--ios-text-primary);
+      border-right: 2px solid rgba(60, 60, 67, 0.12);
+    }
+
+    .compare-table thead th.col-prop {
+      z-index: 3;
+      background: #ECEEF5;
+    }
+
+    .ct-key {
+      display: block;
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--ios-text-primary);
+      margin-bottom: 4px;
     }
 
     .compare-table th.col-student {
-      background: linear-gradient(180deg, rgba(0, 122, 255, 0.13) 0%, rgba(0, 122, 255, 0.07) 100%);
+      background: linear-gradient(180deg, rgba(0, 122, 255, 0.15) 0%, rgba(0, 122, 255, 0.08) 100%);
       color: #004A99;
-      border-left: 2px solid rgba(0, 122, 255, 0.32);
+      border-left: 2px solid rgba(0, 122, 255, 0.34);
     }
 
     .compare-table td.col-student {
@@ -423,7 +475,353 @@
     }
 
     .compare-table tbody tr:nth-child(even) td:not(.col-prop):not(.col-student) {
-      background: rgba(242, 242, 247, 0.35);
+      background: #FAFAFD;
+    }
+
+    /* Separates Drop-down: Gründe für Prozentwerte */
+    .compare-reason-acc {
+      margin-top: 14px;
+    }
+
+    .reason-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px;
+      background: #FAFBFD;
+    }
+
+    .reason-card {
+      background: var(--ios-card-bg);
+      border: 1px solid var(--ios-separator);
+      border-radius: var(--ios-radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.83rem;
+      line-height: 1.46;
+    }
+
+    .reason-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--ios-separator);
+      padding-bottom: 7px;
+    }
+
+    .reason-card-head strong {
+      font-size: 0.86rem;
+      color: var(--ios-text-primary);
+    }
+
+    .reason-pct-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ios-blue-dark);
+      background: var(--ios-blue-tint);
+      padding: 2px 8px;
+      border-radius: var(--ios-radius-pill);
+      white-space: nowrap;
+    }
+
+    .reason-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reason-list li {
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.81rem;
+    }
+
+    .reason-list li.is-match {
+      background: rgba(52, 199, 89, 0.09);
+      color: #14532D;
+    }
+
+    .reason-list li.is-diff {
+      background: rgba(255, 149, 0, 0.11);
+      color: #7C2D12;
+    }
+
+    .reason-formula-note {
+      font-size: 0.75rem;
+      color: var(--ios-text-secondary);
+      padding-top: 4px;
+      border-top: 1px dashed var(--ios-separator);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 4. Bereich im Layer 3: Wohlstand & Zufriedenheit */
+    .wellbeing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .wellbeing-card {
+      background: var(--ios-surface-subtle);
+      border: 1.5px solid var(--ios-separator);
+      border-radius: var(--ios-radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wellbeing-card.is-student {
+      background: linear-gradient(155deg, #FFFFFF 0%, #EEF5FF 100%);
+      border-color: rgba(0, 122, 255, 0.36);
+      box-shadow: 0 6px 20px rgba(0, 122, 255, 0.1);
+    }
+
+    .wellbeing-card.is-top {
+      background: linear-gradient(155deg, #FFFFFF 0%, #EFFAF3 100%);
+      border-color: rgba(36, 138, 61, 0.36);
+    }
+
+    .wellbeing-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wellbeing-card-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ios-text-primary);
+      line-height: 1.25;
+    }
+
+    .wellbeing-card-sub {
+      font-size: 0.76rem;
+      color: var(--ios-text-secondary);
+      margin-top: 2px;
+    }
+
+    .wb-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wb-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ios-text-primary);
+    }
+
+    .wb-metric-val {
+      font-variant-numeric: tabular-nums;
+      color: var(--ios-blue-dark);
+    }
+
+    .wb-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(60, 60, 67, 0.12);
+      overflow: hidden;
+    }
+
+    .wb-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transform-origin: left center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wb-bar-fill.is-wealth { background: linear-gradient(90deg, #007AFF, #5856D6); }
+    .wb-bar-fill.is-happy  { background: linear-gradient(90deg, #248A3D, #34C759); }
+
+    .wellbeing-card p {
+      margin: 2px 0 0;
+      font-size: 0.83rem;
+      line-height: 1.48;
+      color: var(--ios-text-secondary);
+    }
+
+    .wellbeing-verdict {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.87rem;
+      line-height: 1.54;
+      color: var(--ios-text-primary);
+    }
+
+    .hist-block {
+      background: var(--ios-surface-subtle);
+      border: 1px solid var(--ios-separator);
+      border-radius: var(--ios-radius-lg);
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hist-block.is-ddr-crisis {
+      background: linear-gradient(155deg, #FFFDF8 0%, #FFF5EC 100%);
+      border-color: rgba(217, 119, 6, 0.3);
+    }
+
+    .hist-block.is-student-test {
+      background: linear-gradient(155deg, #FFFFFF 0%, #EFF6FF 100%);
+      border: 1.5px solid rgba(0, 122, 255, 0.32);
+    }
+
+    .hist-block h4 {
+      margin: 0;
+      font-size: 0.93rem;
+      font-weight: 800;
+      color: var(--ios-text-primary);
+    }
+
+    .hist-block p {
+      margin: 0;
+      color: var(--ios-text-secondary);
+    }
+
+    .hist-block strong {
+      color: var(--ios-text-primary);
+    }
+
+    .hist-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .hist-mini-card {
+      background: var(--ios-card-bg);
+      border: 1px solid var(--ios-separator);
+      border-radius: var(--ios-radius-md);
+      padding: 11px 13px;
+      font-size: 0.83rem;
+      line-height: 1.48;
+      color: var(--ios-text-secondary);
+    }
+
+    .hist-mini-card strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.84rem;
+      color: var(--ios-text-primary);
+    }
+
+    .hist-milestones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .hist-milestone {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(217, 119, 6, 0.24);
+      border-radius: var(--ios-radius-md);
+      padding: 11px 13px;
+      font-size: 0.83rem;
+      line-height: 1.48;
+      color: #4A3500;
+    }
+
+    .hist-milestone strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #9A3412;
+      font-size: 0.84rem;
+    }
+
+    .hist-bullet-list {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hist-bullet-list li {
+      position: relative;
+      padding: 9px 12px 9px 28px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(0, 122, 255, 0.16);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--ios-text-primary);
+    }
+
+    .hist-bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 15px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ios-blue);
+    }
+
+    .compare-section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .compare-section-acc {
+      border: 1px solid var(--ios-separator);
+      border-radius: var(--ios-radius-xl);
+      background: var(--ios-card-bg);
+      box-shadow: var(--ios-shadow-card);
+      overflow: hidden;
+    }
+
+    .compare-section-acc > summary {
+      padding: 17px 20px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FD 100%);
+      font-size: 0.98rem;
+      color: var(--ios-text-primary);
+    }
+
+    .compare-section-acc > summary:hover {
+      background: linear-gradient(180deg, #FAFCFF 0%, #EEF4FF 100%);
+    }
+
+    .compare-acc-pad {
+      padding: 18px 20px 20px;
+    }
+
+    .compare-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--ios-separator);
+    }
+
+    @media (max-width: 820px) {
+      .reason-grid, .wellbeing-grid, .hist-dual-grid, .hist-milestones { grid-template-columns: 1fr; }
+      .compare-acc-pad { padding: 14px; }
     }
 
     .compare-pill {
@@ -2487,6 +2885,137 @@
       .teacher-demo-grid { grid-template-columns: 1fr; }
     }
 
+    /* Schüler-Button & DSGVO-konformes Code-Modal (keine Gerätespeicherung) */
+    .ios-btn-code {
+      background: rgba(0, 122, 255, 0.1);
+      color: var(--ios-blue-dark);
+      border: 1px solid rgba(0, 122, 255, 0.25);
+    }
+
+    .ios-btn-code:hover {
+      background: rgba(0, 122, 255, 0.16);
+      opacity: 1;
+    }
+
+    .home-code-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--ios-card-bg);
+      border: 1px solid var(--ios-separator);
+      border-radius: var(--ios-radius-xl);
+      padding: 15px 20px;
+      box-shadow: var(--ios-shadow-card);
+    }
+
+    .home-code-strip p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ios-text-secondary);
+      line-height: 1.45;
+      max-width: 58ch;
+    }
+
+    .home-code-strip p strong {
+      color: var(--ios-text-primary);
+    }
+
+    .ios-modal-code {
+      max-width: 540px;
+      width: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .privacy-badge-box {
+      background: rgba(52, 199, 89, 0.09);
+      border: 1px solid rgba(36, 138, 61, 0.28);
+      border-radius: var(--ios-radius-md);
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      line-height: 1.46;
+      color: #14532D;
+    }
+
+    .code-sheet-section {
+      background: var(--ios-surface-subtle);
+      border: 1px solid var(--ios-separator);
+      border-radius: var(--ios-radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .code-sheet-section h4 {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ios-text-primary);
+    }
+
+    .code-sheet-section p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--ios-text-secondary);
+      line-height: 1.44;
+    }
+
+    .code-display {
+      width: 100%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 11px 12px;
+      border-radius: var(--ios-radius-md);
+      border: 1.5px dashed rgba(0, 122, 255, 0.35);
+      background: #FFFFFF;
+      color: #004A99;
+      word-break: break-all;
+      user-select: all;
+      text-align: center;
+    }
+
+    .code-display.is-empty {
+      border-color: var(--ios-separator);
+      color: var(--ios-text-secondary);
+      font-family: inherit;
+      font-weight: 500;
+      font-size: 0.82rem;
+      letter-spacing: 0;
+    }
+
+    .code-input-field {
+      width: 100%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: var(--ios-radius-md);
+      border: 1.5px solid var(--ios-separator);
+      background: #FFFFFF;
+      color: var(--ios-text-primary);
+      text-transform: uppercase;
+    }
+
+    .code-input-field:focus {
+      outline: none;
+      border-color: var(--ios-blue);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
+    }
+
+    .code-action-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     /* Motivierende 2D-Mikro-Animationen (ausschließlich GPU-kompositierte transform & opacity) */
     @keyframes pillPop {
       0%   { transform: scale(0.95); }
@@ -2780,6 +3309,7 @@
       <div class="header-actions">
         <button type="button" class="ios-btn" id="btnBackHome" style="display:none;">&larr; Startseite</button>
         <button type="button" class="ios-btn" id="btnOpenGuideTop" style="display:none;">Anleitung</button>
+        <button type="button" class="ios-btn ios-btn-code" id="btnSystemCode" title="Code für deine Einstellungen im Bereich 2 ausgeben oder wieder eingeben">&#128273; Für das neue Laden deines Wirtschaftssystems</button>
         <button type="button" class="ios-btn" id="btnReset" style="display:none;">Neu starten</button>
         <button type="button" class="ios-btn ios-btn-teacher" id="btnTeacherSolutions" style="display:none;">Lösungen</button>
         <button type="button" class="ios-btn ios-btn-teacher" id="btnTeacherToggle" title="Lehrkraft-Modus mit Mastercode">&#128274; Lehrkraft</button>
@@ -2865,6 +3395,11 @@
           <span class="portal-cta" id="tileCompareCta">Noch gesperrt</span>
         </button>
       </div>
+
+      <div class="home-code-strip" role="region" aria-label="Datenschutz und Wiederherstellungs-Code">
+        <p><strong>&#128274; Datenschutz (DSGVO &amp; TDDDG):</strong> Diese Lernapp speichert <em>nichts</em> auf diesem Gerät und nutzt keine Cookies. Möchtest du dein Wirtschaftssystem später weiterbearbeiten, erzeuge oder lade hier deinen anonymen System-Code.</p>
+        <button type="button" class="ios-btn ios-btn-code" id="btnSystemCodeHome">&#128273; Für das neue Laden deines Wirtschaftssystems</button>
+      </div>
     </section>
 
     <!-- ======================================================
@@ -2874,7 +3409,7 @@
       <div class="ios-card">
         <div class="module-kicker">&#128203; Bearbeitungsanweisung · So gehst du vor</div>
         <h2 class="module-title" id="guideHeading">Schritt-für-Schritt-Anleitung</h2>
-        <p class="module-desc" style="margin-bottom:0;">Arbeite die sechs kurzen Schritte einfach von oben nach unten durch – deine Eingaben werden automatisch im Browser gesichert.</p>
+        <p class="module-desc" style="margin-bottom:0;">Arbeite die sechs kurzen Schritte einfach von oben nach unten durch. Aus Datenschutzgründen wird nichts auf dem Gerät gespeichert – nutze jederzeit den Button „Für das neue Laden deines Wirtschaftssystems“, um dir deinen persönlichen Code zu sichern.</p>
 
         <div class="guide-steps">
           <div class="guide-step-item">
@@ -2952,41 +3487,71 @@
       </div>
 
       <div class="ios-card">
-        <div class="compare-head-bar">
+        <div class="compare-head-bar" style="margin-bottom:12px;">
           <div>
-            <div class="module-kicker">&#128202; Bereich 3 · System-Vergleich &amp; Deckungsgleichheit</div>
-            <h2 class="module-title" id="compareHeading">Die drei Vergleichsmodelle &amp; deine Wirtschaftsordnung</h2>
-            <p class="module-desc" style="margin-bottom:0;">Lies zuerst die kurze Einordnung der drei realen Vergleichsmodelle und klappe darunter per Klick die detaillierte Vergleichstabelle auf.</p>
+            <div class="module-kicker">&#128202; Bereich 3 · System-Vergleich &amp; Historische Einordnung</div>
+            <h2 class="module-title" id="compareHeading">System-Vergleich: Modelle, Prozent-Match &amp; Geschichte</h2>
+            <p class="module-desc" style="margin-bottom:0;">Klappe die vier Abschnitte unten Schritt für Schritt auf, um deine Wirtschaftsordnung mit Ludwig Erhard, Deutschland 2026 und der DDR zu vergleichen.</p>
           </div>
           <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="ios-btn" id="btnCompareBackGen">&larr; Zurück zum Generator</button>
             <button type="button" class="ios-btn ios-btn-primary" id="btnComparePrint">&#128424;&#65039; Vergleich drucken</button>
           </div>
         </div>
-
-        <div class="compare-intro-grid" aria-label="Kurze Einleitung zu den drei Vergleichsmodellen">
-          <article class="compare-intro-card">
-            <span class="compare-intro-era">Westdeutschland · 1948–1966</span>
-            <h3>&#127963;&#65039; Soziale Marktwirtschaft – Ludwig Erhard</h3>
-            <p>Nach dem Zweiten Weltkrieg verband Wirtschaftsminister Ludwig Erhard freie Märkte und privaten Wettbewerb mit klaren Spielregeln gegen Monopole. Sein Leitbild „Wohlstand für alle“ setzte auf Eigenverantwortung, stabile Preise und eine solide Basis-Absicherung (z. B. Rentenreform 1957), während sich der Staat bei Preisen und Löhnen bewusst zurückhielt.</p>
-          </article>
-
-          <article class="compare-intro-card">
-            <span class="compare-intro-era">Bundesrepublik · Gegenwart 2026</span>
-            <h3>&#127465;&#127466; Soziale Marktwirtschaft – Deutschland 2026</h3>
-            <p>Das heutige Modell baut auf Erhards Grundidee auf, hat die Rolle des Staates aber spürbar erweitert. Private Betriebe und Wettbewerb bleiben der Kern, doch gesetzlicher Mindestlohn, Mietpreisbremse, Bürgergeld, duale Krankenversicherung sowie Förderungen wie BAföG, BAB und Wohngeld greifen heute deutlich stärker schützend und steuernd ein.</p>
-          </article>
-
-          <article class="compare-intro-card">
-            <span class="compare-intro-era">Ostdeutschland · 1949–1990</span>
-            <h3>&#9881;&#65039; Zentralverwaltungswirtschaft – DDR</h3>
-            <p>In der DDR gehörten fast alle Fabriken, Banken und Wohnungen dem Staat (Volkseigene Betriebe, VEB). Eine zentrale Plankommission legte über Fünfjahrespläne fest, welche Waren in welcher Menge zu festen Preisen entstanden – das sicherte Arbeitsplätze und günstige Grundgüter, führte aber zu Mangelwirtschaft, fehlender Freiheit und dem Zusammenbruch 1989/90.</p>
-          </article>
+        <div class="compare-toolbar no-print">
+          <span style="font-size:0.83rem; font-weight:700; color:var(--ios-text-secondary);">&#128194; 4 Vergleichsabschnitte als übersichtliche Drop-downs</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="ios-btn ios-btn-ghost" id="btnCompareOpenAll">Alle öffnen</button>
+            <button type="button" class="ios-btn ios-btn-ghost" id="btnCompareCloseAll">Alle schließen</button>
+          </div>
         </div>
+      </div>
 
-        <details class="compare-accordion" id="compareTableDetails">
+      <div class="compare-section-stack">
+        <!-- Abschnitt 1: Kurze Einleitung -->
+        <details class="compare-accordion compare-section-acc" id="compareIntroDetails" open>
           <summary>
-            <span>&#128202; Vergleichstabelle (alle 8 Eigenschaften im direkten Vergleich)</span>
+            <span>&#128214; 1. Kurze Einleitung: Die drei Vergleichsmodelle &amp; zentrale Akteure</span>
+            <span class="compare-accordion-hint">
+              <span class="compare-accordion-label-open">Aufklappen</span>
+              <span class="compare-accordion-label-close">Einklappen</span>
+              <span class="compare-accordion-chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </span>
+          </summary>
+          <div class="compare-accordion-body compare-acc-pad">
+            <div class="compare-intro-grid" style="margin-bottom:0;" aria-label="Kurze Einleitung zu den drei Vergleichsmodellen">
+              <article class="compare-intro-card">
+                <span class="compare-intro-era">&#127465;&#127466; Westdeutschland · 1948–1966</span>
+                <h3>&#127465;&#127466; Soziale Marktwirtschaft – Ludwig Erhard</h3>
+                <p>Nach dem Zweiten Weltkrieg verband Wirtschaftsminister Ludwig Erhard freie Märkte und privaten Wettbewerb mit klaren Spielregeln gegen Monopole. Sein Leitbild „Wohlstand für alle“ setzte auf Eigenverantwortung, stabile Preise und eine solide Basis-Absicherung (z. B. Rentenreform 1957), während sich der Staat bei Preisen und Löhnen bewusst zurückhielt.</p>
+                <div class="compare-intro-actor"><strong>Zentraler Akteur:</strong> Bundeswirtschaftsminister Ludwig Erhard (mit Vordenker Alfred Müller-Armack) sowie freie Unternehmen, Haushalte &amp; Tarifpartner.</div>
+              </article>
+
+              <article class="compare-intro-card">
+                <span class="compare-intro-era">&#127465;&#127466; Bundesrepublik · Gegenwart 2026</span>
+                <h3>&#127465;&#127466; Soziale Marktwirtschaft – Deutschland 2026</h3>
+                <p>Das heutige Modell baut auf Erhards Grundidee auf, hat die Rolle des Staates aber spürbar erweitert. Private Betriebe und Wettbewerb bleiben der Kern, doch gesetzlicher Mindestlohn, Mietpreisbremse, Bürgergeld, duale Krankenversicherung sowie Förderungen wie BAföG, BAB und Wohngeld greifen heute deutlich stärker schützend und steuernd ein.</p>
+                <div class="compare-intro-actor"><strong>Zentraler Akteur:</strong> Zusammenspiel aus freien Unternehmen, Haushalten &amp; Tarifpartnern mit Bundesregierung/Bundestag, EU und Bundeskartellamt.</div>
+              </article>
+
+              <article class="compare-intro-card">
+                <span class="compare-intro-era">&#127465;&#127466; Ostdeutschland · 1949–1990</span>
+                <h3>&#127465;&#127466; Zentralverwaltungswirtschaft – DDR</h3>
+                <p>In der DDR gehörten fast alle Fabriken, Banken und Wohnungen dem Staat (Volkseigene Betriebe, VEB). Über verbindliche Fünfjahrespläne wurde zentral festgelegt, welche Waren in welcher Menge zu festen Preisen entstanden – das sicherte Arbeitsplätze und günstige Grundgüter, führte aber zu Mangelwirtschaft, fehlender Freiheit und dem Zusammenbruch 1989/90.</p>
+                <div class="compare-intro-actor"><strong>Zentraler Akteur:</strong> Die <strong>SED-Führung</strong> (Politbüro unter Walter Ulbricht, später Erich Honecker) als alleinige Machtzentrale zusammen mit der <strong>Staatlichen Plankommission (SPK)</strong>.</div>
+              </article>
+            </div>
+          </div>
+        </details>
+
+        <!-- Abschnitt 2: Vergleichstabelle -->
+        <details class="compare-accordion compare-section-acc" id="compareTableDetails">
+          <summary>
+            <span>&#128202; 2. Vergleichstabelle (alle 8 Eigenschaften im direkten Vergleich)</span>
             <span class="compare-accordion-hint">
               <span class="compare-accordion-label-open">Aufklappen</span>
               <span class="compare-accordion-label-close">Einklappen</span>
@@ -2998,20 +3563,76 @@
             </span>
           </summary>
           <div class="compare-accordion-body">
+            <div class="compare-scroll-hint" aria-hidden="true">&#8596;&#65039; Tipp: Wische die Tabelle auf kleinen Bildschirmen seitlich – die linke Spalte bleibt stehen.</div>
             <div class="compare-table-wrap" id="compareTableWrap"></div>
+          </div>
+        </details>
+
+        <!-- Abschnitt 3: Prozentuale Deckungsgleichheit & zentrale Gründe -->
+        <details class="compare-accordion compare-section-acc" id="compareMatchDetails">
+          <summary>
+            <span>&#127919; 3. Wie nahe liegt dein Wirtschaftssystem an den Vergleichsmodellen? (Prozent-Match)</span>
+            <span class="compare-accordion-hint">
+              <span class="compare-accordion-label-open">Aufklappen</span>
+              <span class="compare-accordion-label-close">Einklappen</span>
+              <span class="compare-accordion-chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </span>
+          </summary>
+          <div class="compare-accordion-body compare-acc-pad">
+            <p class="module-desc" style="margin-bottom:0;">Die Prozentzahl misst die Übereinstimmung aus deinen drei Grundrichtungen (65 % Gewicht) und allen feinjustierten Lebensbereichen (35 % Gewicht).</p>
+
+            <div class="match-grid" id="compareMatchGrid"></div>
+            <div class="match-summary-box" id="compareMatchSummary"></div>
+
+            <details class="compare-accordion compare-reason-acc" id="compareReasonsDetails">
+              <summary>
+                <span>&#128269; Zentrale Gründe für deine Prozentwerte ansehen</span>
+                <span class="compare-accordion-hint">
+                  <span class="compare-accordion-label-open">Aufklappen</span>
+                  <span class="compare-accordion-label-close">Einklappen</span>
+                  <span class="compare-accordion-chev" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </span>
+              </summary>
+              <div class="compare-accordion-body">
+                <div class="reason-grid" id="compareReasonsBody"></div>
+              </div>
+            </details>
+          </div>
+        </details>
+
+        <!-- Abschnitt 4: Historischer Vergleich, Wohlstand, Zufriedenheit & Stresstest -->
+        <details class="compare-accordion compare-section-acc" id="compareWellbeingDetails">
+          <summary>
+            <span>&#128368;&#65039; 4. Historischer Vergleich: Wohlstand, Zufriedenheit, DDR-Kollaps &amp; dein Stresstest</span>
+            <span class="compare-accordion-hint">
+              <span class="compare-accordion-label-open">Aufklappen</span>
+              <span class="compare-accordion-label-close">Einklappen</span>
+              <span class="compare-accordion-chev" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </span>
+          </summary>
+          <div class="compare-accordion-body compare-acc-pad">
+            <p class="module-desc" style="margin-bottom:0;">Entdecke im historischen West-Ost-Vergleich, wie stark das Wirtschaftssystem Wohlstand, Alltag und Zufriedenheit prägt, warum es in der DDR zu Protesten und zum Zusammenbruch kam – und wie dein eigenes Wirtschaftssystem diesen historischen Stresstest besteht.</p>
+
+            <div class="wellbeing-grid" id="compareWellbeingGrid"></div>
+            <div class="wellbeing-verdict" id="compareWellbeingVerdict"></div>
           </div>
         </details>
       </div>
 
-      <div class="ios-card" aria-labelledby="matchHeading">
-        <div class="module-kicker">&#127919; Auswertung · Prozentuale Deckungsgleichheit</div>
-        <h2 class="module-title" id="matchHeading">Wie nahe liegt dein Wirtschaftssystem an den Vergleichsmodellen?</h2>
-        <p class="module-desc" style="margin-bottom:0;">Die Prozentzahl misst die Übereinstimmung aus deinen drei Grundrichtungen (65 % Gewicht) und allen feinjustierten Lebensbereichen (35 % Gewicht).</p>
-
-        <div class="match-grid" id="compareMatchGrid"></div>
-        <div class="match-summary-box" id="compareMatchSummary"></div>
-
-        <div class="guide-actions no-print" style="margin-top:18px;">
+      <div class="ios-card no-print" style="padding:16px 20px;">
+        <div class="guide-actions">
           <button type="button" class="ios-btn" id="btnCompareBackHome">&larr; Zurück zur Startseite</button>
           <button type="button" class="ios-btn" id="btnCompareCopy">&#128203; Vergleich als Text kopieren</button>
         </div>
@@ -3355,9 +3976,10 @@
             <div class="sol-actions">
               <div class="sol-buttons">
                 <button type="button" class="ios-btn ios-btn-primary" id="btnCopyNote">&#128203; Ergebnis als Lernzettel kopieren</button>
+                <button type="button" class="ios-btn ios-btn-code" id="btnSystemCodeFooter">&#128273; Code zum Neuladen anzeigen</button>
                 <button type="button" class="ios-btn" id="btnPrintNote">&#128424;&#65039; Drucken / als PDF sichern</button>
               </div>
-              <span class="save-status" id="saveStatus">Lokal gespeichert</span>
+              <span class="save-status" id="saveStatus">&#128274; Nichts auf dem Gerät gespeichert (DSGVO)</span>
             </div>
           </div>
         </div>
@@ -3382,7 +4004,7 @@
   <div class="modal-backdrop" id="teacherCodeModal" role="dialog" aria-modal="true" aria-labelledby="teacherCodeTitle">
     <div class="ios-modal">
       <h3 id="teacherCodeTitle">&#128274; Lehrkraft-Zugang</h3>
-      <p>Gib den Mastercode ein, um alle Bereiche, Musterlösungen und Smartboard-Demos sofort freizuschalten. Der Schüler-Lernstand bleibt dabei unberührt.</p>
+      <p>Gib den Mastercode ein, um alle Bereiche, Musterlösungen und Smartboard-Demos sofort freizuschalten. Der Schülerstand dieser Sitzung bleibt dabei unberührt.</p>
       <input type="password" inputmode="numeric" autocomplete="off" class="teacher-code-input" id="teacherCodeInput" placeholder="Code" aria-label="Lehrkraft Mastercode">
       <div class="teacher-code-error" id="teacherCodeError" role="alert">Falscher Mastercode. Bitte erneut versuchen.</div>
       <div class="modal-actions">
@@ -3412,6 +4034,43 @@
     </div>
   </div>
 
+  <!-- Schüler-Modal: Für das neue Laden deines Wirtschaftssystems (100 % DSGVO- & TDDDG-konform, ohne Gerätespeicherung) -->
+  <div class="modal-backdrop" id="systemCodeModal" role="dialog" aria-modal="true" aria-labelledby="systemCodeTitle">
+    <div class="ios-modal ios-modal-code">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+        <div>
+          <h3 id="systemCodeTitle" style="margin:0 0 4px;">&#128273; Für das neue Laden deines Wirtschaftssystems</h3>
+          <p style="margin:0; font-size:0.83rem; color:var(--ios-text-secondary);">Sichere deine Einstellungen aus Bereich 2 als kompakten Code oder lade ein früheres System wieder ein.</p>
+        </div>
+        <button type="button" class="ios-btn" id="btnCloseSystemCode" aria-label="Fenster schließen">&times;</button>
+      </div>
+
+      <div class="privacy-badge-box" role="note">
+        <strong>&#128274; Datenschutz nach deutschem Recht (DSGVO &amp; TDDDG &sect; 25):</strong>
+        Es werden <strong>keinerlei Daten, Cookies oder Verläufe</strong> auf deinem Gerät oder im Browser gespeichert und nichts an einen Server übertragen. Der Code enthält ausschließlich anonyme Schieberegler- und Bereichsparameter ohne personenbezogene Daten.
+      </div>
+
+      <div class="code-sheet-section">
+        <h4>1. Dein aktueller Code (zum Notieren oder Kopieren)</h4>
+        <p>Enthält alle deine Einstellungen in Bereich 2 (Dimensionen 1–3, Prozentwerte, alle 20 Lebensbereiche der Feinjustierung &amp; Status).</p>
+        <div class="code-display" id="generatedSystemCode" aria-live="polite"></div>
+        <div class="code-action-row">
+          <button type="button" class="ios-btn ios-btn-primary" id="btnCopySystemCode">&#128203; Code kopieren</button>
+        </div>
+      </div>
+
+      <div class="code-sheet-section">
+        <h4>2. Vorhandenen Code eingeben &amp; Parameter neu laden</h4>
+        <p>Gib deinen früheren Code ein – alle Parameter im Bereich 2 werden sofort exakt wiederhergestellt.</p>
+        <input type="text" autocomplete="off" spellcheck="false" class="code-input-field" id="inputSystemCode" placeholder="z. B. WO1-K751-D-M701-D-O751-D-00-XX" aria-label="Code zum Neuladen deines Wirtschaftssystems">
+        <div class="teacher-code-error" id="loadCodeError" role="alert"></div>
+        <div class="code-action-row">
+          <button type="button" class="ios-btn ios-btn-success" id="btnApplySystemCode">&#128260; Wirtschaftssystem laden</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="ios-toast" id="iosToast" role="status" aria-live="polite"></div>
   <div class="spark-layer no-print" id="sparkLayer" aria-hidden="true"></div>
 
@@ -3420,10 +4079,8 @@
       "use strict";
 
       /* ============================================================
-         1. STATE & STORAGE (ohne Name / Klasse)
+         1. STATE (100 % RAM-basiert, DSGVO/TDDDG-konform – KEINE Gerätespeicherung!)
          ============================================================ */
-      const STORAGE_KEY = "pug12_baukasten_steps_v7";
-
       function freshState() {
         return {
           layer: "home",
@@ -3441,67 +4098,141 @@
       let teacherMode = false;
       let studentStateBackup = null;
       let activeTeacherTab = "gg";
-      let state = loadState();
+      let state = freshState();
 
       function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return freshState();
-          const p = JSON.parse(raw);
-          const base = freshState();
-          for (const k of ["dim1", "dim2", "dim3"]) {
-            if (p[k]) {
-              const cleanOv = {};
-              if (p[k].overrides && typeof p[k].overrides === "object") {
-                for (const [sk, sv] of Object.entries(p[k].overrides)) {
-                  if (Number.isInteger(sv) && sv >= 0 && sv <= 3) cleanOv[sk] = sv;
-                }
-              }
-              base[k] = {
-                picked: p[k].picked === "left" || p[k].picked === "right" ? p[k].picked : null,
-                strength: clampStrength(p[k].strength, base[k].strength),
-                confirmed: Boolean(p[k].confirmed),
-                overrides: cleanOv
-              };
-            }
-          }
-          if (!base.dim1.confirmed) {
-            base.dim2.confirmed = false;
-            base.dim3.confirmed = false;
-          }
-          if (!base.dim2.confirmed) {
-            base.dim3.confirmed = false;
-          }
-          if (p.ggReasons && typeof p.ggReasons === "object" && !Array.isArray(p.ggReasons)) {
-            const clean = {};
-            for (const [k, v] of Object.entries(p.ggReasons)) {
-              if (typeof v === "string") clean[k] = v;
-            }
-            base.ggReasons = clean;
-          }
-          base.ggChecked = Boolean(p.ggChecked);
-          base.ggVerified = Boolean(p.ggVerified);
-          base.ggCheckedRefs = {};
-          return base;
-        } catch {
-          return freshState();
-        }
+        // Datenschutz (DSGVO / TDDDG § 25): Bewusst kein Zugriff auf localStorage, sessionStorage oder Cookies
+        return freshState();
       }
 
       function saveState() {
-        if (teacherMode) return; // Schüler-Lernstand im localStorage niemals im Lehrkraft-Modus überschreiben
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            dim1: state.dim1,
-            dim2: state.dim2,
-            dim3: state.dim3,
-            ggReasons: state.ggReasons,
-            ggChecked: state.ggChecked,
-            ggVerified: state.ggVerified
-          }));
-        } catch {
-          /* Ignore restricted storage in sandboxed iFrames */
+        // Datenschutz (DSGVO / TDDDG § 25): Bewusst keine Speicherung auf dem Endgerät.
+        // Alle Einstellungen bleiben ausschließlich im flüchtigen Arbeitsspeicher (RAM) dieses Tabs.
+      }
+
+      /* Zustandsloser, anonymer Wiederherstellungs-Code für Bereich 2 (ohne personenbezogene Daten) */
+      const CODE_SIDE_ENC = {
+        1: { left: "K", right: "S" },
+        2: { left: "M", right: "P" },
+        3: { left: "N", right: "O" }
+      };
+      const CODE_SIDE_DEC = {
+        1: { K: "left", S: "right" },
+        2: { M: "left", P: "right" },
+        3: { N: "left", O: "right" }
+      };
+
+      function calcCodeChecksum(payload) {
+        let acc = 17;
+        for (let i = 0; i < payload.length; i++) {
+          acc = (acc * 31 + payload.charCodeAt(i) * (i + 7)) % 1296;
         }
+        return acc.toString(36).toUpperCase().padStart(2, "0");
+      }
+
+      function encodeSystemCode(st) {
+        if (!st || !st.dim1 || !st.dim1.picked) return "";
+        const parts = ["WO1"];
+        for (const dimNum of [1, 2, 3]) {
+          const d = st[`dim${dimNum}`];
+          if (!d || !d.picked) {
+            parts.push("X", "X");
+            continue;
+          }
+          const sideChar = CODE_SIDE_ENC[dimNum][d.picked];
+          const strVal = clampStrength(d.strength, 75);
+          const confBit = d.confirmed ? "1" : "0";
+          parts.push(`${sideChar}${strVal}${confBit}`);
+
+          const hasOv = d.overrides && Object.keys(d.overrides).length > 0;
+          if (!hasOv) {
+            parts.push("D");
+          } else {
+            const secStr = SECTORS[dimNum].items.map((sec) => {
+              const v = d.overrides[sec.id];
+              return (Number.isInteger(v) && v >= 0 && v <= 3) ? String(v) : "D";
+            }).join("");
+            parts.push(secStr);
+          }
+        }
+        const ggFlags = `${st.ggChecked ? "1" : "0"}${st.ggVerified ? "1" : "0"}`;
+        parts.push(ggFlags);
+        const payload = parts.join("-");
+        return `${payload}-${calcCodeChecksum(payload)}`;
+      }
+
+      function decodeSystemCode(rawInput) {
+        const cleaned = String(rawInput || "").toUpperCase().replace(/\s+/g, "").trim();
+        if (!cleaned) return { ok: false, error: "Bitte gib zuerst deinen Code ein." };
+
+        const segs = cleaned.split("-");
+        if (segs.length !== 9 || segs[0] !== "WO1") {
+          return { ok: false, error: "Ungültiges Code-Format. Ein gültiger Code beginnt mit „WO1-…“." };
+        }
+
+        const payload = segs.slice(0, 8).join("-");
+        const givenChk = segs[8];
+        if (givenChk !== calcCodeChecksum(payload)) {
+          return { ok: false, error: "Prüfsumme stimmt nicht – bitte überprüfe den Code auf Tippfehler." };
+        }
+
+        const next = freshState();
+        next.layer = "generator";
+
+        for (let dimNum = 1; dimNum <= 3; dimNum++) {
+          const dimSeg = segs[dimNum * 2 - 1];
+          const secSeg = segs[dimNum * 2];
+          const target = next[`dim${dimNum}`];
+
+          if (dimSeg === "X") {
+            if (secSeg !== "X") return { ok: false, error: `Ungültiger Bereich in Dimension ${dimNum}.` };
+            continue;
+          }
+
+          const m = dimSeg.match(/^([A-Z])(\d{2,3})([01])$/);
+          if (!m) return { ok: false, error: `Ungültige Angabe in Dimension ${dimNum}.` };
+
+          const side = CODE_SIDE_DEC[dimNum][m[1]];
+          const strNum = Number(m[2]);
+          if (!side || strNum < 50 || strNum > 100 || strNum % 5 !== 0) {
+            return { ok: false, error: `Ungültiger Prozentwert in Dimension ${dimNum}.` };
+          }
+
+          target.picked = side;
+          target.strength = strNum;
+          target.confirmed = m[3] === "1";
+
+          if (secSeg !== "D") {
+            const items = SECTORS[dimNum].items;
+            if (secSeg.length !== items.length) {
+              return { ok: false, error: `Unvollständige Feinjustierung in Dimension ${dimNum}.` };
+            }
+            const ov = {};
+            for (let i = 0; i < items.length; i++) {
+              const ch = secSeg[i];
+              if (ch === "D") continue;
+              if (ch < "0" || ch > "3") return { ok: false, error: `Ungültiger Sektorwert in Dimension ${dimNum}.` };
+              ov[items[i].id] = Number(ch);
+            }
+            target.overrides = ov;
+          }
+        }
+
+        // Konsistenz der Bestätigungs-Kette sichern
+        if (!next.dim1.confirmed) {
+          next.dim2.confirmed = false;
+          next.dim3.confirmed = false;
+        }
+        if (!next.dim2.confirmed) {
+          next.dim3.confirmed = false;
+        }
+
+        const ggSeg = segs[7];
+        if (!/^[01]{2}$/.test(ggSeg)) return { ok: false, error: "Ungültiges Status-Feld im Code." };
+        next.ggChecked = ggSeg[0] === "1";
+        next.ggVerified = ggSeg[1] === "1";
+
+        return { ok: true, state: next };
       }
 
       function clampStrength(v, fb) {
@@ -4208,8 +4939,8 @@
             theoretical: false,
             explain: "Private Eigentümer und freie Märkte steuern fast alles ohne staatliche Sozial- oder Wettbewerbsregeln. Beschäftigte behalten fast den gesamten Bruttolohn, tragen aber jedes Lebensrisiko allein. Ohne Kartellamt und Arbeitsrecht setzen sich die wirtschaftlich Stärksten ungebremst durch.",
             states: [
-              { name: "Großbritannien (Manchester-Kapitalismus)", era: "19. Jahrhundert", desc: "Rasante Industrialisierung mit privaten Fabriken, freien Löhnen und ohne Sozialversicherungen oder wirksamen Arbeitsschutz." },
-              { name: "USA (Gilded Age)", era: "ca. 1870–1900", desc: "Starkes Wirtschaftswachstum bei minimaler staatlicher Aufsicht, was zugleich zu riesigen Konzern-Monopolen (Trusts) führte." }
+              { name: "🇬🇧 Großbritannien (Manchester-Kapitalismus)", era: "19. Jahrhundert", desc: "Rasante Industrialisierung mit privaten Fabriken, freien Löhnen und ohne Sozialversicherungen oder wirksamen Arbeitsschutz." },
+              { name: "🇺🇸 USA (Gilded Age)", era: "ca. 1870–1900", desc: "Starkes Wirtschaftswachstum bei minimaler staatlicher Aufsicht, was zugleich zu riesigen Konzern-Monopolen (Trusts) führte." }
             ],
             pros: [
               "Sehr hohe Anreize für Unternehmertum, Innovationen und schnelle Expansion",
@@ -4230,8 +4961,8 @@
             theoretical: false,
             explain: "Private Betriebe und freie Märkte sorgen für Auswahl und Leistung, während der Staat faire Spielregeln setzt. Das Kartellamt verhindert Machtmissbrauch, und Sozialversicherungen fangen Krankheit, Arbeitslosigkeit und Alter ab. Freiheit am Markt und sozialer Ausgleich halten sich die Waage.",
             states: [
-              { name: "Bundesrepublik Deutschland", era: "ab 1949 bis heute", desc: "Verbindet freies Unternehmertum und Tarifautonomie mit Kartellrecht, Kündigungsschutz und gesetzlichen Sozialversicherungen." },
-              { name: "Österreich & Niederlande", era: "Nachkriegszeit bis heute", desc: "Starke Sozialpartnerschaft zwischen Gewerkschaften und Arbeitgebern bei wettbewerbsfähigen privaten Märkten." }
+              { name: "🇩🇪 Bundesrepublik Deutschland", era: "ab 1949 bis heute", desc: "Verbindet freies Unternehmertum und Tarifautonomie mit Kartellrecht, Kündigungsschutz und gesetzlichen Sozialversicherungen." },
+              { name: "🇦🇹 🇳🇱 Österreich & Niederlande", era: "Nachkriegszeit bis heute", desc: "Starke Sozialpartnerschaft zwischen Gewerkschaften und Arbeitgebern bei wettbewerbsfähigen privaten Märkten." }
             ],
             pros: [
               "Verbindet hohe Produktivität und Warenvielfalt mit spürbarer sozialer Sicherheit",
@@ -4252,7 +4983,7 @@
             theoretical: false,
             explain: "Private Unternehmen produzieren im freien Wettbewerb, aber der Staat verteilt einen großen Teil des Wohlstands aktiv um. Hohe Steuern finanzieren gebührenfreie Bildung, dichte Gesundheitsversorgung und starke soziale Netze. Wer arbeitet, zahlt kräftig ein, profitiert aber in jeder Lebenslage von verlässlicher Absicherung.",
             states: [
-              { name: "Schweden, Dänemark & Norwegen", era: "Gegenwart (Nordisches Modell)", desc: "Freie, exportstarke Märkte kombiniert mit hohen Steuern, starken Gewerkschaften und starker öffentlicher Daseinsvorsorge." }
+              { name: "🇸🇪 🇩🇰 🇳🇴 Schweden, Dänemark & Norwegen", era: "Gegenwart (Nordisches Modell)", desc: "Freie, exportstarke Märkte kombiniert mit hohen Steuern, starken Gewerkschaften und starker öffentlicher Daseinsvorsorge." }
             ],
             pros: [
               "Sehr geringe Armutsquoten und hohe Chancengleichheit bei Bildung und Gesundheit",
@@ -4292,9 +5023,9 @@
             theoretical: false,
             explain: "Fabriken, Betriebe und Boden gehören dem Staat, und eine zentrale Behörde plant Mengen, Preise und Löhne Jahre im Voraus. Grundbedarf wie Brot, Miete und Arbeitsplatz wird staatlich garantiert. Weil freie Preise fehlen, merkt die Planbehörde erst spät, was die Menschen wirklich brauchen.",
             states: [
-              { name: "Ehemalige DDR", era: "1949–1990", desc: "Volkseigene Betriebe (VEB) und Fünfjahrespläne sicherten feste Grundpreise und Vollbeschäftigung, führten aber zu langen Wartezeiten und Innovationsrückstand." },
-              { name: "Sowjetunion", era: "1928–1991", desc: "Zentrale Schwerindustrie-Planung erreichte rasche Industrialisierung, scheiterte langfristig jedoch an ineffizienter Versorgung." },
-              { name: "Nordkorea", era: "Gegenwart", desc: "Weitgehend zentral gelenkte Staatswirtschaft mit strenger politischer Kontrolle und knapper Güterversorgung." }
+              { name: "🇩🇪 Ehemalige DDR", era: "1949–1990", desc: "Volkseigene Betriebe (VEB) und Fünfjahrespläne sicherten feste Grundpreise und Vollbeschäftigung, führten aber zu langen Wartezeiten und Innovationsrückstand." },
+              { name: "🇷🇺 Sowjetunion", era: "1928–1991", desc: "Zentrale Schwerindustrie-Planung erreichte rasche Industrialisierung, scheiterte langfristig jedoch an ineffizienter Versorgung." },
+              { name: "🇰🇵 Nordkorea", era: "Gegenwart", desc: "Weitgehend zentral gelenkte Staatswirtschaft mit strenger politischer Kontrolle und knapper Güterversorgung." }
             ],
             pros: [
               "Offiziell garantierte Arbeitsplätze und subventionierte Grundpreise für Miete und Brot",
@@ -4335,8 +5066,8 @@
             theoretical: false,
             explain: "Die Betriebe befinden sich in Gemein- oder Arbeitereigentum, konkurrieren aber auf Märkten mit weitgehend freien Preisen. Der Staat sichert über Steuern, Aufsicht und Sozialsysteme den Rahmen. So sollen Markt-Flexibilität und kollektives Eigentum verbunden werden.",
             states: [
-              { name: "Ehemaliges Jugoslawien", era: "ca. 1950–1990", desc: "Arbeiterselbstverwaltung: Betriebe gehörten der Gesellschaft, wurden von Belegschaften geführt und konkurrierten am Markt." },
-              { name: "Ungarn („Gulaschkommunismus“)", era: "ab 1968", desc: "Lockerte starre Planvorgaben zugunsten von Marktpreisen und kleinerer Eigeninitiative bei fortbestehendem Staatseigentum." }
+              { name: "🇷🇸 🇭🇷 Ehemaliges Jugoslawien", era: "ca. 1950–1990", desc: "Arbeiterselbstverwaltung: Betriebe gehörten der Gesellschaft, wurden von Belegschaften geführt und konkurrierten am Markt." },
+              { name: "🇭🇺 Ungarn („Gulaschkommunismus“)", era: "ab 1968", desc: "Lockerte starre Planvorgaben zugunsten von Marktpreisen und kleinerer Eigeninitiative bei fortbestehendem Staatseigentum." }
             ],
             pros: [
               "Bessere Warenversorgung und größere Auswahl als in strengen Planwirtschaften",
@@ -4376,8 +5107,8 @@
             theoretical: false,
             explain: "Fabriken und Betriebe bleiben formal in Privateigentum, doch der Staat befiehlt genau, was in welcher Menge hergestellt wird. Rohstoffe, Preise und Lebensmittel werden rationiert und zugeteilt. Dieses Modell entstand historisch fast nur in extremen Ausnahmezuständen.",
             states: [
-              { name: "Deutsches Reich", era: "1936–1945", desc: "Private Konzerne blieben bestehen, mussten aber staatlichen Vierjahresplänen, Rüstungsbefehlen und Preisstopps gehorchen." },
-              { name: "Großbritannien & USA im 2. Weltkrieg", era: "1939–1945", desc: "Staatliche Lenkungsbehörden steuerten private Fabriken, Löhne und Rationierungskarten gezielt auf den Kriegsbedarf um." }
+              { name: "🇩🇪 Deutsches Reich (historisch)", era: "1936–1945", desc: "Private Konzerne blieben bestehen, mussten aber staatlichen Vierjahresplänen, Rüstungsbefehlen und Preisstopps gehorchen." },
+              { name: "🇬🇧 🇺🇸 Großbritannien & USA im 2. Weltkrieg", era: "1939–1945", desc: "Staatliche Lenkungsbehörden steuerten private Fabriken, Löhne und Rationierungskarten gezielt auf den Kriegsbedarf um." }
             ],
             pros: [
               "Ermöglicht in akuten Notsituationen extrem schnelle Umstellung ganzer Industrien",
@@ -4418,8 +5149,8 @@
             theoretical: false,
             explain: "Private Firmen und große Staatskonzerne arbeiten nebeneinander. Märkte prägen den Konsumalltag, doch der Staat lenkt strategische Branchen über Entwicklungspläne, Kredite und Vorgaben gezielt mit. Der Staat tritt zugleich als Regelsetzer und mächtiger Wirtschaftsakteur auf.",
             states: [
-              { name: "Volksrepublik China („Sozialistische Marktwirtschaft“)", era: "Gegenwart", desc: "Kombiniert dynamische Privatunternehmen mit mächtigen Staatskonzernen und staatlichen Fünfjahresplänen." },
-              { name: "Singapur", era: "Gegenwart", desc: "Offene Marktwirtschaft mit bedeutenden Staatsbeteiligungen, staatlichem Wohnungsbau und langfristiger Industriesteuerung." }
+              { name: "🇨🇳 Volksrepublik China („Sozialistische Marktwirtschaft“)", era: "Gegenwart", desc: "Kombiniert dynamische Privatunternehmen mit mächtigen Staatskonzernen und staatlichen Fünfjahresplänen." },
+              { name: "🇸🇬 Singapur", era: "Gegenwart", desc: "Offene Marktwirtschaft mit bedeutenden Staatsbeteiligungen, staatlichem Wohnungsbau und langfristiger Industriesteuerung." }
             ],
             pros: [
               "Staat kann Zukunftstechnologien, Energie und Infrastruktur strategisch schnell ausbauen",
@@ -4440,8 +5171,8 @@
             theoretical: false,
             explain: "Der Großteil der Betriebe bleibt in Gemeinschafts- oder Staatshand, doch statt starrer Vollplanung dürfen Märkte in Teilbereichen Preise bilden. Der Staat steuert Schlüsselgüter und sichert die Bevölkerung über ein breites Netz ab.",
             states: [
-              { name: "Vietnam (Đổi-Mới-Reformen)", era: "ab 1986 bis heute", desc: "Öffnete die sozialistische Wirtschaft schrittweise für Marktpreise und Handel bei starker Dominanz von Staatseigentum." },
-              { name: "VR China (frühe Reformphase)", era: "1980er Jahre", desc: "Führte neben Staatsbetrieben und Planquoten erste freie Marktpreise für Überschüsse ein." }
+              { name: "🇻🇳 Vietnam (Đổi-Mới-Reformen)", era: "ab 1986 bis heute", desc: "Öffnete die sozialistische Wirtschaft schrittweise für Marktpreise und Handel bei starker Dominanz von Staatseigentum." },
+              { name: "🇨🇳 VR China (frühe Reformphase)", era: "1980er Jahre", desc: "Führte neben Staatsbetrieben und Planquoten erste freie Marktpreise für Überschüsse ein." }
             ],
             pros: [
               "Deutlich bessere Versorgung und höhere Produktivität als in der reinen Planwirtschaft",
@@ -4462,7 +5193,7 @@
             theoretical: false,
             explain: "Neben Staatsbetrieben gibt es noch private Handwerker und mittelständische Firmen, doch eine zentrale Planbehörde gibt Preise, Löhne und Produktionsmengen verbindlich vor. Private Betriebe verlieren dadurch ihre eigene Entscheidungsfreiheit.",
             states: [
-              { name: "Frühe DDR (Übergangsphase)", era: "ca. 1949–1972", desc: "Bis zur Verstaatlichungswelle 1972 arbeiteten halbstaatliche und private Handwerksbetriebe innerhalb enger staatlicher Planvorgaben." }
+              { name: "🇩🇪 Frühe DDR (Übergangsphase)", era: "ca. 1949–1972", desc: "Bis zur Verstaatlichungswelle 1972 arbeiteten halbstaatliche und private Handwerksbetriebe innerhalb enger staatlicher Planvorgaben." }
             ],
             pros: [
               "Handwerk und kleinere Betriebe füllen Lücken, die Großbetriebe übersehen",
@@ -4483,8 +5214,8 @@
             theoretical: false,
             explain: "Privatbetriebe und freie Märkte bilden das Rückgrat, während Daseinsvorsorge wie Energie, Bahn, Wasser und viele Wohnungen öffentlich oder genossenschaftlich organisiert sind. Sozialversicherungen und Wettbewerbsregeln halten die Gesellschaft zusammen.",
             states: [
-              { name: "Österreich (Nachkriegsmodell & sozialer Wohnbau Wien)", era: "ab 1950 bis heute", desc: "Starker Anteil öffentlicher Infrastruktur und kommunaler Wohnungen kombiniert mit wettbewerbsfähiger Privatwirtschaft." },
-              { name: "Norwegen & Frankreich", era: "Gegenwart", desc: "Marktwirtschaft mit bedeutendem Staatseigentum in Energie, Verkehr und Rohstoffen sowie starkem Sozialstaat." }
+              { name: "🇦🇹 Österreich (Nachkriegsmodell & sozialer Wohnbau Wien)", era: "ab 1950 bis heute", desc: "Starker Anteil öffentlicher Infrastruktur und kommunaler Wohnungen kombiniert mit wettbewerbsfähiger Privatwirtschaft." },
+              { name: "🇳🇴 🇫🇷 Norwegen & Frankreich", era: "Gegenwart", desc: "Marktwirtschaft mit bedeutendem Staatseigentum in Energie, Verkehr und Rohstoffen sowie starkem Sozialstaat." }
             ],
             pros: [
               "Bezahlbare Grundversorgung (Wohnen, Nahverkehr, Wasser) vor reiner Spekulation geschützt",
@@ -4504,8 +5235,8 @@
           theoretical: false,
           explain: "Betriebe bleiben überwiegend privat, aber der Staat greift nicht nur sozial ausgleichend ein, sondern steuert auch gezielt Preise, Quoten und Schlüsselbranchen mit. Das Ziel sind stabile Preise und politische Lenkung – auf Kosten reiner Marktfreiheit.",
           states: [
-            { name: "Frankreich („Planification“)", era: "ca. 1950–1980", desc: "Private Firmen orientierten sich an staatlichen Rahmenplänen, gezielten Subventionen und zeitweisen Preisregulierungen." },
-            { name: "Europäische Staaten in Krisenzeiten", era: "Gegenwart", desc: "Staatliche Preisdeckel (z. B. Energie, Mieten) und gezielte Industriepolitik ergänzen den regulären Markt." }
+            { name: "🇫🇷 Frankreich („Planification“)", era: "ca. 1950–1980", desc: "Private Firmen orientierten sich an staatlichen Rahmenplänen, gezielten Subventionen und zeitweisen Preisregulierungen." },
+            { name: "🇪🇺 Europäische Staaten in Krisenzeiten", era: "Gegenwart", desc: "Staatliche Preisdeckel (z. B. Energie, Mieten) und gezielte Industriepolitik ergänzen den regulären Markt." }
           ],
           pros: [
             "Dämpft extreme Preisschocks bei Energie, Mieten oder wichtigen Rohstoffen",
@@ -6140,7 +6871,9 @@
             const art = res.articles[idx];
             state.ggReasons[art.ref] = ta.value;
             saveState();
-            $("saveStatus").textContent = teacherMode ? "Lehrkraft-Sitzung (lokal geschützt)" : "Gespeichert";
+            $("saveStatus").textContent = teacherMode
+              ? "🔒 Lehrkraft-Sitzung (keine Gerätespeicherung)"
+              : "🔒 Nur in diesem Tab aktiv (DSGVO – nichts auf dem Gerät gespeichert)";
           });
         });
 
@@ -6236,54 +6969,67 @@
       const COMPARE_MODELS = [
         {
           id: "erhard",
+          emoji: "🇩🇪",
           name: "Soziale Marktwirtschaft nach Ludwig Erhard",
           shortName: "Ludwig Erhard (1948–1966)",
           era: "Westdeutschland · 1948–1966",
           e: 18,
           p: 14,
           s: 56,
+          wellbeing: {
+            wealth: 80,
+            happy: 76,
+            note: "Dynamisches „Wirtschaftswunder“, stabile D-Mark und starkes Aufstiegsgefühl – bei schmalerem Sozialnetz und härterem Leistungsdruck für Schwächere."
+          },
           sectors: {
             wasser: 3, schulen: 3, bahn: 3, kliniken: 1, strom: 1, konzerne: 0, wohnen: 1, handwerk: 0,
             wasser_p: 1, miete_p: 0, strom_p: 0, nahrung: 0, loehne: 0, konsum: 0,
             notfall: 1, kranken: 2, rente: 2, arbeit: 1, kartell: 3, foerder: 1
           },
           rows: {
-            eigentum: "Überwiegend Privateigentum an Betrieben, Banken und Wohnungen; Wasser, Schulen, Bahn und Post in öffentlicher Hand.",
-            preise: "Freie Preisbildung über Angebot & Nachfrage nach der Währungsreform 1948; kaum Preisdeckel, klares Bekenntnis zum Wettbewerb.",
-            staat: "Starker Ordnungsrahmen (Kartellgesetz 1957, unabhängige Bundesbank), sonst bewusste staatliche Zurückhaltung („Hilfe zur Selbsthilfe“).",
-            arbeit: "Tarifautonomie (Gewerkschaften & Arbeitgeber verhandeln frei), kein gesetzlicher Mindestlohn, Aufbau der Betriebsverfassung.",
-            soziales: "Basis-Absicherung nach dem Versicherungsprinzip: dynamische Rente (1957), gesetzliche Krankenkasse, schlanke Sozialhilfe (ab 1961).",
-            wohnen: "Privater Wohnungsmarkt ergänzt um staatlichen sozialen Wohnungsbau für den Wiederaufbau; Trinkwasser und Bahn öffentlich.",
-            dynamik: "Sehr hoher Wettbewerb, starkes Gründer- und Produktivitätswachstum („Wirtschaftswunder“), Fokus auf stabile Währung.",
-            gg: "Voll im Rahmen des Grundgesetzes: starker Schutz von Eigentum (Art. 14) und Berufsfreiheit (Art. 12) bei solidem Sozialstaats-Kern (Art. 20)."
+            eigentum: { key: "Privateigentum dominiert", detail: "Betriebe, Banken & Wohnungen privat; Wasser, Schulen, Bahn und Post in öffentlicher Hand." },
+            preise:   { key: "Freie Marktpreise", detail: "Angebot & Nachfrage nach Währungsreform 1948; kaum Preisdeckel, starkes Wettbewerbsprinzip." },
+            staat:    { key: "Starker Ordnungsrahmen", detail: "Kartellgesetz 1957 & unabhängige Bundesbank, sonst bewusste Zurückhaltung („Hilfe zur Selbsthilfe“)." },
+            arbeit:   { key: "Tarifautonomie ohne Mindestlohn", detail: "Gewerkschaften & Arbeitgeber verhandeln frei; Aufbau der betrieblichen Mitbestimmung." },
+            soziales: { key: "Solide Basis-Absicherung", detail: "Dynamische Rente (1957), gesetzliche Krankenkasse, schlanke Sozialhilfe ab 1961." },
+            wohnen:   { key: "Privater Markt + sozialer Wohnbau", detail: "Privatvermieter dominieren, ergänzt um Wiederaufbau-Wohnungsbau; Wasser & Bahn öffentlich." },
+            dynamik:  { key: "Sehr hoher Aufschwung", detail: "Gründerboom, starkes Produktivitätswachstum („Wirtschaftswunder“) und stabile Währung." },
+            gg:       { key: "Voll verfassungskonform", detail: "Starker Schutz von Eigentum (Art. 14) & Berufsfreiheit (Art. 12) plus Sozialstaats-Kern (Art. 20)." }
           }
         },
         {
           id: "de2026",
+          emoji: "🇩🇪",
           name: "Soziale Marktwirtschaft (Deutschland 2026)",
           shortName: "Deutschland 2026",
           era: "Bundesrepublik · Gegenwart 2026",
           e: 25,
           p: 27,
           s: 76,
+          wellbeing: {
+            wealth: 86,
+            happy: 82,
+            note: "Hoher globaler Wohlstand, persönliche Freiheit und dichtes soziales Sicherheitsnetz – spürbar belastet durch hohe Abgaben, Bürokratie und Wohnkosten."
+          },
           sectors: {
             wasser: 3, schulen: 3, bahn: 3, kliniken: 2, strom: 1, konzerne: 0, wohnen: 1, handwerk: 0,
             wasser_p: 1, miete_p: 1, strom_p: 1, nahrung: 1, loehne: 1, konsum: 0,
             notfall: 2, kranken: 2, rente: 2, arbeit: 3, kartell: 2, foerder: 2
           },
           rows: {
-            eigentum: "Privateigentum prägt Industrie, Banken, Handwerk, Strom & Wohnungen; Schulen, Trinkwasser & ÖPNV meist öffentlich; Kliniken gemischt.",
-            preise: "Marktwirtschaft mit spürbaren Korrekturen: Mietpreisbremse in Ballungsräumen, 7 % MwSt. auf Grundnahrungsmittel, regulierte Netze & CO₂-Preis.",
-            staat: "Aktiv gestaltender Ordnungs-, Sozial- und Transformationsstaat: Bundeskartellamt, EU-Regeln, Förderprogramme und hohe Staatsquote.",
-            arbeit: "Tarifverträge plus gesetzlicher Mindestlohn, starker Kündigungs- und Arbeitsschutz sowie betriebliche Mitbestimmung.",
-            soziales: "Dicht ausgebautes Sozialnetz: Grundsicherung/Bürgergeld, duales Krankenkassensystem (GKV + PKV), gesetzliche Rente, ALG I, Wohngeld, BAföG & BAB.",
-            wohnen: "Überwiegend privater Wohnungsmarkt mit Mietpreisbremse, Wohngeld und kommunalem Wohnbau; Trinkwasser kommunal, Strommarkt privat.",
-            dynamik: "Hohe Forschungs- und Exportstärke, aber spürbarer Fachkräftemangel, demografischer Druck auf Rente/Pflege und hohe Bürokratie- und Abgabenlast.",
-            gg: "Gelebter Verfassungsrahmen des Grundgesetzes: Balance aus Grundrechten (Art. 2, 12, 14) und starkem Sozialstaatsauftrag (Art. 20 Abs. 1)."
+            eigentum: { key: "Privatwirtschaft + öffentl. Infrastruktur", detail: "Industrie, Banken, Handwerk, Strom & Wohnungen privat; Schulen, Wasser & ÖPNV meist öffentlich; Kliniken gemischt." },
+            preise:   { key: "Regulierte Marktwirtschaft", detail: "Freie Konsumpreise, aber Mietpreisbremse, 7 % MwSt. auf Grundnahrungsmittel, regulierte Netze & CO₂-Preis." },
+            staat:    { key: "Aktiver Sozial- & Ordnungsstaat", detail: "Bundeskartellamt, EU-Regeln, Förderprogramme für Energie/Infrastruktur und hohe Staatsquote." },
+            arbeit:   { key: "Tarife + gesetzlicher Mindestlohn", detail: "Starker Kündigungs- und Arbeitsschutz sowie ausgebaute betriebliche Mitbestimmung." },
+            soziales: { key: "Dicht ausgebautes Sozialnetz", detail: "Bürgergeld/Grundsicherung, duale Krankenversicherung (GKV + PKV), Rente, ALG I, Wohngeld, BAföG & BAB." },
+            wohnen:   { key: "Privater Markt mit Schutzregeln", detail: "Mietpreisbremse, Wohngeld & kommunaler Wohnbau; Trinkwasser kommunal, Strommarkt privat." },
+            dynamik:  { key: "Forschungsstark, aber gebremst", detail: "Hohe Export- und Innovationskraft, jedoch Fachkräftemangel, Demografie-Druck und hohe Bürokratie." },
+            gg:       { key: "Gelebter Verfassungsrahmen", detail: "Ausgewogene Balance aus Freiheitsrechten (Art. 2, 12, 14) und starkem Sozialstaatsauftrag (Art. 20 Abs. 1)." }
           }
         },
         {
           id: "ddr",
+          emoji: "🇩🇪",
           name: "Zentralverwaltungswirtschaft DDR",
           shortName: "DDR (1949–1990)",
           era: "DDR · 1949–1990",
@@ -6291,33 +7037,38 @@
           e: 94,
           p: 95,
           s: 92,
+          wellbeing: {
+            wealth: 38,
+            happy: 36,
+            note: "Gesicherte Arbeitsplätze und billige Grundgüter, aber chronische Mangelwirtschaft, veraltete Technik und fehlende Freiheitsrechte führten 1989 zum Kollaps."
+          },
           sectors: {
             wasser: 3, schulen: 3, bahn: 3, kliniken: 3, strom: 3, konzerne: 3, wohnen: 3, handwerk: 2,
             wasser_p: 3, miete_p: 3, strom_p: 3, nahrung: 3, loehne: 3, konsum: 3,
             notfall: 3, kranken: 3, rente: 3, arbeit: 3, kartell: 0, foerder: 3
           },
           rows: {
-            eigentum: "Fast vollständiges Staats- und Gemeineigentum (VEB = Volkseigene Betriebe, LPG); nur winzige Nischen im privaten Kleinsthandwerk.",
-            preise: "Zentrale Fünfjahrespläne der Staatlichen Plankommission bestimmten Mengen, Sortimente und staatliche Festpreise (stark subventionierte Grundgüter).",
-            staat: "Allzuständiger Planungs- und Lenkungsstaat unter SED-Führung; kein freier Wettbewerb, kein unabhängiges Kartellamt, staatliches Außenhandelsmonopol.",
-            arbeit: "Staatliche Lohn- und Gehaltstabellen, Recht und Pflicht auf Arbeit, keine freien Streiks und keine unabhängigen Gewerkschaften.",
-            soziales: "Staatliche Vollversorgung auf schlichtem Niveau: Einheits-Sozialversicherung, sehr günstige Kitas/Mieten, kaum offene Arbeitslosigkeit.",
-            wohnen: "Wohnraum staatlich verwaltet und zugeteilt (KWV) zu extrem niedrigen Festmieten bei gleichzeitigem Verfall vieler Altbauten; Wasser/Kliniken 100 % staatlich.",
-            dynamik: "Geringe Leistungsanreize, chronische Mangelwirtschaft (lange Wartezeiten z. B. auf Autos), veraltete Anlagen und Kollaps 1989/90.",
-            gg: "Mit dem Grundgesetz unvereinbar: verstößt gegen Eigentumsgarantie (Art. 14), Berufsfreiheit (Art. 12), Koalitionsfreiheit (Art. 9 Abs. 3) und Handlungsfreiheit (Art. 2 Abs. 1)."
+            eigentum: { key: "Fast nur Staatseigentum (VEB/LPG)", detail: "Fabriken, Banken und Boden verstaatlicht; nur winzige Nischen im privaten Kleinsthandwerk." },
+            preise:   { key: "Fünfjahrespläne & Festpreise", detail: "Staatliche Plankommission (SPK) diktierte Mengen, Sortimente und subventionierte Festpreise." },
+            staat:    { key: "Allmächtige SED-Planungszentrale", detail: "SED-Politbüro & SPK lenkten zentral; kein freier Wettbewerb, kein Kartellamt, Außenhandelsmonopol." },
+            arbeit:   { key: "Staatliche Lohntabellen", detail: "Recht und Pflicht auf Arbeit, staatlich gesetzte Löhne, keine freien Gewerkschaften oder Streiks." },
+            soziales: { key: "Vollversorgung auf schlichtem Niveau", detail: "Einheits-Sozialversicherung, sehr günstige Kitas und Mieten, kaum offene Arbeitslosigkeit." },
+            wohnen:   { key: "Staatliche Wohnungszuteilung", detail: "Extrem niedrige Festmieten bei starkem Altbauverfall; Wasser, Energie, Kliniken & Schulen 100 % staatlich." },
+            dynamik:  { key: "Mangelwirtschaft & Innovationsstau", detail: "Geringe Leistungsanreize, jahrelange Wartezeiten (z. B. Auto), veraltete Anlagen, Kollaps 1989/90." },
+            gg:       { key: "Mit Grundgesetz unvereinbar", detail: "Verstößt gegen Art. 14 (Eigentum), Art. 12 (Beruf), Art. 9 Abs. 3 (Tarife) und Art. 2 Abs. 1 (Freiheit)." }
           }
         }
       ];
 
       const COMPARE_ROWS_META = [
-        { key: "eigentum", label: "Eigentumsordnung" },
-        { key: "preise",   label: "Preis- & Mengensteuerung" },
-        { key: "staat",    label: "Staatsrolle & Ordnungspolitik" },
-        { key: "arbeit",   label: "Arbeitsmarkt & Löhne" },
-        { key: "soziales", label: "Soziale Sicherung" },
-        { key: "wohnen",   label: "Wohnen & Grundversorgung" },
-        { key: "dynamik",  label: "Innovation & Langzeit-Dynamik" },
-        { key: "gg",       label: "Bezug zum Grundgesetz" }
+        { key: "eigentum", emoji: "🏭", label: "Eigentumsordnung" },
+        { key: "preise",   emoji: "⚖️", label: "Preis- & Mengensteuerung" },
+        { key: "staat",    emoji: "🛡️", label: "Staatsrolle & Ordnungspolitik" },
+        { key: "arbeit",   emoji: "👷", label: "Arbeitsmarkt & Löhne" },
+        { key: "soziales", emoji: "🩺", label: "Soziale Sicherung" },
+        { key: "wohnen",   emoji: "🏠", label: "Wohnen & Grundversorgung" },
+        { key: "dynamik",  emoji: "🚀", label: "Innovation & Dynamik" },
+        { key: "gg",       emoji: "📜", label: "Bezug zum Grundgesetz" }
       ];
 
       function getSectorLabel(dimNum, secId) {
@@ -6420,6 +7171,106 @@
         };
       }
 
+      function buildMatchReasons(item) {
+        const { e, p, s, special } = getEffectiveScale();
+        const m = item.model;
+        const matchesList = [];
+        const diffsList = [];
+
+        // 1. Eigentumsordnung
+        const eDiff = Math.abs(e - m.e);
+        if (eDiff <= 15) {
+          matchesList.push(`Eigentumsordnung passt eng zusammen (${DIM_META[1][state.dim1.picked].name} ${state.dim1.strength} % → ${item.ePct} % Übereinstimmung).`);
+        } else if ((e < 50) !== (m.e < 50)) {
+          diffsList.push(`Gegensätzliche Eigentumsordnung: Du wählst ${DIM_META[1][state.dim1.picked].name}, das Vergleichsmodell basiert auf ${m.e < 50 ? "Privateigentum" : "Staatseigentum (VEB)"}.`);
+        } else {
+          diffsList.push(`Eigentums-Intensität weicht ab: Deine Wahl liegt bei ${DIM_META[1][state.dim1.picked].name} ${state.dim1.strength} % (${item.ePct} %).`);
+        }
+
+        // 2. Preis- & Mengensteuerung
+        const pDiff = Math.abs(p - m.p);
+        if (pDiff <= 15) {
+          matchesList.push(`Preis- & Mengensteuerung stimmt stark überein (${DIM_META[2][state.dim2.picked].name} ${state.dim2.strength} % → ${item.pPct} %).`);
+        } else if ((p < 50) !== (m.p < 50)) {
+          diffsList.push(`Gegensätzliche Steuerung: Du setzt auf ${DIM_META[2][state.dim2.picked].name}, dieses Modell dagegen auf ${m.p < 50 ? "Marktpreise" : "zentrale Fünfjahrespläne"}.`);
+        } else {
+          diffsList.push(`Abweichende Regulierungstiefe bei Preisen & Löhnen (${item.pPct} % Übereinstimmung).`);
+        }
+
+        // 3. Staatsrolle
+        const studentIsCommand = Boolean(special && special.autoScale >= 60);
+        if (Boolean(m.isCommandState) !== studentIsCommand && m.isCommandState) {
+          diffsList.push("Staatsrolle grundverschieden: Ein demokratischer Ordnungs-/Minimalstaat ist nicht mit dem SED-Planungsstaat deckungsgleich.");
+        } else if (item.sPct >= 82) {
+          matchesList.push(`Staatsrolle & sozialer Ausgleich decken sich sehr gut (${item.sPct} % Übereinstimmung).`);
+        } else if (s > m.s + 14) {
+          diffsList.push(`Dein Staat greift deutlich stärker sozial und regulierend ein als im Vergleichsmodell (${item.sPct} %).`);
+        } else {
+          diffsList.push(`Dein Staat hält sich bei Sozialleistungen und Schutzregeln stärker zurück als dieses Modell (${item.sPct} %).`);
+        }
+
+        // 4. Konkrete Feinjustierungs-Treffer & -Abweichungen
+        const exactSectors = [];
+        const farSectors = [];
+        const dimsToCheck = special ? [1, 2] : [1, 2, 3];
+        dimsToCheck.forEach((dimNum) => {
+          const d = state[`dim${dimNum}`];
+          if (!d || !d.picked) return;
+          SECTORS[dimNum].items.forEach((sec) => {
+            const stLvl = getSectorLevel(dimNum, sec, d);
+            const refLvl = m.sectors[sec.id];
+            const gap = Math.abs(stLvl - refLvl);
+            if (gap === 0) exactSectors.push(sec.name);
+            else if (gap >= 2) farSectors.push(sec.name);
+          });
+        });
+
+        if (exactSectors.length) {
+          matchesList.push(`Feinjustierung deckt sich direkt z. B. bei: ${exactSectors.slice(0, 3).join(", ")}.`);
+        }
+        if (farSectors.length) {
+          diffsList.push(`Größte Unterschiede in Einzelbereichen bei: ${farSectors.slice(0, 3).join(", ")}.`);
+        }
+
+        return {
+          matches: matchesList.slice(0, 2),
+          diffs: diffsList.slice(0, 2)
+        };
+      }
+
+      function computeStudentWellbeing() {
+        const { e, p, s } = getEffectiveScale();
+        const sim = computeSimulation(e, p, s);
+        const gg = evaluateGrundgesetz(e, p, s);
+        const avgPt = (id) => {
+          const pts = (sim.find((x) => x.id === id) || { points: [50,50,50,50,50,50] }).points;
+          return pts[2] * 0.3 + pts[4] * 0.35 + pts[5] * 0.35;
+        };
+        const wScore = avgPt("wirtschaft");
+        const iScore = avgPt("innovation");
+        const gScore = avgPt("gesellschaft");
+        const pScore = avgPt("politik");
+
+        const wealth = Math.max(20, Math.min(94, Math.round(wScore * 0.56 + iScore * 0.44 + 6)));
+        const ggPenalty = gg.status === "invalid" ? 8 : gg.status === "borderline" ? 2 : 0;
+        const happy = Math.max(20, Math.min(94, Math.round(gScore * 0.56 + pScore * 0.44 + 4 - ggPenalty)));
+
+        let note;
+        if (wealth >= 76 && happy >= 74) {
+          note = "Starke Balance: Private Leistungs- und Innovationsanreize schaffen hohen Wohlstand, während Freiheit und soziales Netz eine hohe Zufriedenheit sichern.";
+        } else if (wealth >= 70 && happy < 60) {
+          note = "Hohe Wirtschaftsdynamik, aber spürbare soziale Härten: Ungleichheit oder ein zu dünnes Sicherheitsnetz drücken die gesellschaftliche Zufriedenheit.";
+        } else if (wealth < 55 && happy < 55) {
+          note = "Starke zentrale Lenkung oder fehlender Wettbewerb bremsen Wohlstand, Warenvielfalt und persönliche Freiheiten deutlich ab.";
+        } else if (happy >= 70 && wealth < 70) {
+          note = "Hoher sozialer Zusammenhalt und gute Absicherung, aber stärkere Eingriffe und Abgaben dämpfen das langfristige Wohlstandswachstum.";
+        } else {
+          note = "Mittleres Profil mit klaren Zielkonflikten zwischen wirtschaftlicher Dynamik, staatlicher Steuerung und sozialem Ausgleich.";
+        }
+
+        return { wealth, happy, note, diag: diagnoseSystem(e, p, s), gg };
+      }
+
       function renderCompareLayer() {
         if (!isCompareAccessible()) return;
         if (teacherMode && !isReadyForFinal()) {
@@ -6437,16 +7288,19 @@
               <tr>
                 <th class="col-prop">Eigenschaft</th>
                 ${COMPARE_MODELS.map((m) => `
-                  <th>${escapeHtml(m.name)}<span class="col-sub">${escapeHtml(m.era)}</span></th>
+                  <th>${m.emoji} ${escapeHtml(m.name)}<span class="col-sub">${escapeHtml(m.era)}</span></th>
                 `).join("")}
-                <th class="col-student">Deine Auswahl<span class="col-sub">${escapeHtml(student.subtitle)}</span></th>
+                <th class="col-student">&#10024; Deine Auswahl<span class="col-sub">${escapeHtml(student.subtitle)}</span></th>
               </tr>
             </thead>
             <tbody>
               ${COMPARE_ROWS_META.map((row) => `
                 <tr>
-                  <td class="col-prop">${escapeHtml(row.label)}</td>
-                  ${COMPARE_MODELS.map((m) => `<td>${escapeHtml(m.rows[row.key])}</td>`).join("")}
+                  <td class="col-prop">${row.emoji} ${escapeHtml(row.label)}</td>
+                  ${COMPARE_MODELS.map((m) => {
+                    const cell = m.rows[row.key];
+                    return `<td><strong class="ct-key">${escapeHtml(cell.key)}</strong>${escapeHtml(cell.detail)}</td>`;
+                  }).join("")}
                   <td class="col-student">${student.rows[row.key]}</td>
                 </tr>
               `).join("")}
@@ -6460,7 +7314,7 @@
             <div class="match-card ${isWinner ? "is-winner" : ""}">
               <div class="match-card-top">
                 <div>
-                  <div class="match-card-title">${escapeHtml(item.model.name)}</div>
+                  <div class="match-card-title">${item.model.emoji} ${escapeHtml(item.model.name)}</div>
                   <div class="match-card-era">${escapeHtml(item.model.era)}</div>
                 </div>
                 ${isWinner ? `<span class="match-winner-badge">&#127942; Am nächsten</span>` : ""}
@@ -6481,15 +7335,25 @@
           `;
         }).join("");
 
-        if (!prefersReducedMotion() && typeof requestAnimationFrame === "function") {
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              document.querySelectorAll("#compareMatchGrid .match-bar-fill[data-target-scale]").forEach((bar) => {
-                bar.style.transform = `scaleX(${bar.dataset.targetScale})`;
-              });
-            });
-          });
-        }
+        // Separates Drop-down: Zentrale Gründe für jeden Prozentwert
+        $("compareReasonsBody").innerHTML = matches.map((item) => {
+          const r = buildMatchReasons(item);
+          return `
+            <div class="reason-card">
+              <div class="reason-card-head">
+                <strong>${item.model.emoji} ${escapeHtml(item.model.shortName)}</strong>
+                <span class="reason-pct-pill">${item.pct} %</span>
+              </div>
+              <ul class="reason-list">
+                ${r.matches.map((txt) => `<li class="is-match"><strong>&#10003; Passt:</strong> ${escapeHtml(txt)}</li>`).join("")}
+                ${r.diffs.map((txt) => `<li class="is-diff"><strong>&#8596; Abweichung:</strong> ${escapeHtml(txt)}</li>`).join("")}
+              </ul>
+              <div class="reason-formula-note">
+                Eigentum ${item.ePct} % · Steuerung ${item.pPct} % · Staat ${item.sPct} % · Feinjustierung ${item.secPct} %
+              </div>
+            </div>
+          `;
+        }).join("");
 
         const weakestDim = [
           { name: "Eigentumsordnung", val: winner.ePct },
@@ -6509,6 +7373,181 @@
           <strong>Ergebnis deines System-Vergleichs:</strong> Deine getroffene Auswahl hat mit <strong>${winner.pct} %</strong> die höchste Deckungsgleichheit mit <strong>${escapeHtml(winner.model.name)}</strong>.
           ${escapeHtml(gapNote)} ${escapeHtml(diffNote)}
         `;
+
+        // 4. Bereich: Wohlstand & Zufriedenheit im direkten Vergleich (3 Modelle + Schülerauswahl)
+        const stWb = computeStudentWellbeing();
+        const wbEntries = [
+          ...COMPARE_MODELS.map((m) => ({
+            id: m.id,
+            emoji: m.emoji,
+            title: m.shortName,
+            sub: m.era,
+            wealth: m.wellbeing.wealth,
+            happy: m.wellbeing.happy,
+            note: m.wellbeing.note,
+            isStudent: false
+          })),
+          {
+            id: "student",
+            emoji: "✨",
+            title: "Deine getroffene Auswahl",
+            sub: stWb.diag.name,
+            wealth: stWb.wealth,
+            happy: stWb.happy,
+            note: stWb.note,
+            isStudent: true
+          }
+        ];
+
+        const topCombined = [...wbEntries].sort((a, b) => (b.wealth + b.happy) - (a.wealth + a.happy))[0];
+
+        $("compareWellbeingGrid").innerHTML = wbEntries.map((entry) => {
+          const isBest = entry.id === topCombined.id;
+          return `
+            <div class="wellbeing-card ${entry.isStudent ? "is-student" : ""} ${(!entry.isStudent && isBest) ? "is-top" : ""}">
+              <div class="wellbeing-card-head">
+                <div>
+                  <div class="wellbeing-card-title">${entry.emoji} ${escapeHtml(entry.title)}</div>
+                  <div class="wellbeing-card-sub">${escapeHtml(entry.sub)}</div>
+                </div>
+                ${isBest ? `<span class="match-winner-badge">&#127942; Höchstwert</span>` : ""}
+              </div>
+              <div class="wb-metric">
+                <div class="wb-metric-row"><span>&#128182; Materieller Wohlstand</span><span class="wb-metric-val">${entry.wealth} / 100</span></div>
+                <div class="wb-bar-track"><div class="wb-bar-fill is-wealth" data-target-scale="${(entry.wealth / 100).toFixed(3)}" style="transform: scaleX(${prefersReducedMotion() ? (entry.wealth / 100).toFixed(3) : "0"});"></div></div>
+              </div>
+              <div class="wb-metric">
+                <div class="wb-metric-row"><span>&#128522; Gesellschaftliche Zufriedenheit</span><span class="wb-metric-val">${entry.happy} / 100</span></div>
+                <div class="wb-bar-track"><div class="wb-bar-fill is-happy" data-target-scale="${(entry.happy / 100).toFixed(3)}" style="transform: scaleX(${prefersReducedMotion() ? (entry.happy / 100).toFixed(3) : "0"});"></div></div>
+              </div>
+              <p>${escapeHtml(entry.note)}</p>
+            </div>
+          `;
+        }).join("");
+
+        const deEntry = wbEntries.find((x) => x.id === "de2026");
+        const erhardEntry = wbEntries.find((x) => x.id === "erhard");
+        const { e, p, s, special } = getEffectiveScale();
+        const wealthVsDe = stWb.wealth - deEntry.wealth;
+        const happyVsDe = stWb.happy - deEntry.happy;
+
+        const dim1Summary = `${DIM_META[1][state.dim1.picked].name} (${state.dim1.strength} %)`;
+        const dim2Summary = `${DIM_META[2][state.dim2.picked].name} (${state.dim2.strength} %)`;
+        const dim3Summary = special ? special.label : `${DIM_META[3][state.dim3.picked].name} (${state.dim3.strength} %)`;
+        const konsumLbl = getSectorLabel(2, "konsum");
+        const loehneLbl = getSectorLabel(2, "loehne");
+        const handwerkLbl = getSectorLabel(1, "handwerk");
+        const konzerneLbl = getSectorLabel(1, "konzerne");
+        const notfallLbl = special ? (special.autoScale >= 60 ? "Staatliche Vollversorgung" : "Aus") : getSectorLabel(3, "notfall");
+        const kartellLbl = special ? (special.autoScale >= 60 ? "Kein freier Wettbewerb" : "Aus") : getSectorLabel(3, "kartell");
+
+        let studentHistHeadline;
+        let studentHistIntro;
+        let studentHistBullets;
+
+        if (p >= 65 || e >= 75) {
+          studentHistHeadline = "Hohes DDR-Ähnlichkeitsrisiko: Gefahr von Mangelwirtschaft & Unzufriedenheit";
+          studentHistIntro = `Dein System (${dim1Summary} · ${dim2Summary} · ${dim3Summary}) erzielt ${stWb.wealth} Pkt. Wohlstand und ${stWb.happy} Pkt. Zufriedenheit – hier zeigen sich deutliche Parallelen zur historischen DDR-Krise:`;
+          studentHistBullets = [
+            `Eigentum & Leistungsanreiz: Mit „Industrie & Banken: ${konzerneLbl}“ und „Handwerk & Läden: ${handwerkLbl}“ fehlen genau wie bei den DDR-VEB private Gründer- und Modernisierungsanreize.`,
+            `Alltag & Warenangebot: Weil „Technik & Kleidung“ auf „${konsumLbl}“ steht, fehlen echte Marktpreise – historisch führte genau das zu Wartelisten, Ersatzteilmangel und Frust im Alltag.`,
+            `Löhne & Protestgefahr: Bei „Löhne & Gehälter: ${loehneLbl}“ fehlen freie Tarifverhandlungen; wie am 17. Juni 1953 und im Herbst 1989 wächst dadurch der politische Druck auf die Staatsführung.`,
+            `Historisches Ergebnis: Trotz sozialer Grundversorgung rutscht dein Modell im West-Ost-Vergleich deutlich hinter Ludwig Erhard (80/76 Pkt.) und Deutschland 2026 (86/82 Pkt.) zurück.`
+          ];
+        } else if (s <= 25) {
+          studentHistHeadline = "Kein DDR-Warenmangel – aber historisches Risiko sozialer Proteste";
+          studentHistIntro = `Dein System (${dim1Summary} · ${dim2Summary} · ${dim3Summary}) erreicht ${stWb.wealth} Pkt. Wohlstand, fällt bei der Zufriedenheit aber auf ${stWb.happy} Pkt. ab (${happyVsDe} Pkt. unter Deutschland 2026):`;
+          studentHistBullets = [
+            `Warenangebot vs. DDR: Private Betriebe („Handwerk: ${handwerkLbl}“) und freie Märkte („Technik & Kleidung: ${konsumLbl}“) verhindern die DDR-Mangelwirtschaft vollständig.`,
+            `Soziales Schutznetz: Durch „Existenzminimum: ${notfallLbl}“ bleiben Krankheit, Unfall und Arbeitslosigkeit ungeschützt – historisch löste genau das im 19. Jahrhundert massive Arbeiterproteste aus.`,
+            `Wettbewerb & Macht: Bei „Kartellamt: ${kartellLbl}“ können Großkonzerne den Markt monopolisieren; genau dagegen setzte Ludwig Erhard 1957 das strenge Kartellgesetz.`,
+            `Historische Lehre: Erst die Verbindung aus Markt und Sozialschutz (wie nach 1948 im Westen) verhinderte sowohl DDR-Mangel als auch soziale Zerreißproben.`
+          ];
+        } else if (e <= 45 && p <= 45 && s >= 40 && s <= 79) {
+          studentHistHeadline = "Historisch bewährte Balance: Vermeidet die DDR-Krise und soziale Spaltung";
+          const closerRef = Math.abs(s - erhardEntry.s) < Math.abs(s - deEntry.s)
+            ? "Ludwig Erhards Aufbaumodell (1948–1966)"
+            : "Deutschlands heutiger Sozialer Marktwirtschaft (2026)";
+          studentHistIntro = `Dein System (${dim1Summary} · ${dim2Summary} · ${dim3Summary}) erreicht ${stWb.wealth} Pkt. Wohlstand sowie ${stWb.happy} Pkt. Zufriedenheit und liegt damit besonders nah an ${closerRef}:`;
+          studentHistBullets = [
+            `Kein DDR-Warenmangel: Private Betriebe („Industrie & Banken: ${konzerneLbl}“, „Handwerk: ${handwerkLbl}“) sorgen für Wettbewerb, Innovation und volle Regale statt jahrelanger Wartelisten.`,
+            `Freie Konsum- & Berufswahl: Weil „Technik & Kleidung“ im „${konsumLbl}“ läuft, bestimmen Kundenwünsche das Angebot – ein zentraler Grund für die höhere Zufriedenheit im Westen ab 1949.`,
+            `Schutz vor Protesten & Spaltung: Deine Einstellungen („Löhne: ${loehneLbl}“, „Existenzminimum: ${notfallLbl}“, „Kartellamt: ${kartellLbl}“) sichern faire Löhne, Grundsicherung und Wettbewerb statt sozialer Abstiegsängste.`,
+            `West-Ost-Bilanz: Dein Modell zieht beide Lehren aus der deutschen Geschichte – es vermeidet den wirtschaftlichen Zusammenbruch der DDR (38/36 Pkt.) ebenso wie ungebremste Armut im reinen Kapitalismus.`
+          ];
+        } else {
+          studentHistHeadline = "Mischweg mit Reibungspunkten zwischen Versorgung und Dynamik";
+          studentHistIntro = `Dein System (${dim1Summary} · ${dim2Summary} · ${dim3Summary}) liegt mit ${stWb.wealth} Pkt. Wohlstand (${wealthVsDe >= 0 ? "+" : ""}${wealthVsDe} Pkt. zu DE 2026) und ${stWb.happy} Pkt. Zufriedenheit (${happyVsDe >= 0 ? "+" : ""}${happyVsDe} Pkt.) klar vor der DDR, hat aber klare Spannungspunkte:`;
+          studentHistBullets = [
+            `Abstand zur DDR-Krise: Bestehende Markt- und Privatanteile („Handwerk: ${handwerkLbl}“, „Technik & Kleidung: ${konsumLbl}“) verhindern den totalen Warenmangel einer zentralen Planwirtschaft.`,
+            `Bürokratie- & Investitionsrisiko: Stärkere staatliche Eingriffe, Deckel oder hohe Abgaben bremsen die wirtschaftliche Dynamik spürbar stärker als in Ludwig Erhards Modell (1948–1966).`,
+            `Soziale Absicherung: Mit „Existenzminimum: ${notfallLbl}“ und „Löhne: ${loehneLbl}“ bleibt der soziale Schutz hoch – solange genügend Wirtschaftskraft da ist, um ihn dauerhaft zu finanzieren.`,
+            `Historische Lehre: Der Vergleich zwischen 1949–1989 und 2026 zeigt, dass Zufriedenheit langfristig nur stabil bleibt, wenn sozialer Schutz und Leistungsanreize im Gleichgewicht bleiben.`
+          ];
+        }
+
+        $("compareWellbeingVerdict").innerHTML = `
+          <div class="hist-block">
+            <h4>&#128368;&#65039; 1. Historischer West-Ost-Vergleich (1949–1989): Gleicher Start, völlig andere Lebenswelten</h4>
+            <p>Nach dem Zweiten Weltkrieg starteten West- und Ostdeutschland unter ähnlichen Ausgangsbedingungen – doch die beiden Wirtschaftssysteme brachten innerhalb weniger Jahrzehnte völlig verschiedene Ergebnisse bei Wohlstand und Zufriedenheit hervor:</p>
+            <div class="hist-dual-grid">
+              <div class="hist-mini-card">
+                <strong>&#127465;&#127466; Westen: Ludwig Erhard &rarr; Deutschland 2026 (80–86 / 76–82 Pkt.)</strong>
+                Privateigentum, freie Preise und Wettbewerb lösten das „Wirtschaftswunder“ aus: volle Regale, moderne Betriebe, steigende Löhne und persönliche Freiheit. Gleichzeitig schuf das soziale Netz (Rente, Krankenkasse, Tarifautonomie) Vertrauen. Deutschland 2026 baute diese Absicherung noch weiter aus, steht heute aber vor höheren Abgaben und Bürokratie.
+              </div>
+              <div class="hist-mini-card">
+                <strong>&#127465;&#127466; Osten: Zentralverwaltungswirtschaft DDR (38 / 36 Pkt.)</strong>
+                Zwar gab es Vollbeschäftigung und sehr billige Grundmieten, doch starre Fünfjahrespläne erzeugten chronische Mangelwirtschaft (10–15 Jahre Wartezeit auf einen Trabant, fehlende Ersatzteile), veraltete Fabriken, verfallene Altstädte und wachsende Auslandsschulden. Über das Westfernsehen sahen DDR-Bürger täglich den riesigen Wohlstandsunterschied.
+              </div>
+            </div>
+          </div>
+
+          <div class="hist-block is-ddr-crisis">
+            <h4>&#128226; 2. Warum die Wirtschaft ein zentraler Auslöser für Proteste und den Zusammenbruch der DDR war</h4>
+            <p>Wirtschaftlicher Mangel war in der DDR kein bloßes Luxusproblem, sondern prägte den gesamten Alltag. Zusammen mit fehlender Reise-, Berufs- und Meinungsfreiheit führte das wirtschaftliche Versagen zu zwei historischen Wendepunkten:</p>
+            <div class="hist-milestones">
+              <div class="hist-milestone">
+                <strong>&#128293; 17. Juni 1953 – Volksaufstand</strong>
+                Als die SED-Führung die Arbeitsnormen drastisch erhöhte, ohne die Löhne anzupassen, streikten zunächst Bauarbeiter in Ost-Berlin. Schnell weiteten sich die Proteste auf über 700 Orte aus – gegen wirtschaftliche Ausbeutung, Versorgungsengpässe und die Diktatur. Nur sowjetische Panzer konnten den Aufstand niederschlagen.
+              </div>
+              <div class="hist-milestone">
+                <strong>&#128367;&#65039; Herbst 1989 – Montagsdemonstrationen &amp; Kollaps</strong>
+                1989 stand die DDR wirtschaftlich kurz vor der Zahlungsunfähigkeit. Jahrzehnte aus Warenmangel, zerfallender Infrastruktur, Wahlfälschung und fehlender Zukunftsperspektive lösten Massenausreisen und die Friedliche Revolution („Wir sind das Volk“) aus – bis zum Mauerfall am 9. November 1989 und dem Ende der DDR-Planwirtschaft.
+              </div>
+            </div>
+          </div>
+
+          <div class="hist-block is-student-test">
+            <h4>&#10024; 3. Historischer Stresstest für dein eigenes Wirtschaftssystem: ${escapeHtml(studentHistHeadline)}</h4>
+            <p>${escapeHtml(studentHistIntro)}</p>
+            <ul class="hist-bullet-list">
+              ${studentHistBullets.map((b) => {
+                const splitIdx = b.indexOf(":");
+                if (splitIdx > 0 && splitIdx < 36) {
+                  return `<li><strong>${escapeHtml(b.slice(0, splitIdx + 1))}</strong>${escapeHtml(b.slice(splitIdx + 1))}</li>`;
+                }
+                return `<li>${escapeHtml(b)}</li>`;
+              }).join("")}
+            </ul>
+          </div>
+        `;
+
+        animateCompareBars($("layerCompare"));
+      }
+
+      function animateCompareBars(scopeEl) {
+        if (!scopeEl) return;
+        const bars = scopeEl.querySelectorAll(".match-bar-fill[data-target-scale], .wb-bar-fill[data-target-scale]");
+        if (prefersReducedMotion() || typeof requestAnimationFrame !== "function") {
+          bars.forEach((bar) => { bar.style.transform = `scaleX(${bar.dataset.targetScale})`; });
+          return;
+        }
+        bars.forEach((bar) => { bar.style.transform = "scaleX(0)"; });
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            bars.forEach((bar) => { bar.style.transform = `scaleX(${bar.dataset.targetScale})`; });
+          });
+        });
       }
 
       function isCompareAccessible() {
@@ -6519,10 +7558,15 @@
         if (!isCompareAccessible() || !isReadyForFinal()) return "";
         const matches = COMPARE_MODELS.map((m) => computeModelSimilarity(m));
         const ranked = [...matches].sort((a, b) => b.pct - a.pct);
+        const stWb = computeStudentWellbeing();
         return [
           "SYSTEM-VERGLEICH & DECKUNGSGLEICHHEIT:",
           ...matches.map((m) => `- ${m.model.name}: ${m.pct} % (Eigentum ${m.ePct} %, Steuerung ${m.pPct} %, Staatsrolle ${m.sPct} %)`),
-          `Höchste Übereinstimmung: ${ranked[0].model.name} (${ranked[0].pct} %)`
+          `Höchste Übereinstimmung: ${ranked[0].model.name} (${ranked[0].pct} %)`,
+          "",
+          "WOHLSTAND & ZUFRIEDENHEIT (0–100 PKT.):",
+          ...COMPARE_MODELS.map((m) => `- ${m.shortName}: Wohlstand ${m.wellbeing.wealth} / Zufriedenheit ${m.wellbeing.happy}`),
+          `- Deine Auswahl (${stWb.diag.name}): Wohlstand ${stWb.wealth} / Zufriedenheit ${stWb.happy}`
         ].join("\n");
       }
 
@@ -6897,9 +7941,12 @@
           ].join("\n");
         }).join("\n\n");
 
+        const reloadCode = encodeSystemCode(state);
+
         return [
           "LERNZETTEL: BAUKASTENSYSTEM DER WIRTSCHAFTSORDNUNGEN & GRUNDGESETZ-CHECK",
           `PuG 12. Klasse · Datum: ${new Date().toLocaleDateString("de-DE")}`,
+          ...(reloadCode ? [`Code zum Neuladen deines Wirtschaftssystems: ${reloadCode}`] : []),
           "========================================================================",
           "",
           "MEINE ENTSCHEIDUNGEN:",
@@ -6967,10 +8014,25 @@
       $("btnCompareBackHome").addEventListener("click", () => setLayer("home"));
       $("btnCompareBackGen").addEventListener("click", () => setLayer("generator"));
       $("btnComparePrint").addEventListener("click", () => {
-        const det = $("compareTableDetails");
-        if (det) det.open = true;
+        document.querySelectorAll("#layerCompare details").forEach((d) => { d.open = true; });
+        animateCompareBars($("layerCompare"));
         updatePrintMeta();
         window.print();
+      });
+      $("btnCompareOpenAll").addEventListener("click", () => {
+        document.querySelectorAll("#layerCompare details").forEach((d) => { d.open = true; });
+        animateCompareBars($("layerCompare"));
+      });
+      $("btnCompareCloseAll").addEventListener("click", () => {
+        document.querySelectorAll("#layerCompare details").forEach((d) => { d.open = false; });
+      });
+      ["compareMatchDetails", "compareWellbeingDetails"].forEach((id) => {
+        const el = $(id);
+        if (el) {
+          el.addEventListener("toggle", () => {
+            if (el.open) animateCompareBars(el);
+          });
+        }
       });
       $("btnCompareCopy").addEventListener("click", () => {
         copyTextToClipboard(buildCompareText(), "System-Vergleich in die Zwischenablage kopiert!");
@@ -7182,11 +8244,79 @@
       });
       $("btnTeacherFillAllGG").addEventListener("click", fillAllTeacherGGModelAnswers);
 
+      // Schüler-Modal: Für das neue Laden deines Wirtschaftssystems (DSGVO- & TDDDG-konform, ohne Gerätespeicherung)
+      function openSystemCodeModal() {
+        const code = encodeSystemCode(state);
+        const codeEl = $("generatedSystemCode");
+        const copyBtn = $("btnCopySystemCode");
+        if (code) {
+          codeEl.textContent = code;
+          codeEl.classList.remove("is-empty");
+          copyBtn.disabled = false;
+        } else {
+          codeEl.textContent = "Noch kein Code vorhanden – wähle zuerst mindestens eine Richtung in der 1. Dimension (Bereich 2).";
+          codeEl.classList.add("is-empty");
+          copyBtn.disabled = true;
+        }
+        $("inputSystemCode").value = "";
+        $("loadCodeError").textContent = "";
+        $("loadCodeError").classList.remove("is-visible");
+        $("systemCodeModal").classList.add("is-open");
+      }
+
+      function applyLoadedSystemCode() {
+        const raw = $("inputSystemCode").value;
+        const decoded = decodeSystemCode(raw);
+        const errEl = $("loadCodeError");
+        if (!decoded.ok) {
+          errEl.textContent = decoded.error;
+          errEl.classList.add("is-visible");
+          $("inputSystemCode").focus();
+          return;
+        }
+        errEl.classList.remove("is-visible");
+        state = decoded.state;
+        $("systemCodeModal").classList.remove("is-open");
+        renderAll();
+        spawnSparks($("btnSystemCode"), 18, ["#007AFF", "#34C759", "#5856D6"]);
+        showToast("✓ Dein Wirtschaftssystem wurde aus dem Code vollständig geladen!");
+        if (isReadyForFinal()) {
+          $("finalArea").scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      $("btnSystemCode").addEventListener("click", openSystemCodeModal);
+      $("btnSystemCodeHome").addEventListener("click", openSystemCodeModal);
+      $("btnSystemCodeFooter").addEventListener("click", openSystemCodeModal);
+      $("btnCloseSystemCode").addEventListener("click", () => {
+        $("systemCodeModal").classList.remove("is-open");
+      });
+      $("systemCodeModal").addEventListener("click", (e) => {
+        if (e.target === $("systemCodeModal")) $("systemCodeModal").classList.remove("is-open");
+      });
+      $("btnCopySystemCode").addEventListener("click", () => {
+        const code = encodeSystemCode(state);
+        if (!code) return;
+        copyTextToClipboard(code, "System-Code in die Zwischenablage kopiert!");
+      });
+      $("btnApplySystemCode").addEventListener("click", applyLoadedSystemCode);
+      $("inputSystemCode").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          applyLoadedSystemCode();
+        } else {
+          $("loadCodeError").classList.remove("is-visible");
+        }
+      });
+
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           $("resetModal").classList.remove("is-open");
           $("teacherCodeModal").classList.remove("is-open");
           $("teacherSolutionModal").classList.remove("is-open");
+          $("systemCodeModal").classList.remove("is-open");
         }
       });
 
