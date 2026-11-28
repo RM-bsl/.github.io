@@ -1,358 +1,4118 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stoffstromschema des Recyclings Übersicht</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sortierspiel – Stoffstromschema des Recyclings</title>
   <style>
-    /* ==========================================================================
-       Design-Tokens & Apple Human Interface Guidelines Farbsystem
-       ========================================================================== */
     :root {
-      /* Systemfarben (Light Mode) */
-      --bg-primary: #F2F2F7;
-      --bg-card: #FFFFFF;
-      --text-primary: #1C1C1E;
-      --text-secondary: #6C6C70;
-      --text-tertiary: #8E8E93;
-      --card-border: rgba(60, 60, 67, 0.08);
-      --card-border-hover: rgba(60, 60, 67, 0.18);
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
-      --badge-bg: rgba(142, 142, 147, 0.12);
-      
-      /* Typografie & Geometrie */
-      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --radius-card: 20px;
-      --radius-btn: 12px;
-      --radius-icon: 14px;
-      --transition-smooth: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+      /* Apple iOS 18 Systemfarben (WCAG AA/AAA kontraststark) */
+      --ios-bg-grouped: #F2F2F7;
+      --ios-card-bg: #FFFFFF;
+      --ios-glass-bg: rgba(255, 255, 255, 0.90);
+      --ios-text-primary: #1C1C1E;
+      --ios-text-secondary: #525257;
+      --ios-text-tertiary: #6E6E73;
+      --ios-blue: #007AFF;
+      --ios-blue-text: #005BB5;
+      --ios-blue-tint: rgba(0, 122, 255, 0.11);
+      --ios-green: #34C759;
+      --ios-green-text: #1B7A37;
+      --ios-green-tint: rgba(52, 199, 89, 0.14);
+      --ios-orange: #FF9500;
+      --ios-orange-text: #A84D00;
+      --ios-orange-tint: rgba(255, 149, 0, 0.14);
+      --ios-red: #FF3B30;
+      --ios-red-text: #C4251C;
+      --ios-red-bg: #FFECEB;
+      --ios-separator: rgba(60, 60, 67, 0.12);
+      --ios-separator-strong: rgba(60, 60, 67, 0.22);
+
+      /* Radien, Schatten & Systemschrift */
+      --ios-radius-xl: 22px;
+      --ios-radius-lg: 16px;
+      --ios-radius-md: 12px;
+      --ios-radius-pill: 9999px;
+      --ios-shadow-card: 0 4px 24px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --ios-shadow-stack: 0 10px 26px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05);
+      --ios-shadow-float: 0 18px 42px rgba(0, 122, 255, 0.24), 0 4px 12px rgba(0, 0, 0, 0.12);
+      --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+
+      /* Einheitliche Feldgroesse (dynamisch per JS abgesichert) */
+      --slot-font-size: 13.5px;
     }
 
-    /* Automatische Anpassung für Dark Mode */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-primary: #000000;
-        --bg-card: #1C1C1E;
-        --text-primary: #FFFFFF;
-        --text-secondary: #8E8E93;
-        --text-tertiary: #636366;
-        --card-border: rgba(255, 255, 255, 0.10);
-        --card-border-hover: rgba(255, 255, 255, 0.22);
-        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-        --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.6);
-        --badge-bg: rgba(255, 255, 255, 0.1);
-      }
-    }
-
-    /* ==========================================================================
-       Basis-Layout & Reset
-       ========================================================================== */
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
-      font-family: var(--font-family);
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      font-family: var(--ios-font);
+      background: var(--ios-bg-grouped);
+      color: var(--ios-text-primary);
+      line-height: 1.45;
+      margin: 0;
       min-height: 100vh;
-      padding: 40px 20px;
+      overscroll-behavior: contain;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--ios-blue);
+      outline-offset: 2px;
+    }
+
+    /* ================= HEADER ================= */
+    .ios-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--ios-glass-bg);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--ios-separator);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .app-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #28B463 0%, #007AFF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ios-green-text);
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ios-text-primary);
+      line-height: 1.2;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: rgba(118, 118, 128, 0.12);
+      padding: 3px;
+      border-radius: var(--ios-radius-pill);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      min-height: 34px;
+      border-radius: var(--ios-radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ios-text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .seg-btn.is-active {
+      background: var(--ios-card-bg);
+      color: var(--ios-text-primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-card-bg);
+      border: 1px solid var(--ios-separator);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ios-text-primary);
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hdr-btn:hover {
+      background: #FAFAFC;
+      border-color: var(--ios-separator-strong);
+    }
+
+    .hdr-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hdr-btn.is-active-tone {
+      background: var(--ios-blue-tint);
+      color: var(--ios-blue-text);
+      border-color: rgba(0, 122, 255, 0.25);
+    }
+
+    .hdr-btn.is-teacher-active {
+      background: var(--ios-orange-tint);
+      color: var(--ios-orange-text);
+      border-color: rgba(255, 149, 0, 0.35);
+    }
+
+    /* ================= HAUPTCONTAINER ================= */
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 20px 40px;
+    }
+
+    /* Kompakter Aufgaben-Streifen */
+    .context-strip {
+      background: var(--ios-card-bg);
+      border-radius: var(--ios-radius-lg);
+      box-shadow: var(--ios-shadow-card);
+      border: 1px solid var(--ios-separator);
+      padding: 11px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .context-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ios-text-secondary);
+      margin: 0;
+      flex: 1 1 340px;
+    }
+
+    .context-text strong {
+      color: var(--ios-text-primary);
+    }
+
+    .context-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--ios-green-tint);
+      color: var(--ios-green-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-bg-grouped);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ios-text-primary);
+      white-space: nowrap;
+    }
+
+    .progress-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ios-blue);
+      transition: background-color 0.25s ease;
+    }
+
+    .progress-pill.is-full .progress-dot {
+      background: var(--ios-green);
+    }
+
+    /* Countdown-Banner bei 3-Sekunden-Hilfe */
+    .hint-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--ios-red-bg);
+      color: var(--ios-red-text);
+      border: 1.5px solid rgba(255, 59, 48, 0.35);
+      border-radius: var(--ios-radius-lg);
+      padding: 11px 16px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hint-banner.is-visible {
+      display: flex;
+    }
+
+    /* ================= KARTENSTAPEL OBERHALB DES FLUSSDIAGRAMMS (STICKY) ================= */
+    .deck-dock {
+      position: sticky;
+      top: 104px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-radius: var(--ios-radius-xl);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--ios-separator);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .deck-row {
+      display: grid;
+      grid-template-columns: auto minmax(260px, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .deck-meta {
       display: flex;
       flex-direction: column;
+      gap: 5px;
+      min-width: 145px;
+    }
+
+    .deck-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ios-text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .deck-counter {
+      display: inline-flex;
+      align-self: flex-start;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ios-blue-text);
+      background: var(--ios-blue-tint);
+      padding: 3px 10px;
+      border-radius: var(--ios-radius-pill);
+    }
+
+    .profi-pill {
+      display: none;
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ios-orange-text);
+      background: var(--ios-orange-tint);
+      padding: 3px 9px;
+      border-radius: var(--ios-radius-pill);
+    }
+
+    .profi-pill.is-visible {
+      display: inline-flex;
+    }
+
+    .deck-stage {
+      position: relative;
+      min-height: 72px;
+      display: flex;
       align-items: center;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      justify-content: center;
     }
 
-    .container {
+    .deck-ghost {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--ios-radius-lg);
+      background: #F5F6FA;
+      border: 1px solid var(--ios-separator);
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .deck-ghost-2 {
+      transform: translateY(8px) scale(0.955);
+      opacity: 0.72;
+      z-index: 1;
+    }
+
+    .deck-ghost-1 {
+      transform: translateY(4px) scale(0.978);
+      opacity: 0.92;
+      background: #FAFAFD;
+      z-index: 2;
+    }
+
+    .active-card {
+      position: relative;
+      z-index: 3;
       width: 100%;
-      max-width: 1100px;
+      min-height: 68px;
+      padding: 12px 16px;
+      border-radius: var(--ios-radius-lg);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
+      border: 2px solid var(--ios-blue);
+      box-shadow: var(--ios-shadow-stack);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.18s ease, box-shadow 0.2s ease;
     }
 
-    /* ==========================================================================
-       Header
-       ========================================================================== */
-    header {
-      margin-bottom: 36px;
-      text-align: left;
+    .active-card:active {
+      cursor: grabbing;
     }
 
-    .header-badge {
-      display: inline-block;
-      font-size: 0.8rem;
+    .active-card.is-entering {
+      animation: cardPopIn 0.34s cubic-bezier(0.22, 1.28, 0.36, 1);
+    }
+
+    .active-card.is-skipping {
+      transform: perspective(800px) translateX(40px) translateY(10px) rotateZ(6deg) scale(0.9);
+      opacity: 0;
+    }
+
+    @keyframes cardPopIn {
+      0% { transform: perspective(800px) translateY(14px) rotateX(10deg) scale(0.92); opacity: 0.15; }
+      65% { transform: perspective(800px) translateY(-2px) rotateX(-2deg) scale(1.015); opacity: 1; }
+      100% { transform: perspective(800px) translateY(0) rotateX(0deg) scale(1); opacity: 1; }
+    }
+
+    .active-card-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ios-text-primary);
+      line-height: 1.3;
+    }
+
+    .drag-grip {
+      color: var(--ios-blue);
+      opacity: 0.7;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .deck-empty-state {
+      width: 100%;
+      min-height: 68px;
+      border-radius: var(--ios-radius-lg);
+      border: 1.5px dashed var(--ios-green);
+      background: var(--ios-green-tint);
+      color: var(--ios-green-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .deck-empty-state.is-distractor-left {
+      border-color: var(--ios-orange);
+      background: var(--ios-orange-tint);
+      color: var(--ios-orange-text);
+    }
+
+    .deck-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-bg-grouped);
+      color: var(--ios-text-primary);
+      border: 1px solid var(--ios-separator);
+      font-size: 13.5px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      background: var(--badge-bg);
-      padding: 4px 10px;
-      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #E8E8EF;
+    }
+
+    .btn-secondary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-blue);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.25);
+      transition: transform 0.16s ease, background-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #006CE0;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      background: #C7C7CC;
+      color: #FFFFFF;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-success {
+      background: var(--ios-green);
+      box-shadow: 0 6px 18px rgba(52, 199, 89, 0.28);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #28B44B;
+    }
+
+    /* ================= FLUSSDIAGRAMM ALS ALLEINIGE ABLAGEFLÄCHE ================= */
+    .diagram-surface {
+      background: var(--ios-card-bg);
+      border-radius: var(--ios-radius-xl);
+      box-shadow: var(--ios-shadow-card);
+      border: 1px solid var(--ios-separator);
+      overflow: hidden;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px 11px;
+      border-bottom: 1px solid var(--ios-separator);
+      flex-wrap: wrap;
+    }
+
+    .card-head-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ios-text-primary);
+    }
+
+    .card-head-sub {
+      font-size: 12.5px;
+      color: var(--ios-text-tertiary);
+      margin: 2px 0 0;
+    }
+
+    .zoom-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-blue-tint);
+      color: var(--ios-blue-text);
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .zoom-btn:hover {
+      background: rgba(0, 122, 255, 0.18);
+    }
+
+    .zoom-btn:active {
+      transform: scale(0.96);
+    }
+
+    .flowchart-scroll-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 16px 16px;
+      background: #FFFFFF;
+    }
+
+    .mobile-scroll-hint {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ios-blue-text);
+      background: var(--ios-blue-tint);
+      padding: 6px 12px;
+      border-radius: var(--ios-radius-pill);
+      margin: 0 auto 10px;
+      width: fit-content;
+    }
+
+    /* Koordinaten-Buehne: SVG-Pfeile hinten + 13 exakt gleich grosse HTML-Zielfelder exakt darauf */
+    .flowchart-board {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      aspect-ratio: 1160 / 1160;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .flowchart-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .flowchart-slots-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Alle 13 Zielfelder im Flussdiagramm sind zu 100 % exakt gleich breit & gleich hoch */
+    .drop-slot {
+      position: absolute;
+      width: 25.5172%;
+      height: 7.5862%;
+      padding: 6px 10px;
+      border-radius: 13px;
+      background: #FFFFFF;
+      border: 2px dashed rgba(60, 60, 67, 0.36);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.22s ease;
+    }
+
+    .drop-slot:hover {
+      border-color: var(--ios-blue);
+      background: #F2F8FF;
+      z-index: 5;
+    }
+
+    .drop-slot.is-drag-over {
+      border-color: var(--ios-blue);
+      border-style: solid;
+      background: linear-gradient(135deg, #E8F3FF 0%, #EFFBF4 100%);
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.22), 0 10px 24px rgba(0, 122, 255, 0.18);
+      transform: scale(1.05);
+      animation: magneticPulse 1.1s ease-in-out infinite;
+      z-index: 8;
+    }
+
+    @keyframes magneticPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.22), 0 10px 24px rgba(0, 122, 255, 0.18); }
+      50% { box-shadow: 0 0 0 7px rgba(52, 199, 89, 0.24), 0 14px 30px rgba(0, 122, 255, 0.26); }
+    }
+
+    .drop-slot.is-filled {
+      border-style: solid;
+      border-color: var(--ios-blue);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F9FF 100%);
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.12);
+    }
+
+    .drop-slot.is-filled:hover {
+      background: #EFF6FF;
+    }
+
+    /* Spektakulaerer 3D-Elastik-Snap + spuerbarer Impact beim Einrasten */
+    .drop-slot.is-snap {
+      animation: ecoHeroSnap 0.48s cubic-bezier(0.22, 1.38, 0.36, 1);
+      z-index: 9;
+    }
+
+    @keyframes ecoHeroSnap {
+      0%   { transform: perspective(700px) scale(0.89) translateY(2px); box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.55); }
+      38%  { transform: perspective(700px) scale(1.075) translateY(-3px) rotateX(4deg); box-shadow: 0 12px 28px rgba(0, 122, 255, 0.26), 0 0 0 6px rgba(52, 199, 89, 0.18); }
+      72%  { transform: perspective(700px) scale(0.985) translateY(0px) rotateX(0deg); }
+      100% { transform: perspective(700px) scale(1) translateY(0) rotateX(0deg); }
+    }
+
+    /* Glossy Apple-Lichtreflex (Specular Sweep) ueber die eingerastete Karte */
+    .drop-slot::before {
+      content: "";
+      position: absolute;
+      inset: -20% -60%;
+      background: linear-gradient(
+        105deg,
+        transparent 34%,
+        rgba(255, 255, 255, 0.0) 39%,
+        rgba(255, 255, 255, 0.85) 48%,
+        rgba(90, 200, 250, 0.45) 53%,
+        rgba(52, 199, 89, 0.30) 58%,
+        transparent 66%
+      );
+      transform: translateX(-120%) skewX(-18deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .drop-slot.is-sheen::before {
+      animation: glossySweep 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes glossySweep {
+      0%   { transform: translateX(-110%) skewX(-18deg); opacity: 0.95; }
+      75%  { opacity: 0.95; }
+      100% { transform: translateX(125%) skewX(-18deg); opacity: 0; }
+    }
+
+    .drop-slot.is-success {
+      border-style: solid;
+      border-color: var(--ios-green);
+      background: #F1FBF3;
+      cursor: default;
+      box-shadow: 0 4px 14px rgba(52, 199, 89, 0.16);
+    }
+
+    .drop-slot.is-hint-error {
+      border-style: solid;
+      border-color: var(--ios-red);
+      background: var(--ios-red-bg);
+      box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.24);
+      animation: gentleShake 0.38s ease;
+      z-index: 6;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .slot-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--ios-blue-tint);
+      color: var(--ios-blue-text);
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .drop-slot.is-filled .slot-num {
+      background: var(--ios-blue);
+      color: #FFFFFF;
+    }
+
+    .drop-slot.is-success .slot-num {
+      background: var(--ios-green);
+      color: #FFFFFF;
+    }
+
+    .drop-slot.is-hint-error .slot-num {
+      background: var(--ios-red);
+      color: #FFFFFF;
+    }
+
+    .slot-body {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .slot-placeholder {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ios-text-tertiary);
+    }
+
+    .slot-placed-text {
+      font-size: var(--slot-font-size);
+      font-weight: 700;
+      color: var(--ios-text-primary);
+      line-height: 1.22;
+      word-break: break-word;
+    }
+
+    .slot-remove-hint {
+      font-size: 11px;
+      color: var(--ios-text-tertiary);
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(60, 60, 67, 0.08);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .drop-slot.is-filled:hover .slot-remove-hint {
+      background: rgba(255, 59, 48, 0.14);
+      color: var(--ios-red-text);
+    }
+
+    .drop-slot.is-success .slot-remove-hint {
+      background: var(--ios-green-tint);
+      color: var(--ios-green-text);
+    }
+
+    .diagram-hint {
+      padding: 10px 18px 12px;
+      font-size: 12.5px;
+      color: var(--ios-text-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--ios-separator);
+      background: #FAFAFC;
+    }
+
+    /* ================= ERFOLGS-LEISTE & MERKSATZ (ERST NACH 0 FEHLERN) ================= */
+    .review-bar {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--ios-radius-lg);
+      background: var(--ios-green-tint);
+      border: 1px solid rgba(52, 199, 89, 0.35);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-bar.is-visible {
+      display: flex;
+    }
+
+    .review-bar-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ios-green-text);
+    }
+
+    .transfer-card {
+      display: none;
+      margin-top: 14px;
+      background: var(--ios-card-bg);
+      border-radius: var(--ios-radius-xl);
+      box-shadow: var(--ios-shadow-card);
+      border: 1.5px solid rgba(52, 199, 89, 0.45);
+      overflow: hidden;
+    }
+
+    .transfer-card.is-visible {
+      display: block;
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .transfer-summary {
+      list-style: none;
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(52, 199, 89, 0.10) 0%, rgba(0, 122, 255, 0.06) 100%);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ios-text-primary);
+    }
+
+    .transfer-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .transfer-chevron {
+      transition: transform 0.2s ease;
+      color: var(--ios-green-text);
+    }
+
+    .transfer-card[open] .transfer-chevron {
+      transform: rotate(180deg);
+    }
+
+    .transfer-body {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--ios-separator);
+      display: grid;
+      gap: 12px;
+    }
+
+    .merksatz-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 14px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-bg-grouped);
+      font-size: 14.5px;
+      color: var(--ios-text-primary);
+    }
+
+    .merksatz-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ios-green);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ab-box {
+      padding: 13px 15px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-blue-tint);
+      color: var(--ios-blue-text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* ================= FLOATING DRAG, 3D-FLUG & PARTIKEL-CANVAS ================= */
+    .drag-proxy {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 95;
+      pointer-events: none;
+      padding: 12px 16px;
+      border-radius: var(--ios-radius-lg);
+      background: linear-gradient(145deg, #FFFFFF 0%, #F0F7FF 100%);
+      border: 2px solid var(--ios-blue);
+      box-shadow: 0 22px 48px rgba(0, 122, 255, 0.28), 0 6px 16px rgba(52, 199, 89, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ios-text-primary);
+      max-width: 310px;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    .slot-measurer {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(28, 28, 30, 0.44);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+      animation: fadeOverlay 0.2s ease;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .ios-modal {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      padding: 26px 24px 22px;
+      text-align: center;
+      animation: modalScale 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .ios-modal.is-wide {
+      max-width: 680px;
+      text-align: left;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+    }
+
+    @keyframes modalScale {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .error-count-hero {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 26px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-red-bg);
+      color: var(--ios-red-text);
+      border: 2px solid rgba(255, 59, 48, 0.35);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .success-badge-hero {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--ios-green-tint);
+      color: var(--ios-green-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       margin-bottom: 12px;
     }
 
-    h1 {
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      margin-bottom: 8px;
+    .modal-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      color: var(--ios-text-primary);
     }
 
-    .subtitle {
-      font-size: 1.1rem;
-      color: var(--text-secondary);
-      max-width: 600px;
+    .modal-desc {
+      font-size: 15px;
+      color: var(--ios-text-secondary);
+      margin: 0 0 18px;
+      line-height: 1.48;
+    }
+
+    .attempt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-bg-grouped);
+      color: var(--ios-text-primary);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .modal-stack-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Vollbild-Lupe */
+    .zoom-modal {
+      width: 100%;
+      max-width: 1140px;
+      height: 90vh;
+      background: #FFFFFF;
+      border-radius: 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .zoom-toolbar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--ios-separator);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #FAFAFC;
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zoom-level-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-bg-grouped);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ios-text-secondary);
+    }
+
+    .zoom-level-btn.is-active {
+      background: var(--ios-blue);
+      color: #FFFFFF;
+    }
+
+    .zoom-viewport {
+      flex: 1;
+      overflow: auto;
+      padding: 18px;
+      background: #FFFFFF;
+    }
+
+    .zoom-board-wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      transition: width 0.2s ease;
+    }
+
+    /* Lehrkraft-Modal */
+    .code-input {
+      width: 100%;
+      min-height: 50px;
+      border-radius: var(--ios-radius-md);
+      border: 1.5px solid var(--ios-separator-strong);
+      background: var(--ios-bg-grouped);
+      padding: 10px 14px;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.14em;
+      color: var(--ios-text-primary);
+      margin-bottom: 10px;
+    }
+
+    .code-error {
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ios-red-text);
+      margin-bottom: 12px;
+    }
+
+    .teacher-scroll {
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 4px;
+      margin: 12px 0 16px;
+    }
+
+    .solution-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .solution-table th,
+    .solution-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--ios-separator);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .solution-table th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ios-text-tertiary);
+    }
+
+    .distractor-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-orange-tint);
+      color: var(--ios-orange-text);
+      font-size: 13.5px;
+    }
+
+    .teacher-master-banner {
+      padding: 10px 13px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-green-tint);
+      color: var(--ios-green-text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .teacher-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ios-text-secondary);
+      margin: 16px 0 8px;
+    }
+
+    .teacher-expectation-box {
+      padding: 13px 15px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-blue-tint);
+      color: var(--ios-text-primary);
+      font-size: 13.5px;
       line-height: 1.5;
     }
 
-    /* ==========================================================================
-       Grid & Resource Cards
-       ========================================================================== */
-    .resources-grid {
+    .teacher-expectation-box strong {
+      color: var(--ios-blue-text);
+    }
+
+    .teacher-inline-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: var(--ios-radius-lg);
+      background: var(--ios-orange-tint);
+      border: 1.5px solid rgba(255, 149, 0, 0.35);
+      color: var(--ios-orange-text);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .teacher-inline-bar.is-visible {
+      display: flex;
+    }
+
+    .teacher-inline-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-btn-row {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* ================= LAYER-SYSTEM & ROTER FADEN ================= */
+    .brand-group {
+      cursor: pointer;
+    }
+
+    .game-only-controls {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .game-only-controls.is-visible {
+      display: inline-flex;
+    }
+
+    .breadcrumb-row {
+      border-top: 1px solid var(--ios-separator);
+      background: rgba(242, 242, 247, 0.58);
+    }
+
+    .breadcrumb-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 7px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .crumb-label {
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ios-text-tertiary);
+      font-size: 11px;
+      margin-right: 2px;
+    }
+
+    .crumb-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--ios-radius-pill);
+      background: #FFFFFF;
+      border: 1px solid var(--ios-separator);
+      color: var(--ios-text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .crumb-chip:hover:not(:disabled) {
+      border-color: var(--ios-blue);
+      color: var(--ios-blue-text);
+    }
+
+    .crumb-chip.is-active {
+      background: var(--ios-blue);
+      border-color: var(--ios-blue);
+      color: #FFFFFF;
+    }
+
+    .crumb-chip.is-done {
+      background: var(--ios-green-tint);
+      border-color: rgba(52, 199, 89, 0.35);
+      color: var(--ios-green-text);
+    }
+
+    .crumb-chip.is-locked {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+
+    .crumb-sep {
+      color: var(--ios-text-tertiary);
+      font-weight: 700;
+    }
+
+    .layer-view {
+      display: none;
+    }
+
+    .layer-view.is-active {
+      display: block;
+      animation: fadeUp 0.28s ease;
+    }
+
+    /* ================= LAYER 1: ZWEI GROSSE QUADRATISCHE KÄSTEN ================= */
+    .hub-stage {
+      min-height: calc(100vh - 150px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 0 36px;
+    }
+
+    .hub-hero {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .hub-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-blue-tint);
+      color: var(--ios-blue-text);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hub-title {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+      color: var(--ios-text-primary);
+      line-height: 1.15;
+    }
+
+    .hub-subtitle {
+      font-size: 15.5px;
+      color: var(--ios-text-secondary);
+      margin: 0;
+    }
+
+    .hub-grid {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
 
-    @media (min-width: 680px) {
-      .resources-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .resources-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-card);
+    .hub-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--ios-card-bg);
+      border-radius: 28px;
+      box-shadow: var(--ios-shadow-card);
+      border: 1.5px solid var(--ios-separator);
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition-smooth);
-      position: relative;
+      text-align: left;
+      overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease, border-color 0.24s ease, opacity 0.24s ease;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--card-border-hover);
+    .hub-tile:not(.is-locked):hover {
+      transform: translateY(-5px) scale(1.012);
+      box-shadow: 0 16px 40px rgba(0, 122, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-color: rgba(0, 122, 255, 0.45);
     }
 
-    .card-top {
-      margin-bottom: 24px;
+    .hub-tile.is-locked {
+      background: #F7F7FA;
+      border-style: dashed;
+      border-color: rgba(60, 60, 67, 0.22);
+      box-shadow: none;
+      cursor: not-allowed;
     }
 
-    .icon-wrapper {
-      width: 52px;
-      height: 52px;
-      border-radius: var(--radius-icon);
-      background: var(--badge-bg);
+    .hub-tile.is-locked .hub-tile-icon {
+      background: linear-gradient(145deg, #AEAEB2 0%, #8E8E93 100%);
+      box-shadow: none;
+    }
+
+    .hub-tile.is-locked .hub-tile-title,
+    .hub-tile.is-locked .hub-tile-desc {
+      color: var(--ios-text-tertiary);
+    }
+
+    .hub-tile.is-shake {
+      animation: gentleShake 0.4s ease;
+    }
+
+    .hub-tile.is-just-unlocked {
+      animation: ecoHeroSnap 0.55s cubic-bezier(0.22, 1.38, 0.36, 1);
+      border-color: var(--ios-green);
+    }
+
+    .hub-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hub-step-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ios-text-tertiary);
+    }
+
+    .hub-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--ios-radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--ios-blue-tint);
+      color: var(--ios-blue-text);
+    }
+
+    .hub-status-pill.is-done {
+      background: var(--ios-green-tint);
+      color: var(--ios-green-text);
+    }
+
+    .hub-status-pill.is-locked {
+      background: rgba(142, 142, 147, 0.16);
+      color: var(--ios-text-secondary);
+    }
+
+    .hub-tile-center {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    .hub-tile-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.75rem;
-      margin-bottom: 16px;
-      user-select: none;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(0, 122, 255, 0.24);
+      transition: background 0.25s ease, transform 0.25s ease;
     }
 
-    .card-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      line-height: 1.3;
-      margin-bottom: 8px;
+    .hub-tile-icon.is-podcast {
+      background: linear-gradient(145deg, #5856D6 0%, #007AFF 100%);
+      box-shadow: 0 10px 24px rgba(88, 86, 214, 0.26);
     }
 
-    .card-description {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
+    .hub-tile-icon.is-game {
+      background: linear-gradient(145deg, #28B463 0%, #007AFF 100%);
+      box-shadow: 0 10px 24px rgba(52, 199, 89, 0.26);
     }
 
-    /* ==========================================================================
-       Touch-optimierter Apple Button (min. 44px Höhe)
-       ========================================================================== */
-    .action-btn {
+    .hub-tile-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ios-text-primary);
+      line-height: 1.2;
+    }
+
+    .hub-tile-desc {
+      font-size: 14.5px;
+      color: var(--ios-text-secondary);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .hub-tile-cta {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 18px;
-      border-radius: var(--radius-btn);
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--ios-blue);
       color: #FFFFFF;
-      font-size: 0.95rem;
+      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.22);
+      transition: background-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .hub-tile-cta.is-green {
+      background: var(--ios-green);
+      box-shadow: 0 6px 18px rgba(52, 199, 89, 0.24);
+    }
+
+    .hub-tile-cta.is-locked {
+      background: rgba(142, 142, 147, 0.20);
+      color: var(--ios-text-secondary);
+      box-shadow: none;
+    }
+
+    .hub-lock-notice {
+      min-height: 28px;
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ios-orange-text);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .hub-lock-notice.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= ANSICHT 1: PODCAST-BEREICH ================= */
+    .subview-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .podcast-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .podcast-player-card,
+    .podcast-guide-card {
+      background: var(--ios-card-bg);
+      border-radius: var(--ios-radius-xl);
+      box-shadow: var(--ios-shadow-card);
+      border: 1px solid var(--ios-separator);
+      padding: 20px;
+    }
+
+    .podcast-embed-shell {
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .podcast-consent-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      background: linear-gradient(160deg, #EEF2FF 0%, #E8F5FF 55%, #ECFDF3 100%);
+      border: 1.5px solid rgba(88, 86, 214, 0.22);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .podcast-consent-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #5856D6 0%, #007AFF 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(88, 86, 214, 0.28);
+    }
+
+    .podcast-consent-note {
+      font-size: 12.5px;
+      color: var(--ios-text-secondary);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .podcast-credit {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ios-text-tertiary);
+      text-align: center;
+    }
+
+    .podcast-credit a {
+      color: var(--ios-blue-text);
       font-weight: 600;
       text-decoration: none;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-      transition: var(--transition-smooth);
-      user-select: none;
     }
 
-    .action-btn:hover {
-      filter: brightness(1.08);
+    .podcast-credit a:hover {
+      text-decoration: underline;
     }
 
-    .action-btn:active {
-      transform: scale(0.97);
-      filter: brightness(0.92);
+    .podcast-guide-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      color: var(--ios-text-primary);
     }
 
-    .action-btn:focus-visible {
-      outline: 3px solid #007AFF;
-      outline-offset: 3px;
+    .podcast-guide-desc {
+      font-size: 14.5px;
+      color: var(--ios-text-secondary);
+      margin: 0 0 18px;
+      line-height: 1.5;
     }
 
-    .btn-arrow {
-      margin-left: 6px;
-      font-size: 1rem;
-      transition: transform 0.2s ease;
+    .listen-progress-box {
+      padding: 16px;
+      border-radius: var(--ios-radius-lg);
+      background: var(--ios-bg-grouped);
+      border: 1px solid var(--ios-separator);
+      margin-bottom: 16px;
     }
 
-    .action-btn:hover .btn-arrow {
-      transform: translateX(3px);
+    .listen-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ios-text-primary);
+      margin-bottom: 10px;
     }
 
-    /* ==========================================================================
-       Footer
-       ========================================================================== */
-    footer {
-      margin-top: 48px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-tertiary);
+    .listen-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--ios-radius-pill);
+      background: rgba(60, 60, 67, 0.12);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .listen-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--ios-radius-pill);
+      background: linear-gradient(90deg, #5856D6 0%, #007AFF 60%, #34C759 100%);
+      transition: width 0.35s ease;
+    }
+
+    .listen-hint {
+      font-size: 12.5px;
+      color: var(--ios-text-secondary);
+      margin: 0;
+    }
+
+    .podcast-done-banner {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--ios-radius-lg);
+      background: var(--ios-green-tint);
+      border: 1.5px solid rgba(52, 199, 89, 0.4);
+      color: var(--ios-green-text);
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .podcast-done-banner.is-visible {
+      display: block;
+    }
+
+    .podcast-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ================= RESPONSIVE (TABLET & SMARTPHONE) ================= */
+    @media (max-width: 960px) {
+      .ios-header {
+        position: relative;
+        top: auto;
+      }
+
+      .deck-dock {
+        top: 6px;
+        padding: 10px 12px;
+      }
+
+      .podcast-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .deck-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .deck-meta {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .deck-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 880px) {
+      .mobile-scroll-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .flowchart-board {
+        min-width: 840px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 10px 14px;
+      }
+
+      .app-shell {
+        padding: 10px 12px 30px;
+      }
+
+      .brand-title {
+        font-size: 16px;
+      }
+
+      .active-card-text {
+        font-size: 14.5px;
+      }
+
+      .btn-secondary, .btn-primary {
+        font-size: 13px;
+        padding: 9px 10px;
+      }
+
+      .modal-btn-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hub-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        gap: 16px;
+      }
+
+      .hub-tile {
+        padding: 20px;
+      }
+
+      .hub-tile-title {
+        font-size: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <header>
-      <div class="header-badge">Lernportal</div>
-      <h1>Stoffstromschema des Recyclings Übersicht</h1>
-      <p class="subtitle">Wähle eine Station aus.</p>
-    </header>
-
-    <main>
-      <div id="resources-grid" class="resources-grid">
+  <!-- ================= HEADER ================= -->
+  <header class="ios-header">
+    <div class="header-inner">
+      <button type="button" class="brand-group" id="brandHomeBtn" title="Zurück zur Übersicht (Ebene 1)">
+        <div class="app-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+            <path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.78 1.78 0 0 0 0-1.77l-1.22-2.12"/>
+            <path d="m14 16-3 3 3 3"/>
+            <path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+            <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+            <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+          </svg>
         </div>
-    </main>
+        <div style="text-align:left;">
+          <span class="brand-kicker" id="headerKicker">Ebene 1 · Lernweg</span>
+          <h1 class="brand-title">Stoffstromschema des Recyclings</h1>
+        </div>
+      </button>
 
-    <footer>
-      <p>Entwickelt für modernen browserbasierten Unterricht</p>
-    </footer>
+      <div class="header-controls">
+        <div class="game-only-controls" id="gameOnlyControls">
+          <div class="segmented" role="group" aria-label="Schwierigkeitsmodus">
+            <button type="button" class="seg-btn is-active" id="modeStandardBtn" aria-pressed="true">Standard</button>
+            <button type="button" class="seg-btn" id="modeProfiBtn" aria-pressed="false">Profi (+2 Ablenker)</button>
+          </div>
+
+          <button type="button" class="hdr-btn" id="soundToggleBtn" aria-pressed="false" title="Mini-Sounds umschalten">
+            <span id="soundIcon" aria-hidden="true">🔇</span>
+            <span id="soundLabel">Ton aus</span>
+          </button>
+
+          <button type="button" class="hdr-btn" id="resetBtn" title="Neu mischen und von vorne starten">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+              <path d="M3 3v5h5"/>
+            </svg>
+            <span>Neu starten</span>
+          </button>
+        </div>
+
+        <button type="button" class="hdr-btn" id="allSolutionsBtn" title="Master-Zugang: Alle Lösungen anzeigen (Code erforderlich)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Alle Lösungen</span>
+        </button>
+
+        <button type="button" class="hdr-btn" id="teacherBtn" title="Lehrer-Masterzugang öffnen (Code 86)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span id="teacherBtnLabel">Lehrer</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="breadcrumb-row" aria-label="Roter Faden">
+      <div class="breadcrumb-inner">
+        <span class="crumb-label">Roter Faden:</span>
+        <button type="button" class="crumb-chip is-active" id="crumbHubBtn">Ebene 1 · Übersicht</button>
+        <span class="crumb-sep" aria-hidden="true">→</span>
+        <button type="button" class="crumb-chip" id="crumbPodcastBtn">1. Einstiegs-Podcast</button>
+        <span class="crumb-sep" aria-hidden="true">→</span>
+        <button type="button" class="crumb-chip is-locked" id="crumbGameBtn" aria-disabled="true">🔒 2. Sortierspiel</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= HAUPTBEREICH ================= -->
+  <main class="app-shell">
+
+    <!-- ================= LAYER 1: ZWEI GROSSE QUADRATISCHE KÄSTEN ================= -->
+    <section class="layer-view is-active" id="viewHub" aria-label="Ebene 1 – Übersicht">
+      <div class="hub-stage">
+        <div class="hub-hero">
+          <span class="hub-kicker">Ebene 1 · Startpunkt</span>
+          <h2 class="hub-title">Stoffstromschema des Recyclings</h2>
+          <p class="hub-subtitle">Höre zuerst den Einstiegs-Podcast vollständig an. Danach wird das Sortierspiel für dich freigeschaltet.</p>
+        </div>
+
+        <div class="hub-grid">
+          <!-- QUADRAT 1: PODCAST -->
+          <button type="button" class="hub-tile" id="hubPodcastTile" aria-label="Schritt 1: Einstiegs-Podcast öffnen">
+            <div class="hub-tile-top">
+              <span class="hub-step-tag">Schritt 1 · Zuerst</span>
+              <span class="hub-status-pill" id="hubPodcastStatus">Offen</span>
+            </div>
+
+            <div class="hub-tile-center">
+              <div class="hub-tile-icon is-podcast" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+                  <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                </svg>
+              </div>
+              <h3 class="hub-tile-title">Einstiegs-Podcast</h3>
+              <p class="hub-tile-desc">Höre dir die Einführung zum Stoffstromschema vollständig an, bevor du das Spiel startest.</p>
+            </div>
+
+            <span class="hub-tile-cta" id="hubPodcastCta">Podcast anhören →</span>
+          </button>
+
+          <!-- QUADRAT 2: SORTIERSPIEL (ERST NACH PODCAST FREI) -->
+          <button type="button" class="hub-tile is-locked" id="hubGameTile" aria-disabled="true" aria-label="Schritt 2: Sortierspiel (erst nach dem Podcast freigeschaltet)">
+            <div class="hub-tile-top">
+              <span class="hub-step-tag">Schritt 2 · Danach</span>
+              <span class="hub-status-pill is-locked" id="hubGameStatus">🔒 Gesperrt</span>
+            </div>
+
+            <div class="hub-tile-center">
+              <div class="hub-tile-icon is-game" id="hubGameIcon" aria-hidden="true">
+                <svg id="hubGameLockSvg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <svg id="hubGamePlaySvg" style="display:none;" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+                  <path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.78 1.78 0 0 0 0-1.77l-1.22-2.12"/>
+                  <path d="m14 16-3 3 3 3"/>
+                  <path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+                  <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+                  <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+                </svg>
+              </div>
+              <h3 class="hub-tile-title">Sortierspiel</h3>
+              <p class="hub-tile-desc" id="hubGameDesc">Ordne alle 13 Fachbegriffe im Stoffstromschema zu. Wird freigeschaltet, sobald der Podcast vollständig gehört wurde.</p>
+            </div>
+
+            <span class="hub-tile-cta is-locked" id="hubGameCta">🔒 Erst Podcast anhören</span>
+          </button>
+        </div>
+
+        <div class="hub-lock-notice" id="hubLockNotice" role="status" aria-live="polite">
+          Höre zuerst den Einstiegs-Podcast im linken Feld vollständig an, dann öffnet sich das Sortierspiel.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BEREICH 1: PODCAST ================= -->
+    <section class="layer-view" id="viewPodcast" aria-label="Schritt 1 – Einstiegs-Podcast">
+      <div class="subview-nav">
+        <button type="button" class="hdr-btn" id="podcastBackBtn">← Zurück zur Übersicht (Ebene 1)</button>
+        <button type="button" class="hdr-btn" id="podcastToGameQuickBtn" style="display:none;">Weiter zum Sortierspiel →</button>
+      </div>
+
+      <div class="podcast-layout">
+        <div class="podcast-player-card">
+          <div class="podcast-embed-shell" id="podcastEmbedHost">
+            <div class="podcast-consent-box" id="podcastConsentBox">
+              <div class="podcast-consent-icon" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+              </div>
+              <strong style="font-size:17px;">Einstiegs-Podcast starten</strong>
+              <p class="podcast-consent-note">Dieser Podcast ist bei Canva eingebettet. Erst mit deinem Klick wird die Verbindung zu <strong>canva.com</strong> geladen.</p>
+              <button type="button" class="btn-primary" id="loadPodcastBtn">Podcast laden &amp; anhören</button>
+            </div>
+          </div>
+          <div class="podcast-credit">
+            <a href="https://www.canva.com/design/DAHVv6okS3U/BRJ7hLC1naroSc3uNcGlfw/watch?utm_content=DAHVv6okS3U&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener">KAW_LF6_3.LS_Einführung</a> von michael reball
+          </div>
+        </div>
+
+        <div class="podcast-guide-card">
+          <span class="hub-kicker" style="margin-bottom:10px;">Schritt 1 · Zuhören</span>
+          <h2 class="podcast-guide-title">Warum kann nicht jeder Abfall vollständig recycelt werden?</h2>
+          <p class="podcast-guide-desc">Starte links den Podcast und höre ihn in Ruhe bis zum Ende an. Achte dabei besonders darauf, was nach Fehlwürfen passiert und weshalb Qualitätsverluste zum Downcycling führen.</p>
+
+          <div class="listen-progress-box">
+            <div class="listen-progress-head">
+              <span id="listenStatusLabel">Podcast noch nicht gestartet</span>
+              <span class="num" id="listenTimeBadge">0&nbsp;%</span>
+            </div>
+            <div class="listen-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="listenBarTrack">
+              <div class="listen-bar-fill" id="listenBarFill"></div>
+            </div>
+            <p class="listen-hint" id="listenHintText">Klicke links auf „Podcast laden &amp; anhören“ und spiele den Beitrag vollständig ab.</p>
+          </div>
+
+          <div class="podcast-done-banner" id="podcastDoneBanner">
+            ✓ Stark! Das Sortierspiel auf Ebene 1 ist jetzt für dich freigeschaltet.
+          </div>
+
+          <div class="podcast-cta-stack">
+            <button type="button" class="btn-primary btn-success" id="confirmPodcastDoneBtn" disabled aria-disabled="true">
+              Ich habe den Podcast vollständig angehört → Sortierspiel freischalten
+            </button>
+            <button type="button" class="btn-secondary" id="podcastReturnHubBtn" style="display:none;">
+              Zurück zu Ebene 1 (Übersicht)
+            </button>
+            <button type="button" class="btn-primary" id="podcastStartGameBtn" style="display:none;">
+              Sortierspiel jetzt starten →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BEREICH 2: SORTIERSPIEL ================= -->
+    <section class="layer-view" id="viewGame" aria-label="Schritt 2 – Sortierspiel">
+      <div class="subview-nav">
+        <button type="button" class="hdr-btn" id="gameBackBtn">← Zurück zur Übersicht (Ebene 1)</button>
+        <button type="button" class="hdr-btn" id="gameToPodcastBtn">🎧 Podcast nochmals anhören</button>
+      </div>
+
+      <div class="teacher-inline-bar" id="teacherInlineBar" role="region" aria-label="Lehrer-Schnellsteuerung">
+        <span>🔑 Lehrer-Masterzugang aktiv – Musterlösungen sofort verfügbar</span>
+        <div class="teacher-inline-actions">
+          <button type="button" class="hdr-btn" id="inlineOpenSolBtn">Alle Lösungen öffnen</button>
+          <button type="button" class="hdr-btn" id="inlineApplySolBtn">Musterlösung ins Schema eintragen</button>
+        </div>
+      </div>
+
+      <section class="context-strip" aria-label="Aufgabenstellung">
+      <p class="context-text">
+        <span class="context-badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4"/>
+            <path d="M12 8h.01"/>
+          </svg>
+        </span>
+        <span><strong>Auftrag:</strong> Ziehe die oberste Karte direkt in ein freies Feld im Stoffstromschema – oder tippe das gewünschte Feld an (EU-VO 2025/40 PPWR).</span>
+      </p>
+      <div class="progress-pill num" id="progressPill" aria-live="polite">
+        <span class="progress-dot" aria-hidden="true"></span>
+        <span id="progressText">0 / 13 Felder belegt</span>
+      </div>
+    </section>
+
+    <div class="hint-banner" id="hintBanner" role="status" aria-live="assertive">
+      <span>Markierte rote Felder stimmen noch nicht – Neustart in <strong class="num" id="hintCountdown">3</strong>&nbsp;Sek.</span>
+    </div>
+
+    <!-- ================= KARTENSTAPEL DIREKT OBERHALB DES FLUSSDIAGRAMMS ================= -->
+    <section class="deck-dock" aria-label="Kartenstapel">
+      <div class="deck-row">
+        <div class="deck-meta">
+          <span class="deck-title">Aktuelle Karte</span>
+          <span class="deck-counter num" id="deckCounter">13 Karten im Stapel</span>
+          <span class="profi-pill" id="profiPill">Profi: 2 bleiben übrig</span>
+        </div>
+
+        <div class="deck-stage" id="deckStage">
+          <div class="deck-ghost deck-ghost-2" id="ghost2" aria-hidden="true"></div>
+          <div class="deck-ghost deck-ghost-1" id="ghost1" aria-hidden="true"></div>
+          <div class="active-card" id="activeCard" tabindex="0" role="button" aria-label="Oberste Karte ziehen oder direkt ein freies Feld im Flussdiagramm antippen">
+            <span class="active-card-text" id="activeCardText"></span>
+            <span class="drag-grip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="9" cy="6" r="1.2" fill="currentColor"/>
+                <circle cx="15" cy="6" r="1.2" fill="currentColor"/>
+                <circle cx="9" cy="12" r="1.2" fill="currentColor"/>
+                <circle cx="15" cy="12" r="1.2" fill="currentColor"/>
+                <circle cx="9" cy="18" r="1.2" fill="currentColor"/>
+                <circle cx="15" cy="18" r="1.2" fill="currentColor"/>
+              </svg>
+            </span>
+          </div>
+          <div class="deck-empty-state" id="deckEmptyState" style="display:none;"></div>
+        </div>
+
+        <div class="deck-actions">
+          <button type="button" class="btn-secondary" id="skipCardBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"/>
+              <path d="m19 12-7 7-7-7"/>
+            </svg>
+            <span>Nach ganz unten legen</span>
+          </button>
+          <button type="button" class="btn-primary" id="checkBtn" disabled aria-disabled="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span id="checkBtnText">Noch 13 freie Felder</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FLUSSDIAGRAMM (ALLEINIGE ABLAGEFLÄCHE) ================= -->
+    <section class="diagram-surface" aria-label="Interaktives Stoffstromschema des Recyclings">
+      <div class="card-head">
+        <div>
+          <h2 class="card-head-title">Allgemeines Stoffstromschema des Recyclings von Abfallfraktionen</h2>
+          <p class="card-head-sub">Alle 13 Felder im Schema sind exakt gleich groß · Tippe auf ein belegtes Feld, um die Karte zurückzulegen.</p>
+        </div>
+        <button type="button" class="zoom-btn" id="openZoomBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+            <path d="M11 8v6"/>
+            <path d="M8 11h6"/>
+          </svg>
+          <span>Vergrößern</span>
+        </button>
+      </div>
+
+      <div class="flowchart-scroll-wrap">
+        <div class="mobile-scroll-hint" aria-hidden="true">↔ Wische seitlich für das gesamte Schema</div>
+        <div class="flowchart-board" id="flowchartBoard">
+          <div id="flowchartSvgHost"></div>
+          <div class="flowchart-slots-layer" id="slotsLayer"></div>
+        </div>
+      </div>
+
+      <div class="diagram-hint">
+        <span><strong>Legende:</strong> Grüner Haken = echter Kreislauf · Rotes Kreuz = kein Kreislauf · Raute bei Feld 8 = Qualitätsprüfung</span>
+        <span class="num">2 vorgegeben · 13 gleich große Zielfelder</span>
+      </div>
+    </section>
+
+    <!-- Nach Erfolg: Statusleiste + aufklappbarer Merksatz -->
+    <div class="review-bar" id="reviewBar">
+      <span class="review-bar-text" id="reviewBarText">Alles richtig zugeordnet!</span>
+      <button type="button" class="btn-primary btn-success" id="playAgainBtn">Nochmal spielen</button>
+    </div>
+
+    <details class="transfer-card" id="transferCard">
+      <summary class="transfer-summary">
+        <span>Merksatz &amp; Übertrag ins Heft / Arbeitsblatt</span>
+        <svg class="transfer-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </summary>
+      <div class="transfer-body">
+        <div class="merksatz-item">
+          <span class="merksatz-dot">1</span>
+          <div><strong>Sortierreste gehen verloren:</strong> Fehlwürfe erzeugen vermischte Fraktionen. Nicht recyclingfähige Reste werden sofort thermisch verwertet – hier entsteht kein Kreislauf.</div>
+        </div>
+        <div class="merksatz-item">
+          <span class="merksatz-dot">2</span>
+          <div><strong>Qualitätsverlust führt zu Downcycling:</strong> Ist das Rezyklat verschmutzt oder minderwertig, entstehen nur einfachere Produkte. Danach folgt aus Kostengründen meist die thermische Verwertung.</div>
+        </div>
+        <div class="merksatz-item">
+          <span class="merksatz-dot">3</span>
+          <div><strong>Echter Kreislauf braucht Reinheit:</strong> Nur saubere, sortenreine Fraktionen liefern hochwertiges Rezyklat für neue gleichwertige Produkte – genau das verlangt die EU-Verordnung 2025/40 (PPWR).</div>
+        </div>
+        <div class="ab-box">
+          Übertrag aufs Arbeitsblatt: Nutze diese drei Punkte für deine Antwort auf die Frage „Erkläre, wieso nicht jede Abfallfraktion in der Kreislaufführung vollständig recycelt werden kann.“
+        </div>
+      </div>
+    </details>
+    </section>
+  </main>
+
+  <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="slot-measurer" id="slotMeasurer" aria-hidden="true"></div>
+
+  <!-- ================= FEHLER-MODAL ================= -->
+  <div class="modal-backdrop" id="errorModal" role="dialog" aria-modal="true" aria-labelledby="errorModalTitle">
+    <div class="ios-modal">
+      <div class="error-count-hero num" id="errorCountBadge">3 Fehler</div>
+      <h2 class="modal-title" id="errorModalTitle">Noch nicht ganz richtig</h2>
+      <p class="modal-desc" id="errorModalDesc">Schau dir die Pfeile und Abzweigungen im Stoffstromschema noch einmal genau an und starte einen neuen Durchgang.</p>
+      <div class="modal-stack-actions">
+        <button type="button" class="btn-primary" id="restartAfterErrorBtn">Alles von vorne zuordnen</button>
+        <button type="button" class="btn-secondary" id="showWrongHintBtn" style="display:none;">Falsche Felder kurz zeigen (3&nbsp;Sek.)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ERFOLGS-MODAL ================= -->
+  <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="ios-modal">
+      <div class="success-badge-hero" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h2 class="modal-title" id="successModalTitle">Perfekt zugeordnet!</h2>
+      <p class="modal-desc">Alle 13 Felder im Stoffstromschema sitzen an der richtigen Stelle. Du siehst jetzt klar, wo der Kreislauf klappt und wo Material verloren geht.</p>
+      <div class="attempt-pill num" id="successAttemptPill">Gelöst im 1. Versuch</div>
+      <div class="modal-stack-actions">
+        <button type="button" class="btn-primary btn-success" id="viewSelectionBtn">Meine Auswahl ansehen</button>
+        <button type="button" class="btn-secondary" id="successPlayAgainBtn">Nochmal spielen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VOLLBILD-LUPE ================= -->
+  <div class="modal-backdrop" id="zoomModal" role="dialog" aria-modal="true" aria-label="Vergrößerte Ansicht des Stoffstromschemas">
+    <div class="zoom-modal">
+      <div class="zoom-toolbar">
+        <strong>Stoffstromschema – Vergrößerte Ansicht</strong>
+        <div class="zoom-controls">
+          <button type="button" class="zoom-level-btn is-active" data-zoom="100">100&nbsp;%</button>
+          <button type="button" class="zoom-level-btn" data-zoom="150">150&nbsp;%</button>
+          <button type="button" class="zoom-level-btn" data-zoom="200">200&nbsp;%</button>
+          <button type="button" class="hdr-btn" id="closeZoomBtn">Schließen</button>
+        </div>
+      </div>
+      <div class="zoom-viewport">
+        <div class="zoom-board-wrap" id="zoomBoardWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LEHRER-MASTER-CODE-MODAL ================= -->
+  <div class="modal-backdrop" id="teacherCodeModal" role="dialog" aria-modal="true" aria-labelledby="teacherCodeTitle">
+    <div class="ios-modal">
+      <h2 class="modal-title" id="teacherCodeTitle">Lehrer-Masterzugang</h2>
+      <p class="modal-desc">Gib den Mastercode ein, um alle Bereiche freizuschalten und sämtliche Musterlösungen anzuzeigen.</p>
+      <input type="password" inputmode="numeric" autocomplete="off" class="code-input" id="teacherCodeInput" placeholder="Code" aria-label="Mastercode eingeben">
+      <div class="code-error" id="teacherCodeError" role="alert"></div>
+      <div class="modal-stack-actions">
+        <button type="button" class="btn-primary" id="teacherCodeSubmitBtn">Masterzugang freischalten</button>
+        <button type="button" class="btn-secondary" id="teacherCodeCancelBtn">Abbrechen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LEHRER-GESAMTLÖSUNGS-MODAL ================= -->
+  <div class="modal-backdrop" id="teacherSolutionModal" role="dialog" aria-modal="true" aria-labelledby="teacherSolTitle">
+    <div class="ios-modal is-wide">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <h2 class="modal-title" id="teacherSolTitle" style="margin:0;">Masterzugang – Alle Lösungen</h2>
+        <button type="button" class="hdr-btn" id="closeTeacherSolBtn">Schließen</button>
+      </div>
+      <div class="teacher-scroll">
+        <div class="teacher-master-banner">
+          ✓ Masterzugang aktiv: Podcast-Sperre aufgehoben, alle Bereiche sofort begehbar. Der reguläre Schüler-Lernstand wird beim Beenden wiederhergestellt.
+        </div>
+
+        <div class="teacher-section-title" style="margin-top:0;">1. Stoffstromschema – Alle 13 Zuordnungen (vorgegeben: Nutzung &amp; Entsorgung)</div>
+        <table class="solution-table">
+          <thead>
+            <tr>
+              <th style="width:66px;">Feld</th>
+              <th>Position im Flussdiagramm</th>
+              <th>Richtiger Fachbegriff</th>
+            </tr>
+          </thead>
+          <tbody id="teacherSolTableBody"></tbody>
+        </table>
+
+        <div class="teacher-section-title">2. Profi-Modus – Ablenker-Karten (bleiben auf dem Stapel übrig)</div>
+        <div class="distractor-box" style="margin-top:0;">
+          • <strong>Upcycling zu Luxusprodukten</strong> (typische Fehlvorstellung – im industriellen Stoffstrom findet bei Qualitätsverlust Downcycling statt)<br>
+          • <strong>Vollständige Rückgewinnung ohne Verlust</strong> (Fehlvorstellung – nicht recyclingfähige Sortierreste gehen zwingend verloren)
+        </div>
+
+        <div class="teacher-section-title">3. Erwartungshorizont – Arbeitsblatt-Erklärungsaufgabe</div>
+        <div class="teacher-expectation-box">
+          <strong>Aufgabe:</strong> „Erkläre, wieso nicht jede Abfallfraktion in der Kreislaufführung vollständig recycelt werden kann.“<br><br>
+          <strong>Musterantwort:</strong> Durch Fehlwürfe entstehen bei der industriellen Sortierung vermischte Fraktionen und nicht recyclingfähige Sortierreste, die direkt in der thermischen Verwertung landen (kein Kreislauf). Selbst bei recyclingfähigen Stoffen führt die Qualitätsminderung bzw. Verschmutzung des Materials häufig zu niederwertigem Rezyklat. Daraus entstehen nur einfachere Produkte (Downcycling), für die am Ende aus Kostengründen meist wieder die thermische Verwertung folgt. Ein geschlossener Kreislauf im Sinne der EU-Verordnung 2025/40 (PPWR) gelingt nur bei hoher Reinheit und sortenreinen Fraktionen.
+        </div>
+      </div>
+      <div class="modal-btn-row">
+        <button type="button" class="btn-primary" id="teacherApplySolutionBtn">Musterlösung eintragen</button>
+        <button type="button" class="btn-secondary" id="teacherGoGameBtn">Zum Sortierspiel</button>
+        <button type="button" class="btn-secondary" id="teacherExitBtn">Lehrer-Modus beenden</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    /**
-     * Konfigurationsobjekt für externe Lernressourcen.
-     * Nutzt offizielle Apple-System-Akzentfarben (iOS / macOS HIG).
-     */
-    const linksConfig = [
-      {
-        emoji: "🎙️",
-        title: "Video & Podcast",
-        description: "Sowohl die europäische Verordnung (EU) 2025/40 (Packaging and Packaging Waste Regulation – PPWR) als auch das deutsche Kreislaufwirtschaftsrecht verpflichten Industrie, Kommunen und Anlagenbetreiber zu einer konsequenten Kreislaufführung. In einem interesanten Podcast wird diese Kreislaufführung im Stoffstromschema des Recyclingsprozess anschaulich besprochen.",
-        buttonText: "Portal öffnen",
-        url: "https://canva.link/uahq9002m7j0z5j",
-        buttonColor: "#007AFF" // System Blue
-      },
-      {
-        emoji: "🎮",
-        title: "Sortierspiel",
-        description: "Ordne die Fachbegriffe im Stoffstromschema des Recyclings richtige zu.",
-        buttonText: "Sortierspiel starten",
-        url: "https://learningapps.org/watch?v=py8vprh0v26",
-        buttonColor: "#34C759" // System Green
-      },
-      {
-        emoji: "📖",
-        title: "Digitale Formelsammlung",
-        description: "Schlage alle relevanten Definitionen, Formeln und Rechenwege übersichtlich strukturiert nach.",
-        buttonText: "Übersicht laden",
-        url: "https://wikipedia.org",
-        buttonColor: "#5856D6" // System Purple
-      },
-  
-    ];
+    (() => {
+      'use strict';
 
-    /**
-     * Rendert die Kacheln dynamisch in das DOM.
-     * Erstellt semantische HTML-Strukturen und sichert externe Links ab.
-     */
-    function renderResources(data) {
-      const container = document.getElementById("resources-grid");
-      if (!container) return;
+      /* =====================================================================
+         1. DATENMODELL & EXAKTE FLUSSDIAGRAMM-KOORDINATEN (1160 × 1160)
+            Alle 13 Felder besitzen identische Maße: 296 × 88 (25,52 % × 7,59 %)
+         ===================================================================== */
+      const BOARD_W = 1160;
+      const BOARD_H = 1160;
 
-      const fragment = document.createDocumentFragment();
+      const SLOTS = [
+        { id: 1,  x: 68,  y: 20,   expectedKey: 'produkt',         posHint: 'Start- & Rückkehrpunkt (roter Pfeil)',                  solutionText: 'Produkt / Ware' },
+        { id: 2,  x: 432, y: 138,  expectedKey: 'sortierung',      posHint: 'Direkt nach der Entsorgung',                            solutionText: 'Industrielle Sortierung' },
+        { id: 3,  x: 100, y: 256,  expectedKey: 'vermischte',      posHint: 'Linker Zweig nach „Fehlwürfe“',                         solutionText: 'Vermischte Fraktion' },
+        { id: 4,  x: 764, y: 256,  expectedKey: 'sortenreine',     posHint: 'Rechter Zweig ohne Fehlwürfe',                          solutionText: 'Sortenreine Fraktion' },
+        { id: 5,  x: 138, y: 416,  expectedKey: 'stofflich',       posHint: 'Unter „Recyclingfähige Stoffe“',                        solutionText: 'Stoffliches Recycling' },
+        { id: 6,  x: 726, y: 416,  expectedKey: 'thermisch',       posHint: 'Unter „Nicht recyclingfähige Sortierreste“ (❌)',       solutionText: 'Thermische Verwertung → kein Kreislauf' },
+        { id: 7,  x: 432, y: 534,  expectedKey: 'sekundaer',       posHint: 'Zwischenprodukt nach Feld 5',                           solutionText: 'Sekundärrohstoffe (Bsp.: PET-Flocken)' },
+        { id: 8,  x: 432, y: 660,  expectedKey: 'pruefung',        posHint: 'Entscheidungsraute vor Qualitätsteilung',               solutionText: 'Rezyklatprüfung' },
+        { id: 9,  x: 100, y: 792,  expectedKey: 'hoch_rezyklat',   posHint: 'Links: „Qualität hoch & rein“',                         solutionText: 'Hochwertiges Rezyklat' },
+        { id: 10, x: 764, y: 792,  expectedKey: 'nieder_rezyklat', posHint: 'Rechts: „Qualität gering / verschmutzt“',               solutionText: 'Niederwertiges Rezyklat' },
+        { id: 11, x: 100, y: 912,  expectedKey: 'hoch_produkte',   posHint: 'Unten links (✅ → roter Rückpfeil)',                   solutionText: 'Neue hochwertige Produkte' },
+        { id: 12, x: 764, y: 912,  expectedKey: 'nieder_produkte', posHint: 'Unten rechts nach Feld 10',                             solutionText: 'Neue niederwertige Produkte (Downcycling)' },
+        { id: 13, x: 764, y: 1048, expectedKey: 'thermisch',       posHint: 'Unter Feld 12: „Aus Kostengründen wahrscheinlich“ (❌)', solutionText: 'Thermische Verwertung → kein Kreislauf' }
+      ];
 
-      data.forEach(item => {
-        // Erzeuge Kachel-Container
-        const card = document.createElement("article");
-        card.className = "card";
+      const BASE_CARDS = [
+        { id: 'c1',  matchKey: 'produkt',         text: 'Produkt / Ware',                            isDistractor: false },
+        { id: 'c2',  matchKey: 'sortierung',      text: 'Industrielle Sortierung',                   isDistractor: false },
+        { id: 'c3',  matchKey: 'vermischte',      text: 'Vermischte Fraktion',                       isDistractor: false },
+        { id: 'c4',  matchKey: 'sortenreine',     text: 'Sortenreine Fraktion',                      isDistractor: false },
+        { id: 'c5',  matchKey: 'stofflich',       text: 'Stoffliches Recycling',                     isDistractor: false },
+        { id: 'c6',  matchKey: 'thermisch',       text: 'Thermische Verwertung → kein Kreislauf',    isDistractor: false },
+        { id: 'c7',  matchKey: 'sekundaer',       text: 'Sekundärrohstoffe (Bsp.: PET-Flocken)',     isDistractor: false },
+        { id: 'c8',  matchKey: 'pruefung',        text: 'Rezyklatprüfung',                           isDistractor: false },
+        { id: 'c9',  matchKey: 'hoch_rezyklat',   text: 'Hochwertiges Rezyklat',                     isDistractor: false },
+        { id: 'c10', matchKey: 'nieder_rezyklat', text: 'Niederwertiges Rezyklat',                   isDistractor: false },
+        { id: 'c11', matchKey: 'hoch_produkte',   text: 'Neue hochwertige Produkte',                 isDistractor: false },
+        { id: 'c12', matchKey: 'nieder_produkte', text: 'Neue niederwertige Produkte (Downcycling)', isDistractor: false },
+        { id: 'c13', matchKey: 'thermisch',       text: 'Thermische Verwertung → kein Kreislauf',    isDistractor: false }
+      ];
 
-        // Oberer Inhaltsbereich
-        const topSection = document.createElement("div");
-        topSection.className = "card-top";
+      const DISTRACTOR_CARDS = [
+        { id: 'd1', matchKey: 'distractor_1', text: 'Upcycling zu Luxusprodukten',             isDistractor: true },
+        { id: 'd2', matchKey: 'distractor_2', text: 'Vollständige Rückgewinnung ohne Verlust', isDistractor: true }
+      ];
 
-        const icon = document.createElement("div");
-        icon.className = "icon-wrapper";
-        icon.setAttribute("role", "img");
-        icon.setAttribute("aria-label", item.title);
-        icon.textContent = item.emoji;
+      const CARD_MAP = new Map([...BASE_CARDS, ...DISTRACTOR_CARDS].map(c => [c.id, c]));
 
-        const title = document.createElement("h2");
-        title.className = "card-title";
-        title.textContent = item.title;
+      /* Reiner In-Memory-Zustand im RAM – kein lokales Speichern */
+      const PODCAST_MIN_SECONDS = 45;
 
-        const desc = document.createElement("p");
-        desc.className = "card-description";
-        desc.textContent = item.description;
+      const state = {
+        currentView: 'hub',       // 'hub' | 'podcast' | 'game'
+        podcastLoaded: false,
+        podcastElapsedSec: 0,
+        podcastCompleted: false,
+        podcastTimer: null,
+        gameSolvedOnce: false,
+        mode: 'standard',
+        phase: 'playing',
+        deck: [],
+        placements: {},
+        inFlightSlots: new Set(),
+        attempts: 0,
+        soundEnabled: false,
+        teacherMode: false,
+        savedStudentState: null,
+        hintTimer: null,
+        hintWrongIds: new Set()
+      };
 
-        topSection.appendChild(icon);
-        topSection.appendChild(title);
-        topSection.appendChild(desc);
+      /* =====================================================================
+         2. DOM-REFERENZEN
+         ===================================================================== */
+      const el = {
+        brandHomeBtn: document.getElementById('brandHomeBtn'),
+        headerKicker: document.getElementById('headerKicker'),
+        gameOnlyControls: document.getElementById('gameOnlyControls'),
+        crumbHubBtn: document.getElementById('crumbHubBtn'),
+        crumbPodcastBtn: document.getElementById('crumbPodcastBtn'),
+        crumbGameBtn: document.getElementById('crumbGameBtn'),
+        viewHub: document.getElementById('viewHub'),
+        viewPodcast: document.getElementById('viewPodcast'),
+        viewGame: document.getElementById('viewGame'),
+        hubPodcastTile: document.getElementById('hubPodcastTile'),
+        hubPodcastStatus: document.getElementById('hubPodcastStatus'),
+        hubPodcastCta: document.getElementById('hubPodcastCta'),
+        hubGameTile: document.getElementById('hubGameTile'),
+        hubGameStatus: document.getElementById('hubGameStatus'),
+        hubGameLockSvg: document.getElementById('hubGameLockSvg'),
+        hubGamePlaySvg: document.getElementById('hubGamePlaySvg'),
+        hubGameDesc: document.getElementById('hubGameDesc'),
+        hubGameCta: document.getElementById('hubGameCta'),
+        hubLockNotice: document.getElementById('hubLockNotice'),
+        podcastBackBtn: document.getElementById('podcastBackBtn'),
+        podcastToGameQuickBtn: document.getElementById('podcastToGameQuickBtn'),
+        podcastEmbedHost: document.getElementById('podcastEmbedHost'),
+        loadPodcastBtn: document.getElementById('loadPodcastBtn'),
+        listenStatusLabel: document.getElementById('listenStatusLabel'),
+        listenTimeBadge: document.getElementById('listenTimeBadge'),
+        listenBarTrack: document.getElementById('listenBarTrack'),
+        listenBarFill: document.getElementById('listenBarFill'),
+        listenHintText: document.getElementById('listenHintText'),
+        podcastDoneBanner: document.getElementById('podcastDoneBanner'),
+        confirmPodcastDoneBtn: document.getElementById('confirmPodcastDoneBtn'),
+        podcastReturnHubBtn: document.getElementById('podcastReturnHubBtn'),
+        podcastStartGameBtn: document.getElementById('podcastStartGameBtn'),
+        gameBackBtn: document.getElementById('gameBackBtn'),
+        gameToPodcastBtn: document.getElementById('gameToPodcastBtn'),
+        modeStandardBtn: document.getElementById('modeStandardBtn'),
+        modeProfiBtn: document.getElementById('modeProfiBtn'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        soundIcon: document.getElementById('soundIcon'),
+        soundLabel: document.getElementById('soundLabel'),
+        allSolutionsBtn: document.getElementById('allSolutionsBtn'),
+        teacherBtn: document.getElementById('teacherBtn'),
+        teacherBtnLabel: document.getElementById('teacherBtnLabel'),
+        teacherInlineBar: document.getElementById('teacherInlineBar'),
+        inlineOpenSolBtn: document.getElementById('inlineOpenSolBtn'),
+        inlineApplySolBtn: document.getElementById('inlineApplySolBtn'),
+        teacherGoGameBtn: document.getElementById('teacherGoGameBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        progressPill: document.getElementById('progressPill'),
+        progressText: document.getElementById('progressText'),
+        hintBanner: document.getElementById('hintBanner'),
+        hintCountdown: document.getElementById('hintCountdown'),
+        deckCounter: document.getElementById('deckCounter'),
+        profiPill: document.getElementById('profiPill'),
+        ghost1: document.getElementById('ghost1'),
+        ghost2: document.getElementById('ghost2'),
+        activeCard: document.getElementById('activeCard'),
+        activeCardText: document.getElementById('activeCardText'),
+        deckEmptyState: document.getElementById('deckEmptyState'),
+        skipCardBtn: document.getElementById('skipCardBtn'),
+        checkBtn: document.getElementById('checkBtn'),
+        checkBtnText: document.getElementById('checkBtnText'),
+        flowchartBoard: document.getElementById('flowchartBoard'),
+        flowchartSvgHost: document.getElementById('flowchartSvgHost'),
+        slotsLayer: document.getElementById('slotsLayer'),
+        openZoomBtn: document.getElementById('openZoomBtn'),
+        slotMeasurer: document.getElementById('slotMeasurer'),
+        reviewBar: document.getElementById('reviewBar'),
+        reviewBarText: document.getElementById('reviewBarText'),
+        playAgainBtn: document.getElementById('playAgainBtn'),
+        transferCard: document.getElementById('transferCard'),
+        fxCanvas: document.getElementById('fxCanvas'),
+        errorModal: document.getElementById('errorModal'),
+        errorCountBadge: document.getElementById('errorCountBadge'),
+        errorModalTitle: document.getElementById('errorModalTitle'),
+        errorModalDesc: document.getElementById('errorModalDesc'),
+        restartAfterErrorBtn: document.getElementById('restartAfterErrorBtn'),
+        showWrongHintBtn: document.getElementById('showWrongHintBtn'),
+        successModal: document.getElementById('successModal'),
+        successAttemptPill: document.getElementById('successAttemptPill'),
+        viewSelectionBtn: document.getElementById('viewSelectionBtn'),
+        successPlayAgainBtn: document.getElementById('successPlayAgainBtn'),
+        zoomModal: document.getElementById('zoomModal'),
+        zoomBoardWrap: document.getElementById('zoomBoardWrap'),
+        closeZoomBtn: document.getElementById('closeZoomBtn'),
+        teacherCodeModal: document.getElementById('teacherCodeModal'),
+        teacherCodeInput: document.getElementById('teacherCodeInput'),
+        teacherCodeError: document.getElementById('teacherCodeError'),
+        teacherCodeSubmitBtn: document.getElementById('teacherCodeSubmitBtn'),
+        teacherCodeCancelBtn: document.getElementById('teacherCodeCancelBtn'),
+        teacherSolutionModal: document.getElementById('teacherSolutionModal'),
+        teacherSolTableBody: document.getElementById('teacherSolTableBody'),
+        closeTeacherSolBtn: document.getElementById('closeTeacherSolBtn'),
+        teacherApplySolutionBtn: document.getElementById('teacherApplySolutionBtn'),
+        teacherExitBtn: document.getElementById('teacherExitBtn')
+      };
 
-        // Aktionsbutton
-        const link = document.createElement("a");
-        link.className = "action-btn";
-        link.href = item.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.style.backgroundColor = item.buttonColor;
-        link.setAttribute("aria-label", `${item.buttonText}: ${item.title}`);
-        
-        link.innerHTML = `
-          <span>${item.buttonText}</span>
-          <span class="btn-arrow" aria-hidden="true">→</span>
-        `;
+      const prefersReducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Zusammensetzen
-        card.appendChild(topSection);
-        card.appendChild(link);
-        fragment.appendChild(card);
+      /* =====================================================================
+         3. WEB AUDIO API MINI-SOUNDS (100 % OFFLINE, STANDARDMÄSSIG STUMM)
+         ===================================================================== */
+      let audioCtx = null;
+
+      function getAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        if (!state.soundEnabled) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'place') {
+          // Zweistimmiger, glasklarer Apple-Einrast-Klang
+          const osc1 = ctx.createOscillator();
+          const gain1 = ctx.createGain();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(520, now);
+          osc1.frequency.exponentialRampToValueAtTime(840, now + 0.085);
+          gain1.gain.setValueAtTime(0.001, now);
+          gain1.gain.linearRampToValueAtTime(0.085, now + 0.012);
+          gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc1.connect(gain1).connect(ctx.destination);
+          osc1.start(now);
+          osc1.stop(now + 0.15);
+
+          const osc2 = ctx.createOscillator();
+          const gain2 = ctx.createGain();
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(1046.5, now + 0.03);
+          osc2.frequency.exponentialRampToValueAtTime(1318.5, now + 0.14);
+          gain2.gain.setValueAtTime(0.001, now + 0.03);
+          gain2.gain.linearRampToValueAtTime(0.045, now + 0.045);
+          gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc2.connect(gain2).connect(ctx.destination);
+          osc2.start(now + 0.03);
+          osc2.stop(now + 0.21);
+        } else if (type === 'skip') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(240, now + 0.08);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.055, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === 'remove') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(310, now + 0.07);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.05, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'success') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const t = now + idx * 0.085;
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.09, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.36);
+          });
+        } else if (type === 'error') {
+          [260, 210].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const t = now + idx * 0.11;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.07, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.18);
+          });
+        }
+      }
+
+      /* =====================================================================
+         4. SVG-HINTERGRUND DES FLUSSDIAGRAMMS (PFEILE, RAUTE, LABELS, SYMBOLE)
+         ===================================================================== */
+      function buildConnectorsSVG(suffix = 'main') {
+        const mDark = `arrDark-${suffix}`;
+        const mRed = `arrRed-${suffix}`;
+
+        return `
+        <svg class="flowchart-svg" viewBox="0 0 ${BOARD_W} ${BOARD_H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <marker id="${mDark}" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M1.5 1.5 L10 6 L1.5 10.5" fill="none" stroke="#1C1C1E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <marker id="${mRed}" viewBox="0 0 12 12" refX="9.5" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+              <path d="M1.5 1.5 L10 6 L1.5 10.5" fill="none" stroke="#E53935" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+
+          <!-- Hintergrund -->
+          <rect x="0" y="0" width="${BOARD_W}" height="${BOARD_H}" fill="#FFFFFF"/>
+
+          <!-- Entscheidungsraute hinter Feld 8 (visuelle Rauten-Spitzen, während das Ablagefeld exakt gleich groß bleibt) -->
+          <polygon points="580,640 778,704 580,768 382,704" fill="#F4F7FC" stroke="#1C1C1E" stroke-width="2.6" stroke-linejoin="round"/>
+
+          <!-- ================= PFEILE (MIT STOFFSTROM-IMPULS-ANKERN) ================= -->
+          <!-- Roter Kreislauf-Pfeil: Feld 11 -> Feld 1 -->
+          <path class="flow-edge" data-flow-slots="11,1" data-flow-color="#FF453A" d="M 100 968 L 42 968 Q 26 968 26 952 L 26 80 Q 26 64 42 64 L 63 64" fill="none" stroke="#E53935" stroke-width="3.8" stroke-linecap="round" marker-end="url(#${mRed})"/>
+
+          <!-- Feld 1 -> Nutzung -> Entsorgung -->
+          <path class="flow-edge" data-flow-slots="1" d="M 366 64 L 421 64" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+          <path class="flow-edge" data-flow-slots="1" d="M 696 64 L 753 64" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+
+          <!-- Entsorgung -> Feld 2 -->
+          <path class="flow-edge" data-flow-slots="2" d="M 909 94 L 909 110 Q 909 118 901 118 L 588 118 Q 580 118 580 126 L 580 133" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+
+          <!-- Feld 2 -> Feld 3 (Fehlwuerfe) & Feld 2 -> Feld 4 -->
+          <path class="flow-edge" data-flow-slots="2,3" d="M 432 182 L 262 182 Q 248 182 248 196 L 248 251" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+          <path class="flow-edge" data-flow-slots="2,4" d="M 728 182 L 898 182 Q 912 182 912 196 L 912 251" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+
+          <!-- Feld 3 & 4 Zusammenfuehrung -> Verzweigung Feld 5 & Feld 6 -->
+          <path class="flow-edge" data-flow-slots="3,4" d="M 248 344 L 248 358 Q 248 368 260 368 L 900 368 Q 912 368 912 358 L 912 344" fill="none" stroke="#1C1C1E" stroke-width="3.1"/>
+          <path class="flow-edge" data-flow-slots="3,4,5" d="M 580 368 L 580 380 Q 580 386 572 386 L 298 386 Q 286 386 286 398 L 286 411" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+          <path class="flow-edge" data-flow-slots="3,4,6" d="M 580 368 L 580 380 Q 580 386 588 386 L 862 386 Q 874 386 874 398 L 874 411" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+
+          <!-- Feld 5 -> Feld 7 -> Raute (Feld 8) -->
+          <path class="flow-edge" data-flow-slots="5,7" d="M 286 504 L 286 512 Q 286 518 294 518 L 572 518 Q 580 518 580 524 L 580 529" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+          <path class="flow-edge" data-flow-slots="7,8" d="M 580 622 L 580 636" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+
+          <!-- Raute (Feld 8) -> Feld 9 & Feld 10 -->
+          <path class="flow-edge" data-flow-slots="8,9" d="M 382 704 L 262 704 Q 248 704 248 718 L 248 787" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+          <path class="flow-edge" data-flow-slots="8,10" d="M 778 704 L 898 704 Q 912 704 912 718 L 912 787" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+
+          <!-- Feld 9 -> Feld 11 & Feld 10 -> Feld 12 -> Feld 13 -->
+          <path class="flow-edge" data-flow-slots="9,11" d="M 248 880 L 248 907" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+          <path class="flow-edge" data-flow-slots="10,12" d="M 912 880 L 912 907" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+          <path class="flow-edge" data-flow-slots="12,13" d="M 912 1000 L 912 1043" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
+
+          <!-- ================= PFEIL-BESCHRIFTUNGEN ================= -->
+          <text x="340" y="168" font-size="16.5" font-weight="700" fill="#1C1C1E" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Fehlwürfe</text>
+
+          <text x="266" y="392" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Recyclingfähige</text>
+          <text x="266" y="410" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Stoffe</text>
+
+          <text x="894" y="392" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Nicht recyclingfähige</text>
+          <text x="894" y="410" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Sortierreste</text>
+
+          <text x="242" y="688" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Qualität hoch &amp; rein</text>
+          <text x="920" y="688" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Qualität gering / verschmutzt</text>
+          <text x="894" y="1028" font-size="15.5" font-weight="700" fill="#1C1C1E" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Aus Kostengründen wahrscheinlich</text>
+
+          <!-- ================= VORGEGEBENE FELDER ================= -->
+          <rect x="426" y="34" width="270" height="60" rx="12" fill="#F2F3F7" stroke="#1C1C1E" stroke-width="2.6"/>
+          <text x="561" y="65" font-size="19" font-weight="800" fill="#1C1C1E" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Nutzung</text>
+
+          <rect x="758" y="34" width="302" height="60" rx="12" fill="#F2F3F7" stroke="#1C1C1E" stroke-width="2.6"/>
+          <text x="909" y="65" font-size="19" font-weight="800" fill="#1C1C1E" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Entsorgung</text>
+
+          <!-- ================= STATUS-SYMBOLE (HÄKCHEN & KREUZE) ================= -->
+          <!-- Gruener Haken links neben Feld 11 -->
+          <g transform="translate(68, 926)">
+            <circle cx="0" cy="0" r="17" fill="#16A34A"/>
+            <path d="M -7 0.5 L -2 5.5 L 7.5 -5" fill="none" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Rotes Kreuz rechts neben Feld 6 -->
+          <g transform="translate(1062, 460)">
+            <circle cx="0" cy="0" r="18" fill="#EF4444"/>
+            <path d="M -6.5 -6.5 L 6.5 6.5 M 6.5 -6.5 L -6.5 6.5" fill="none" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/>
+          </g>
+
+          <!-- Rotes Kreuz rechts neben Feld 13 -->
+          <g transform="translate(1096, 1092)">
+            <circle cx="0" cy="0" r="18" fill="#EF4444"/>
+            <path d="M -6.5 -6.5 L 6.5 6.5 M 6.5 -6.5 L -6.5 6.5" fill="none" stroke="#FFFFFF" stroke-width="3.3" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+      }
+
+      /* =====================================================================
+         5. FISHER-YATES MISCHEN & NEUSTART
+         ===================================================================== */
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function clearHintTimer() {
+        if (state.hintTimer) {
+          clearInterval(state.hintTimer);
+          state.hintTimer = null;
+        }
+      }
+
+      function resetRound({ resetAttempts = false } = {}) {
+        clearHintTimer();
+        state.phase = 'playing';
+        state.hintWrongIds.clear();
+        state.inFlightSlots.clear();
+        document.querySelectorAll('.drag-proxy').forEach(n => n.remove());
+        if (resetAttempts) state.attempts = 0;
+
+        SLOTS.forEach(s => { state.placements[s.id] = null; });
+        const pool = state.mode === 'profi'
+          ? [...BASE_CARDS, ...DISTRACTOR_CARDS]
+          : [...BASE_CARDS];
+        state.deck = shuffleArray(pool.map(c => c.id));
+
+        el.transferCard.classList.remove('is-visible');
+        el.transferCard.removeAttribute('open');
+        el.reviewBar.classList.remove('is-visible');
+        el.hintBanner.classList.remove('is-visible');
+
+        closeAllModals();
+        renderAll();
+      }
+
+      /* =====================================================================
+         6. EXAKT GLEICH GROSSE FELDER IM FLUSSDIAGRAMM + SCHRIFT-NORMALISIERUNG
+         ===================================================================== */
+      function buildSlotsDOM() {
+        el.slotsLayer.innerHTML = '';
+        for (const slot of SLOTS) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'drop-slot';
+          btn.dataset.slotId = String(slot.id);
+          btn.style.left = ((slot.x / BOARD_W) * 100).toFixed(4) + '%';
+          btn.style.top = ((slot.y / BOARD_H) * 100).toFixed(4) + '%';
+          btn.setAttribute('aria-label', `Freies Feld ${slot.id} im Stoffstromschema`);
+          btn.addEventListener('click', () => handleSlotTap(slot.id));
+          btn.addEventListener('pointerdown', (e) => handlePlacedCardPointerDown(e, slot.id));
+          el.slotsLayer.appendChild(btn);
+        }
+      }
+
+      function normalizeSlotSizes() {
+        const firstSlot = el.slotsLayer.querySelector('.drop-slot');
+        if (!firstSlot) return;
+        const rect = firstSlot.getBoundingClientRect();
+        if (rect.width < 60 || rect.height < 30) return;
+
+        // Pruefen, ob der laengste Kartentext bei 13.5px bequem in die einheitliche Feldhoehe passt;
+        // falls das Board schmaler ist, Schriftgroesse sanft fuer alle Felder einheitlich anpassen.
+        const allCards = [...BASE_CARDS, ...DISTRACTOR_CARDS];
+        const candidates = [13.5, 12.8, 12.2, 11.5];
+        let chosenSize = 11.5;
+
+        for (const fs of candidates) {
+          let fitsAll = true;
+          el.slotMeasurer.innerHTML = '';
+          for (const card of allCards) {
+            const probe = document.createElement('div');
+            probe.className = 'drop-slot is-filled';
+            probe.style.position = 'static';
+            probe.style.width = rect.width + 'px';
+            probe.style.height = 'auto';
+            probe.innerHTML = `
+              <span class="slot-num">13</span>
+              <span class="slot-body"><span class="slot-placed-text" style="font-size:${fs}px">${card.text}</span></span>
+              <span class="slot-remove-hint">↺</span>
+            `;
+            el.slotMeasurer.appendChild(probe);
+            if (probe.getBoundingClientRect().height > rect.height - 2) {
+              fitsAll = false;
+              break;
+            }
+          }
+          if (fitsAll) {
+            chosenSize = fs;
+            break;
+          }
+        }
+        el.slotMeasurer.innerHTML = '';
+        document.documentElement.style.setProperty('--slot-font-size', chosenSize + 'px');
+      }
+
+      /* =====================================================================
+         7. RENDERING
+         ===================================================================== */
+      function getFilledCount() {
+        return SLOTS.reduce((acc, s) => acc + (state.placements[s.id] ? 1 : 0), 0);
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function renderAll({ animateTopCard = false } = {}) {
+        const filledCount = getFilledCount();
+        const totalSlots = SLOTS.length;
+        const allFilled = filledCount === totalSlots;
+        const remainingCards = state.deck.length;
+
+        el.progressText.textContent = `${filledCount} / ${totalSlots} Felder belegt`;
+        el.progressPill.classList.toggle('is-full', allFilled);
+        el.profiPill.classList.toggle('is-visible', state.mode === 'profi');
+
+        el.deckCounter.textContent = remainingCards === 1
+          ? '1 Karte im Stapel'
+          : `${remainingCards} Karten im Stapel`;
+
+        el.ghost1.style.opacity = remainingCards >= 2 ? '0.92' : '0';
+        el.ghost2.style.opacity = remainingCards >= 3 ? '0.72' : '0';
+
+        if (state.phase === 'review-success') {
+          el.activeCard.style.display = 'none';
+          el.deckEmptyState.style.display = 'flex';
+          el.deckEmptyState.classList.remove('is-distractor-left');
+          el.deckEmptyState.textContent = 'Alle 13 Felder im Stoffstromschema sind richtig zugeordnet!';
+        } else if (remainingCards === 0) {
+          el.activeCard.style.display = 'none';
+          el.deckEmptyState.style.display = 'flex';
+          el.deckEmptyState.classList.remove('is-distractor-left');
+          el.deckEmptyState.textContent = 'Alle Karten platziert – klicke jetzt auf „Jetzt überprüfen“!';
+        } else if (allFilled && state.mode === 'profi') {
+          el.activeCard.style.display = 'none';
+          el.deckEmptyState.style.display = 'flex';
+          el.deckEmptyState.classList.add('is-distractor-left');
+          el.deckEmptyState.textContent = `Alle 13 Felder belegt (${remainingCards} Ablenker bleiben auf dem Stapel). Jetzt überprüfen!`;
+        } else {
+          const topCard = CARD_MAP.get(state.deck[0]);
+          el.deckEmptyState.style.display = 'none';
+          el.activeCard.style.display = 'flex';
+          el.activeCardText.textContent = topCard ? topCard.text : '';
+          if (animateTopCard && !prefersReducedMotion()) {
+            el.activeCard.classList.remove('is-entering');
+            void el.activeCard.offsetWidth;
+            el.activeCard.classList.add('is-entering');
+          }
+        }
+
+        const canSkip = state.phase === 'playing' && remainingCards > 1 && !(allFilled && state.mode === 'profi');
+        el.skipCardBtn.disabled = !canSkip;
+
+        const canCheck = state.phase === 'playing' && allFilled;
+        el.checkBtn.disabled = !canCheck;
+        el.checkBtn.setAttribute('aria-disabled', String(!canCheck));
+        if (state.phase === 'review-success') {
+          el.checkBtnText.textContent = 'Korrekt gelöst';
+        } else if (allFilled) {
+          el.checkBtnText.textContent = 'Jetzt überprüfen';
+        } else {
+          const open = totalSlots - filledCount;
+          el.checkBtnText.textContent = open === 1 ? 'Noch 1 freies Feld' : `Noch ${open} freie Felder`;
+        }
+
+        const isSuccess = state.phase === 'review-success';
+        for (const slot of SLOTS) {
+          const isFlyingHere = state.inFlightSlots.has(slot.id);
+          const cardId = isFlyingHere ? null : state.placements[slot.id];
+          const card = cardId ? CARD_MAP.get(cardId) : null;
+          const slotEl = el.slotsLayer.querySelector(`.drop-slot[data-slot-id="${slot.id}"]`);
+          const isHintWrong = state.phase === 'hint-preview' && state.hintWrongIds.has(slot.id);
+          if (!slotEl) continue;
+
+          slotEl.classList.toggle('is-filled', Boolean(card) && !isSuccess);
+          slotEl.classList.toggle('is-success', isSuccess);
+          slotEl.classList.toggle('is-hint-error', isHintWrong);
+
+          if (card) {
+            slotEl.setAttribute('aria-label', `Feld ${slot.id}: ${card.text}. ${isSuccess ? 'Korrekt zugeordnet.' : 'Antippen zum Zurücklegen.'}`);
+            slotEl.innerHTML = `
+              <span class="slot-num num">${slot.id}</span>
+              <span class="slot-body"><span class="slot-placed-text">${escapeHtml(card.text)}</span></span>
+              <span class="slot-remove-hint" aria-hidden="true">${isSuccess ? '✓' : '↺'}</span>
+            `;
+          } else {
+            slotEl.setAttribute('aria-label', `Freies Feld ${slot.id}. Antippen zum Ablegen der obersten Karte.`);
+            slotEl.innerHTML = `
+              <span class="slot-num num">${slot.id}</span>
+              <span class="slot-body"><span class="slot-placeholder">Freies Feld</span></span>
+            `;
+          }
+        }
+      }
+
+      /* =====================================================================
+         8. ABLEGEN (FLIP + NATUR-WELLE), ZURÜCKLEGEN, ÜBERSPRINGEN
+         ===================================================================== */
+      function handleSlotTap(slotId) {
+        if (state.phase !== 'playing') return;
+        if (state.inFlightSlots.has(slotId)) return;
+        const currentCardId = state.placements[slotId];
+
+        if (currentCardId) {
+          state.placements[slotId] = null;
+          state.deck.unshift(currentCardId);
+          playSound('remove');
+          renderAll({ animateTopCard: true });
+          return;
+        }
+
+        if (state.deck.length === 0) return;
+        const sourceRect = el.activeCard.getBoundingClientRect();
+        const targetEl = el.slotsLayer.querySelector(`.drop-slot[data-slot-id="${slotId}"]`);
+        placeTopCardIntoSlot(slotId, sourceRect, targetEl);
+      }
+
+      function placeTopCardIntoSlot(slotId, fromRect, targetEl, { skipFly = false } = {}) {
+        if (state.phase !== 'playing' || state.deck.length === 0) return;
+        if (state.placements[slotId]) return;
+
+        const cardId = state.deck.shift();
+        const card = CARD_MAP.get(cardId);
+        state.placements[slotId] = cardId;
+
+        const finalize = () => {
+          state.inFlightSlots.delete(slotId);
+          renderAll({ animateTopCard: skipFly });
+          const slotEl = el.slotsLayer.querySelector(`.drop-slot[data-slot-id="${slotId}"]`);
+          if (slotEl) playDropEffect(slotEl, slotId);
+          playSound('place');
+        };
+
+        if (skipFly || !fromRect || !targetEl || prefersReducedMotion() || fromRect.width === 0) {
+          finalize();
+          return;
+        }
+
+        // 3D-Bogenflug (quadratische Bezier-Kurve) + leuchtende Kometenspur auf dem 60-FPS-Canvas
+        state.inFlightSlots.add(slotId);
+        renderAll({ animateTopCard: true });
+
+        const toRect = targetEl.getBoundingClientRect();
+        const flyW = Math.min(Math.max(toRect.width, 220), 300);
+        const startX = fromRect.left + (fromRect.width - flyW) / 2;
+        const startY = fromRect.top + (fromRect.height - 54) / 2;
+        const endX = toRect.left + (toRect.width - flyW) / 2;
+        const endY = toRect.top + (toRect.height - 54) / 2;
+
+        // Sanfter seitlicher Bogen fuer spektakulaere Flugbahn
+        const dx = endX - startX;
+        const dy = endY - startY;
+        const dist = Math.hypot(dx, dy);
+        const curveSign = dx >= 0 ? 1 : -1;
+        const ctrlX = (startX + endX) / 2 + curveSign * Math.min(95, dist * 0.16);
+        const ctrlY = Math.min(startY, endY) - Math.min(110, 42 + dist * 0.14);
+
+        const flyer = document.createElement('div');
+        flyer.className = 'drag-proxy';
+        flyer.textContent = card.text;
+        flyer.style.width = flyW + 'px';
+        flyer.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(1.02)`;
+        document.body.appendChild(flyer);
+
+        const duration = Math.min(390, Math.max(270, 230 + dist * 0.16));
+        const t0 = performance.now();
+        let lastTrailTime = 0;
+
+        function animateFlight(now) {
+          if (!state.inFlightSlots.has(slotId)) {
+            flyer.remove();
+            return;
+          }
+          const raw = Math.min(1, (now - t0) / duration);
+          // Sanftes Beschleunigen und federndes Abbremsen kurz vor dem Einrasten
+          const t = 1 - Math.pow(1 - raw, 3);
+          const inv = 1 - t;
+
+          const x = inv * inv * startX + 2 * inv * t * ctrlX + t * t * endX;
+          const y = inv * inv * startY + 2 * inv * t * ctrlY + t * t * endY;
+
+          // 3D-Auftrieb am Scheitelpunkt + leichte dynamische Neigung
+          const arcLift = Math.sin(raw * Math.PI);
+          const scale = 1 + arcLift * 0.13 - raw * 0.05;
+          const rotZ = curveSign * arcLift * 7.5;
+          const rotX = arcLift * 14;
+          const rotY = -curveSign * arcLift * 10;
+
+          flyer.style.transform = `perspective(900px) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotateZ(${rotZ.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
+
+          // Leuchtspur-Partikel entlang der Flugbahn
+          if (now - lastTrailTime > 18 && raw < 0.94) {
+            lastTrailTime = now;
+            spawnTrailMote(x + flyW / 2, y + 26, curveSign);
+          }
+
+          if (raw < 1) {
+            requestAnimationFrame(animateFlight);
+          } else {
+            flyer.remove();
+            finalize();
+          }
+        }
+
+        requestAnimationFrame(animateFlight);
+      }
+
+      function skipTopCard() {
+        if (state.phase !== 'playing' || state.deck.length <= 1) return;
+        playSound('skip');
+
+        if (prefersReducedMotion()) {
+          state.deck.push(state.deck.shift());
+          renderAll();
+          return;
+        }
+
+        el.activeCard.classList.add('is-skipping');
+        setTimeout(() => {
+          el.activeCard.classList.remove('is-skipping');
+          state.deck.push(state.deck.shift());
+          renderAll({ animateTopCard: true });
+        }, 160);
+      }
+
+      /* =====================================================================
+         9. POINTER EVENTS DRAG-AND-DROP (60 FPS, MAUS + TOUCH + STIFT)
+         ===================================================================== */
+      let dragSession = null;
+
+      function startDrag(e, { cardId, sourceType, fromSlotId, sourceEl }) {
+        if (state.phase !== 'playing') return;
+        if (e.button !== undefined && e.button !== 0) return;
+
+        const rect = sourceEl.getBoundingClientRect();
+        dragSession = {
+          pointerId: e.pointerId,
+          cardId,
+          sourceType,
+          fromSlotId,
+          sourceEl,
+          startX: e.clientX,
+          startY: e.clientY,
+          lastX: e.clientX,
+          lastY: e.clientY,
+          tiltZ: 0,
+          tiltX: 0,
+          lastTrailTime: 0,
+          offsetX: e.clientX - rect.left,
+          offsetY: e.clientY - rect.top,
+          width: Math.min(rect.width, 300),
+          active: false,
+          proxy: null,
+          hoverSlotId: null
+        };
+        try { sourceEl.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+
+      el.activeCard.addEventListener('pointerdown', (e) => {
+        if (state.phase !== 'playing' || state.deck.length === 0) return;
+        if (getFilledCount() === SLOTS.length && state.mode === 'profi') return;
+        startDrag(e, {
+          cardId: state.deck[0],
+          sourceType: 'deck',
+          fromSlotId: null,
+          sourceEl: el.activeCard
+        });
       });
 
-      container.appendChild(fragment);
-    }
+      function handlePlacedCardPointerDown(e, slotId) {
+        if (state.phase !== 'playing') return;
+        if (e.pointerType === 'touch') return;
+        const cardId = state.placements[slotId];
+        if (!cardId) return;
+        startDrag(e, {
+          cardId,
+          sourceType: 'slot',
+          fromSlotId: slotId,
+          sourceEl: e.currentTarget
+        });
+      }
 
-    // Initialisierung nach DOM-Aufbau
-    document.addEventListener("DOMContentLoaded", () => {
-      renderResources(linksConfig);
-    });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragSession || e.pointerId !== dragSession.pointerId) return;
+        const dx = e.clientX - dragSession.startX;
+        const dy = e.clientY - dragSession.startY;
+
+        if (!dragSession.active) {
+          if (Math.hypot(dx, dy) < 8) return;
+          dragSession.active = true;
+          const card = CARD_MAP.get(dragSession.cardId);
+          const proxy = document.createElement('div');
+          proxy.className = 'drag-proxy';
+          proxy.textContent = card.text;
+          proxy.style.width = dragSession.width + 'px';
+          document.body.appendChild(proxy);
+          dragSession.proxy = proxy;
+          dragSession.sourceEl.style.opacity = '0.35';
+        }
+
+        e.preventDefault();
+        const x = e.clientX - dragSession.offsetX;
+        const y = e.clientY - dragSession.offsetY;
+        const vx = e.clientX - dragSession.lastX;
+        const vy = e.clientY - dragSession.lastY;
+        dragSession.lastX = e.clientX;
+        dragSession.lastY = e.clientY;
+
+        // Sanfte, gedämpfte 3D-Neigung nach Bewegungsrichtung
+        const targetZ = Math.max(-11, Math.min(11, vx * 0.45));
+        const targetX = Math.max(-10, Math.min(10, -vy * 0.35));
+        dragSession.tiltZ += (targetZ - dragSession.tiltZ) * 0.28;
+        dragSession.tiltX += (targetX - dragSession.tiltX) * 0.28;
+
+        dragSession.proxy.style.transform = `perspective(900px) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(1.06) rotateZ(${dragSession.tiltZ.toFixed(1)}deg) rotateX(${dragSession.tiltX.toFixed(1)}deg)`;
+
+        const now = performance.now();
+        if (!prefersReducedMotion() && Math.hypot(vx, vy) > 7 && now - dragSession.lastTrailTime > 36) {
+          dragSession.lastTrailTime = now;
+          spawnTrailMote(e.clientX, e.clientY, vx >= 0 ? 1 : -1);
+        }
+
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        const slotNode = hit ? hit.closest('.drop-slot') : null;
+        const hitSlotId = slotNode ? Number(slotNode.dataset.slotId) : null;
+
+        if (hitSlotId !== dragSession.hoverSlotId) {
+          el.slotsLayer.querySelectorAll('.is-drag-over').forEach(n => n.classList.remove('is-drag-over'));
+          dragSession.hoverSlotId = hitSlotId;
+          if (slotNode) slotNode.classList.add('is-drag-over');
+        }
+      }, { passive: false });
+
+      function finishDrag(e) {
+        if (!dragSession || e.pointerId !== dragSession.pointerId) return;
+        const session = dragSession;
+        dragSession = null;
+
+        el.slotsLayer.querySelectorAll('.is-drag-over').forEach(n => n.classList.remove('is-drag-over'));
+        session.sourceEl.style.opacity = '';
+        if (session.proxy) session.proxy.remove();
+
+        if (!session.active) return;
+
+        const suppressClick = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+        window.addEventListener('click', suppressClick, { capture: true, once: true });
+        setTimeout(() => window.removeEventListener('click', suppressClick, { capture: true }), 80);
+
+        const targetSlotId = session.hoverSlotId;
+        if (targetSlotId === null) return;
+
+        if (session.sourceType === 'deck') {
+          if (!state.placements[targetSlotId]) {
+            placeTopCardIntoSlot(targetSlotId, null, null, { skipFly: true });
+          } else {
+            const displaced = state.placements[targetSlotId];
+            state.deck.shift();
+            state.placements[targetSlotId] = session.cardId;
+            state.deck.unshift(displaced);
+            renderAll({ animateTopCard: true });
+            const slotEl = el.slotsLayer.querySelector(`.drop-slot[data-slot-id="${targetSlotId}"]`);
+            if (slotEl) playDropEffect(slotEl, targetSlotId);
+            playSound('place');
+          }
+        } else if (session.sourceType === 'slot' && targetSlotId !== session.fromSlotId) {
+          const targetExisting = state.placements[targetSlotId];
+          state.placements[targetSlotId] = session.cardId;
+          state.placements[session.fromSlotId] = targetExisting || null;
+          renderAll();
+          const slotEl = el.slotsLayer.querySelector(`.drop-slot[data-slot-id="${targetSlotId}"]`);
+          if (slotEl) playDropEffect(slotEl, targetSlotId);
+          playSound('place');
+        }
+      }
+
+      window.addEventListener('pointerup', finishDrag);
+      window.addEventListener('pointercancel', finishDrag);
+
+      /* =====================================================================
+         10. STRENGE ÜBERPRÜFUNG, JUBEL, FEHLER-MODAL & 3-SEK.-HILFE
+         ===================================================================== */
+      function checkSolution() {
+        if (state.phase !== 'playing') return;
+        if (getFilledCount() < SLOTS.length) return;
+        state.inFlightSlots.clear();
+        document.querySelectorAll('.drag-proxy').forEach(n => n.remove());
+
+        const wrongSlotIds = [];
+        for (const slot of SLOTS) {
+          const cardId = state.placements[slot.id];
+          const card = CARD_MAP.get(cardId);
+          if (!card || card.matchKey !== slot.expectedKey) {
+            wrongSlotIds.push(slot.id);
+          }
+        }
+
+        if (wrongSlotIds.length === 0) {
+          state.phase = 'review-success';
+          state.gameSolvedOnce = true;
+          updateLayerUI();
+          const totalTries = state.attempts + 1;
+          el.successAttemptPill.textContent = totalTries === 1
+            ? 'Gelöst im 1. Versuch'
+            : `Stark durchgehalten – gelöst im ${totalTries}. Versuch`;
+          el.reviewBarText.textContent = `Alle 13 Felder richtig (${totalTries}. Versuch).`;
+
+          renderAll();
+          el.reviewBar.classList.add('is-visible');
+          el.transferCard.classList.add('is-visible');
+
+          playSound('success');
+          launchConfetti();
+          openModal(el.successModal);
+        } else {
+          state.attempts += 1;
+          state.phase = 'error-modal';
+          state.hintWrongIds = new Set(wrongSlotIds);
+
+          const count = wrongSlotIds.length;
+          el.errorCountBadge.textContent = count === 1 ? '1 Fehler' : `${count} Fehler`;
+          el.errorModalTitle.textContent = count <= 2 ? 'Fast geschafft!' : 'Noch nicht ganz richtig';
+          el.errorModalDesc.textContent = count === 1
+            ? 'Ein einziges Feld passt noch nicht zum Pfeil im Schema. Probier es gleich noch einmal – diesmal klappt es!'
+            : 'Schau dir besonders die Abzweigungen bei Fehlwürfen und der Qualitätsprüfung im Schema an und ordne alle Karten neu zu.';
+
+          el.showWrongHintBtn.style.display = state.attempts >= 3 ? 'inline-flex' : 'none';
+
+          playSound('error');
+          openModal(el.errorModal);
+        }
+      }
+
+      function triggerThreeSecondHint() {
+        closeModal(el.errorModal);
+        state.phase = 'hint-preview';
+        renderAll();
+
+        let secondsLeft = 3;
+        el.hintCountdown.textContent = String(secondsLeft);
+        el.hintBanner.classList.add('is-visible');
+
+        clearHintTimer();
+        state.hintTimer = setInterval(() => {
+          secondsLeft -= 1;
+          if (secondsLeft <= 0) {
+            clearHintTimer();
+            resetRound({ resetAttempts: false });
+          } else {
+            el.hintCountdown.textContent = String(secondsLeft);
+          }
+        }, 1000);
+      }
+
+      /* =====================================================================
+         11. GPU-EFFEKTE (3D-IMPACT, SCHOCKWELLEN, STOFFSTROM-IMPULSE & KONFETTI)
+         ===================================================================== */
+      const fx = {
+        ctx: el.fxCanvas.getContext('2d'),
+        particles: [],
+        waves: [],
+        pulses: [],
+        rafId: null,
+        lastTime: 0
+      };
+
+      function resizeFxCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        el.fxCanvas.width = Math.floor(window.innerWidth * dpr);
+        el.fxCanvas.height = Math.floor(window.innerHeight * dpr);
+        fx.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnTrailMote(x, y, dirSign = 1) {
+        if (prefersReducedMotion()) return;
+        const colors = ['#007AFF', '#34C759', '#5AC8FA', '#30D158'];
+        fx.particles.push({
+          kind: 'mote',
+          x: x + (Math.random() - 0.5) * 14,
+          y: y + (Math.random() - 0.5) * 10,
+          vx: -dirSign * (15 + Math.random() * 28) + (Math.random() - 0.5) * 16,
+          vy: -12 + (Math.random() - 0.5) * 24,
+          size: 3 + Math.random() * 3.2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 0,
+          maxLife: 0.34 + Math.random() * 0.14
+        });
+        startFxLoop();
+      }
+
+      function spawnFlowPulses(slotId) {
+        const svg = el.flowchartSvgHost.querySelector('svg');
+        if (!svg || !svg.getScreenCTM) return;
+        const ctm = svg.getScreenCTM();
+        if (!ctm) return;
+
+        const edges = svg.querySelectorAll('.flow-edge');
+        const idStr = String(slotId);
+
+        edges.forEach(pathEl => {
+          const linked = (pathEl.dataset.flowSlots || '').split(',');
+          if (!linked.includes(idStr)) return;
+          if (typeof pathEl.getTotalLength !== 'function') return;
+
+          const totalLen = pathEl.getTotalLength();
+          if (!totalLen || totalLen < 10) return;
+
+          // Entlang der exakten SVG-Kurve in Bildschirmkoordinaten abtasten
+          const samples = Math.min(44, Math.max(12, Math.ceil(totalLen / 18)));
+          const pts = [];
+          for (let i = 0; i <= samples; i++) {
+            const pt = pathEl.getPointAtLength((i / samples) * totalLen);
+            const sx = pt.x * ctm.a + pt.y * ctm.c + ctm.e;
+            const sy = pt.x * ctm.b + pt.y * ctm.d + ctm.f;
+            pts.push({ x: sx, y: sy });
+          }
+
+          const customColor = pathEl.dataset.flowColor || '#007AFF';
+          fx.pulses.push({
+            pts,
+            color: customColor,
+            glowColor: customColor === '#FF453A' ? 'rgba(255, 69, 58, 0.45)' : 'rgba(52, 199, 89, 0.5)',
+            life: 0,
+            maxLife: Math.min(0.75, Math.max(0.38, totalLen / 720))
+          });
+        });
+      }
+
+      function playDropEffect(slotEl, slotId = null) {
+        if (prefersReducedMotion()) return;
+        slotEl.classList.remove('is-snap', 'is-sheen');
+        void slotEl.offsetWidth;
+        slotEl.classList.add('is-snap', 'is-sheen');
+
+        const rect = slotEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        // 1. Zwei zeitversetzte leuchtende Schockwellen-Ringe + sanfter Impact-Lichtblitz
+        fx.waves.push(
+          {
+            x: rect.left,
+            y: rect.top,
+            w: rect.width,
+            h: rect.height,
+            r: 13,
+            color: '#34C759',
+            delay: 0,
+            life: 0,
+            maxLife: 0.52,
+            expand: 28,
+            lineWidth: 3.4,
+            fillGlow: true
+          },
+          {
+            x: rect.left,
+            y: rect.top,
+            w: rect.width,
+            h: rect.height,
+            r: 13,
+            color: '#007AFF',
+            delay: 0.085,
+            life: 0,
+            maxLife: 0.62,
+            expand: 44,
+            lineWidth: 2.2,
+            fillGlow: false
+          }
+        );
+
+        // 2. 20 mehrformige Eco-Kreislauf-Partikel vom gesamten Kartenrand aus
+        const colors = ['#34C759', '#007AFF', '#30D158', '#5AC8FA', '#34D399', '#60A5FA'];
+        const shapes = ['orb', 'star', 'diamond', 'arc'];
+        for (let i = 0; i < 20; i++) {
+          const angle = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.28;
+          // Startpunkte leicht um den Kartenumfang verteilt
+          const edgeX = cx + Math.cos(angle) * (rect.width * 0.42);
+          const edgeY = cy + Math.sin(angle) * (rect.height * 0.42);
+          const speed = 75 + Math.random() * 145;
+          const shape = i % 5 === 0 ? 'arc' : shapes[i % 3];
+          fx.particles.push({
+            kind: 'eco',
+            shape,
+            x: edgeX,
+            y: edgeY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 18,
+            size: shape === 'arc' ? (6.5 + Math.random() * 3) : (3.2 + Math.random() * 3.4),
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 11,
+            color: colors[i % colors.length],
+            life: 0,
+            maxLife: 0.48 + Math.random() * 0.24
+          });
+        }
+
+        // 3. Stoffstrom-Energieimpulse entlang der angrenzenden Flussdiagramm-Pfeile
+        if (slotId !== null) {
+          spawnFlowPulses(slotId);
+        }
+
+        startFxLoop();
+      }
+
+      function launchConfetti() {
+        if (prefersReducedMotion()) return;
+        const colors = ['#007AFF', '#34C759', '#FF9500', '#AF52DE', '#FFCC00'];
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        for (let i = 0; i < 120; i++) {
+          const fromLeft = i % 2 === 0;
+          const originX = fromLeft ? w * 0.25 : w * 0.75;
+          const originY = h * 0.36;
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+          const speed = 260 + Math.random() * 440;
+          fx.particles.push({
+            kind: 'confetti',
+            x: originX + (Math.random() - 0.5) * 60,
+            y: originY + (Math.random() - 0.5) * 30,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 90,
+            w: 7 + Math.random() * 6,
+            h: 4 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 10,
+            color: colors[i % colors.length],
+            life: 0,
+            maxLife: 2.2 + Math.random() * 0.9
+          });
+        }
+        startFxLoop();
+      }
+
+      function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawFourPointStar(ctx, size) {
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const rad = i % 2 === 0 ? size : size * 0.34;
+          const a = (Math.PI * i) / 4;
+          const px = Math.cos(a) * rad;
+          const py = Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function startFxLoop() {
+        if (fx.rafId) return;
+        fx.lastTime = performance.now();
+        fx.rafId = requestAnimationFrame(stepFx);
+      }
+
+      function stepFx(now) {
+        if (document.hidden) {
+          fx.rafId = null;
+          return;
+        }
+        const dt = Math.min((now - fx.lastTime) / 1000, 0.05);
+        fx.lastTime = now;
+
+        const ctx = fx.ctx;
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        // A) Schockwellen-Ringe + weicher Aufprall-Glow
+        for (let i = fx.waves.length - 1; i >= 0; i--) {
+          const wv = fx.waves[i];
+          if (wv.delay > 0) {
+            wv.delay -= dt;
+            continue;
+          }
+          wv.life += dt;
+          if (wv.life >= wv.maxLife) {
+            fx.waves.splice(i, 1);
+            continue;
+          }
+          const t = wv.life / wv.maxLife;
+          const ease = 1 - Math.pow(1 - t, 3);
+          const pad = ease * wv.expand;
+          const alpha = (1 - t) * (1 - t);
+
+          ctx.save();
+          if (wv.fillGlow && t < 0.45) {
+            const flashAlpha = (1 - t / 0.45) * 0.22;
+            ctx.globalAlpha = flashAlpha;
+            ctx.fillStyle = '#34C759';
+            drawRoundedRectPath(ctx, wv.x - pad * 0.25, wv.y - pad * 0.25, wv.w + pad * 0.5, wv.h + pad * 0.5, wv.r + pad * 0.2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = alpha * 0.9;
+          ctx.strokeStyle = wv.color;
+          ctx.lineWidth = Math.max(0.8, wv.lineWidth * (1 - t * 0.6));
+          drawRoundedRectPath(ctx, wv.x - pad, wv.y - pad, wv.w + pad * 2, wv.h + pad * 2, wv.r + pad * 0.45);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // B) Leuchtende Stoffstrom-Impulse entlang der Flussdiagramm-Pfeile
+        for (let i = fx.pulses.length - 1; i >= 0; i--) {
+          const pl = fx.pulses[i];
+          pl.life += dt;
+          if (pl.life >= pl.maxLife) {
+            fx.pulses.splice(i, 1);
+            continue;
+          }
+          const t = pl.life / pl.maxLife;
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const pts = pl.pts;
+          const headIdx = ease * (pts.length - 1);
+          const tailLen = Math.max(3, Math.floor(pts.length * 0.26));
+          const startIdx = Math.max(0, Math.floor(headIdx - tailLen));
+          const endIdx = Math.min(pts.length - 1, Math.ceil(headIdx));
+          const fade = Math.sin(t * Math.PI);
+
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          // Aeusserer Lichtschweif
+          ctx.globalAlpha = fade * 0.45;
+          ctx.strokeStyle = pl.glowColor;
+          ctx.lineWidth = 9;
+          ctx.beginPath();
+          for (let k = startIdx; k <= endIdx; k++) {
+            if (k === startIdx) ctx.moveTo(pts[k].x, pts[k].y);
+            else ctx.lineTo(pts[k].x, pts[k].y);
+          }
+          ctx.stroke();
+
+          // Innerer heller Kern
+          ctx.globalAlpha = fade * 0.95;
+          ctx.strokeStyle = pl.color;
+          ctx.lineWidth = 3.8;
+          ctx.stroke();
+
+          // Leuchtender Impuls-Kopf
+          const headPt = pts[Math.min(pts.length - 1, Math.round(headIdx))];
+          ctx.fillStyle = '#FFFFFF';
+          ctx.globalAlpha = fade;
+          ctx.beginPath();
+          ctx.arc(headPt.x, headPt.y, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // C) Partikel (Kometenspur, Eco-Kreislauf-Burst & Konfetti)
+        const drag = Math.pow(0.06, dt);
+        for (let i = fx.particles.length - 1; i >= 0; i--) {
+          const p = fx.particles[i];
+          p.life += dt;
+          if (p.life >= p.maxLife) {
+            fx.particles.splice(i, 1);
+            continue;
+          }
+          const progress = p.life / p.maxLife;
+          const alpha = 1 - progress * progress;
+
+          if (p.kind === 'mote') {
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vx *= drag;
+            p.vy *= drag;
+            ctx.save();
+            ctx.globalAlpha = alpha * 0.72;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * (1 - progress * 0.65), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          } else if (p.kind === 'eco') {
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vx *= drag;
+            p.vy = p.vy * drag + 95 * dt;
+            p.rot += p.vRot * dt;
+            const s = p.size * (1 - progress * 0.35);
+
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.strokeStyle = p.color;
+
+            if (p.shape === 'orb') {
+              ctx.beginPath();
+              ctx.arc(0, 0, s, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (p.shape === 'star') {
+              drawFourPointStar(ctx, s * 1.35);
+            } else if (p.shape === 'diamond') {
+              ctx.beginPath();
+              ctx.moveTo(0, -s * 1.25);
+              ctx.lineTo(s * 0.85, 0);
+              ctx.lineTo(0, s * 1.25);
+              ctx.lineTo(-s * 0.85, 0);
+              ctx.closePath();
+              ctx.fill();
+            } else {
+              // Mini-Kreislaufbogen
+              ctx.lineWidth = 2.1;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.arc(0, 0, s, 0, Math.PI * 1.35);
+              ctx.stroke();
+            }
+            ctx.restore();
+          } else {
+            p.vy += 680 * dt;
+            p.vx *= 0.992;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vRot * dt;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        if (fx.particles.length > 0 || fx.waves.length > 0 || fx.pulses.length > 0) {
+          fx.rafId = requestAnimationFrame(stepFx);
+        } else {
+          fx.rafId = null;
+        }
+      }
+
+      /* =====================================================================
+         12. VOLLBILD-LUPE & LEHRKRAFT-MODUS (MASTERCODE 86)
+         ===================================================================== */
+      function openModal(backdropEl) {
+        backdropEl.classList.add('is-open');
+      }
+
+      function closeModal(backdropEl) {
+        backdropEl.classList.remove('is-open');
+      }
+
+      function closeAllModals() {
+        [el.errorModal, el.successModal, el.zoomModal, el.teacherCodeModal, el.teacherSolutionModal]
+          .forEach(m => m.classList.remove('is-open'));
+      }
+
+      function renderZoomSnapshot() {
+        const isSuccess = state.phase === 'review-success';
+        const slotsHtml = SLOTS.map(slot => {
+          const cardId = state.placements[slot.id];
+          const card = cardId ? CARD_MAP.get(cardId) : null;
+          const left = ((slot.x / BOARD_W) * 100).toFixed(4) + '%';
+          const top = ((slot.y / BOARD_H) * 100).toFixed(4) + '%';
+          const cls = `drop-slot${card && !isSuccess ? ' is-filled' : ''}${isSuccess ? ' is-success' : ''}`;
+          return `
+            <div class="${cls}" style="left:${left};top:${top};pointer-events:none;">
+              <span class="slot-num num">${slot.id}</span>
+              <span class="slot-body">${card
+                ? `<span class="slot-placed-text">${escapeHtml(card.text)}</span>`
+                : '<span class="slot-placeholder">Freies Feld</span>'
+              }</span>
+            </div>
+          `;
+        }).join('');
+
+        el.zoomBoardWrap.innerHTML = `
+          <div class="flowchart-board" style="min-width:860px;">
+            ${buildConnectorsSVG('zoom')}
+            <div class="flowchart-slots-layer">${slotsHtml}</div>
+          </div>
+        `;
+      }
+
+      function setZoomPercent(pct) {
+        el.zoomModal.querySelectorAll('.zoom-level-btn').forEach(btn => {
+          btn.classList.toggle('is-active', Number(btn.dataset.zoom) === pct);
+        });
+        el.zoomBoardWrap.style.width = pct + '%';
+        el.zoomBoardWrap.style.maxWidth = pct === 100 ? '960px' : 'none';
+      }
+
+      function buildTeacherSolutionTable() {
+        el.teacherSolTableBody.innerHTML = SLOTS.map(s => `
+          <tr>
+            <td class="num"><strong>Feld ${s.id}</strong></td>
+            <td>${escapeHtml(s.posHint)}</td>
+            <td><strong>${escapeHtml(s.solutionText)}</strong></td>
+          </tr>
+        `).join('');
+      }
+
+      function handleTeacherButtonClick() {
+        if (state.teacherMode) {
+          openModal(el.teacherSolutionModal);
+        } else {
+          el.teacherCodeInput.value = '';
+          el.teacherCodeError.textContent = '';
+          openModal(el.teacherCodeModal);
+          setTimeout(() => el.teacherCodeInput.focus(), 60);
+        }
+      }
+
+      function submitTeacherCode() {
+        if (el.teacherCodeInput.value.trim() === '86') {
+          state.teacherMode = true;
+          el.teacherBtn.classList.add('is-teacher-active');
+          el.teacherBtnLabel.textContent = 'Lehrer aktiv';
+          el.teacherInlineBar.classList.add('is-visible');
+          closeModal(el.teacherCodeModal);
+          updateLayerUI();
+          openModal(el.teacherSolutionModal);
+        } else {
+          el.teacherCodeError.textContent = 'Falscher Code. Bitte erneut versuchen.';
+          el.teacherCodeInput.select();
+        }
+      }
+
+      function applyTeacherSmartboardSolution() {
+        if (!state.savedStudentState) {
+          state.savedStudentState = {
+            mode: state.mode,
+            phase: state.phase,
+            deck: state.deck.slice(),
+            placements: { ...state.placements },
+            attempts: state.attempts
+          };
+        }
+        const usedIds = new Set();
+        SLOTS.forEach(slot => {
+          const match = BASE_CARDS.find(c => c.matchKey === slot.expectedKey && !usedIds.has(c.id));
+          if (match) {
+            usedIds.add(match.id);
+            state.placements[slot.id] = match.id;
+          }
+        });
+        state.deck = state.mode === 'profi' ? DISTRACTOR_CARDS.map(c => c.id) : [];
+        state.phase = 'review-success';
+        el.reviewBarText.textContent = 'Lehrkraft-Ansicht: Vollständige Musterlösung';
+        el.reviewBar.classList.add('is-visible');
+        el.transferCard.classList.add('is-visible');
+        el.transferCard.setAttribute('open', '');
+        closeModal(el.teacherSolutionModal);
+        switchView('game');
+        renderAll();
+      }
+
+      function exitTeacherMode() {
+        state.teacherMode = false;
+        el.teacherBtn.classList.remove('is-teacher-active');
+        el.teacherBtnLabel.textContent = 'Lehrer';
+        el.teacherInlineBar.classList.remove('is-visible');
+        closeModal(el.teacherSolutionModal);
+
+        if (state.savedStudentState) {
+          const snap = state.savedStudentState;
+          state.savedStudentState = null;
+          state.mode = snap.mode;
+          state.phase = snap.phase;
+          state.deck = snap.deck;
+          state.placements = snap.placements;
+          state.attempts = snap.attempts;
+          syncModeButtons();
+          if (state.phase !== 'review-success') {
+            el.reviewBar.classList.remove('is-visible');
+            el.transferCard.classList.remove('is-visible');
+            el.transferCard.removeAttribute('open');
+          }
+          renderAll();
+        }
+        if (state.currentView === 'game' && !isGameUnlocked()) {
+          switchView('hub');
+        } else {
+          updateLayerUI();
+        }
+      }
+
+      /* =====================================================================
+         12b. LAYER-1-NAVIGATION & PODCAST-FREISCHALTUNG
+         ===================================================================== */
+      function isGameUnlocked() {
+        return state.podcastCompleted || state.teacherMode;
+      }
+
+      function switchView(viewName, { highlightUnlock = false } = {}) {
+        if (viewName === 'game' && !isGameUnlocked()) {
+          triggerLockedTileFeedback();
+          return;
+        }
+        state.currentView = viewName;
+        el.viewHub.classList.toggle('is-active', viewName === 'hub');
+        el.viewPodcast.classList.toggle('is-active', viewName === 'podcast');
+        el.viewGame.classList.toggle('is-active', viewName === 'game');
+        el.gameOnlyControls.classList.toggle('is-visible', viewName === 'game');
+
+        if (viewName === 'hub') {
+          el.headerKicker.textContent = 'Ebene 1 · Lernweg';
+        } else if (viewName === 'podcast') {
+          el.headerKicker.textContent = 'Schritt 1 · Einstiegs-Podcast';
+        } else {
+          el.headerKicker.textContent = 'Schritt 2 · Sortierspiel';
+        }
+
+        updateLayerUI();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+
+        if (viewName === 'game') {
+          requestAnimationFrame(() => normalizeSlotSizes());
+        } else if (viewName === 'hub' && highlightUnlock) {
+          el.hubGameTile.classList.remove('is-just-unlocked');
+          void el.hubGameTile.offsetWidth;
+          el.hubGameTile.classList.add('is-just-unlocked');
+        }
+      }
+
+      function triggerLockedTileFeedback() {
+        el.hubLockNotice.classList.add('is-visible');
+        el.hubGameTile.classList.remove('is-shake');
+        void el.hubGameTile.offsetWidth;
+        el.hubGameTile.classList.add('is-shake');
+        playSound('error');
+      }
+
+      function updateLayerUI() {
+        const unlocked = isGameUnlocked();
+        const pct = Math.min(100, Math.round((state.podcastElapsedSec / PODCAST_MIN_SECONDS) * 100));
+        const canConfirm = state.teacherMode || (state.podcastLoaded && state.podcastElapsedSec >= PODCAST_MIN_SECONDS);
+
+        // Roter-Faden-Chips im Header
+        el.crumbHubBtn.className = 'crumb-chip' + (state.currentView === 'hub' ? ' is-active' : '');
+        el.crumbPodcastBtn.className = 'crumb-chip' + (state.currentView === 'podcast' ? ' is-active' : (state.podcastCompleted ? ' is-done' : ''));
+        el.crumbPodcastBtn.textContent = state.podcastCompleted ? '✓ 1. Einstiegs-Podcast' : '1. Einstiegs-Podcast';
+
+        el.crumbGameBtn.className = 'crumb-chip'
+          + (state.currentView === 'game' ? ' is-active' : (state.gameSolvedOnce ? ' is-done' : (!unlocked ? ' is-locked' : '')));
+        el.crumbGameBtn.setAttribute('aria-disabled', String(!unlocked));
+        el.crumbGameBtn.textContent = unlocked
+          ? (state.gameSolvedOnce ? '✓ 2. Sortierspiel' : '2. Sortierspiel')
+          : '🔒 2. Sortierspiel';
+
+        // Layer-1 Quadrat 1: Podcast
+        el.hubPodcastStatus.textContent = state.podcastCompleted ? '✓ Vollständig gehört' : (state.podcastLoaded ? 'Gestartet' : 'Offen');
+        el.hubPodcastStatus.className = 'hub-status-pill' + (state.podcastCompleted ? ' is-done' : '');
+        el.hubPodcastCta.textContent = state.podcastCompleted ? 'Nochmals anhören →' : 'Podcast anhören →';
+
+        // Layer-1 Quadrat 2: Sortierspiel
+        el.hubGameTile.classList.toggle('is-locked', !unlocked);
+        el.hubGameTile.setAttribute('aria-disabled', String(!unlocked));
+        el.hubGameLockSvg.style.display = unlocked ? 'none' : 'block';
+        el.hubGamePlaySvg.style.display = unlocked ? 'block' : 'none';
+
+        if (unlocked) {
+          el.hubLockNotice.classList.remove('is-visible');
+          el.hubGameStatus.className = 'hub-status-pill is-done';
+          el.hubGameStatus.textContent = state.gameSolvedOnce
+            ? '✓ Gelöst'
+            : (state.teacherMode && !state.podcastCompleted ? 'Lehrkraft frei' : '✓ Freigeschaltet');
+          el.hubGameDesc.textContent = 'Ordne alle 13 Fachbegriffe direkt im Stoffstromschema zu und prüfe dein Wissen.';
+          el.hubGameCta.className = 'hub-tile-cta is-green';
+          el.hubGameCta.textContent = state.gameSolvedOnce ? 'Erneut spielen →' : 'Sortierspiel starten →';
+        } else {
+          el.hubGameStatus.className = 'hub-status-pill is-locked';
+          el.hubGameStatus.textContent = '🔒 Gesperrt';
+          el.hubGameDesc.textContent = 'Ordne alle 13 Fachbegriffe im Stoffstromschema zu. Wird freigeschaltet, sobald der Podcast vollständig gehört wurde.';
+          el.hubGameCta.className = 'hub-tile-cta is-locked';
+          el.hubGameCta.textContent = '🔒 Erst Podcast anhören';
+        }
+
+        // Podcast-Fortschritt & Freischalt-Button
+        const displayPct = state.podcastCompleted ? 100 : pct;
+        el.listenBarFill.style.width = displayPct + '%';
+        el.listenBarTrack.setAttribute('aria-valuenow', String(displayPct));
+        el.listenTimeBadge.textContent = `${displayPct}\u00A0%`;
+
+        if (state.podcastCompleted) {
+          el.listenStatusLabel.textContent = 'Podcast vollständig gehört';
+          el.listenHintText.textContent = 'Sehr gut! Du kannst jetzt das Sortierspiel auf Ebene 1 oder direkt hier starten.';
+          el.podcastDoneBanner.classList.add('is-visible');
+          el.confirmPodcastDoneBtn.style.display = 'none';
+          el.podcastReturnHubBtn.style.display = 'inline-flex';
+          el.podcastStartGameBtn.style.display = 'inline-flex';
+          el.podcastToGameQuickBtn.style.display = 'inline-flex';
+        } else if (!state.podcastLoaded) {
+          el.listenStatusLabel.textContent = 'Podcast noch nicht gestartet';
+          el.listenHintText.textContent = 'Klicke links auf „Podcast laden & anhören“ und spiele den Beitrag vollständig ab.';
+          el.podcastDoneBanner.classList.remove('is-visible');
+          el.confirmPodcastDoneBtn.style.display = 'inline-flex';
+          el.confirmPodcastDoneBtn.disabled = !canConfirm;
+          el.confirmPodcastDoneBtn.setAttribute('aria-disabled', String(!canConfirm));
+          el.podcastReturnHubBtn.style.display = 'none';
+          el.podcastStartGameBtn.style.display = 'none';
+          el.podcastToGameQuickBtn.style.display = unlocked ? 'inline-flex' : 'none';
+        } else if (!canConfirm) {
+          const left = Math.max(0, PODCAST_MIN_SECONDS - state.podcastElapsedSec);
+          el.listenStatusLabel.textContent = 'Podcast läuft – bitte aufmerksam zuhören';
+          el.listenHintText.textContent = `Höre dir den Beitrag in Ruhe an. In ${left}\u00A0Sek. kannst du den Abschluss bestätigen und das Sortierspiel freischalten.`;
+          el.confirmPodcastDoneBtn.style.display = 'inline-flex';
+          el.confirmPodcastDoneBtn.disabled = true;
+          el.confirmPodcastDoneBtn.setAttribute('aria-disabled', 'true');
+          el.podcastReturnHubBtn.style.display = 'none';
+          el.podcastStartGameBtn.style.display = 'none';
+          el.podcastToGameQuickBtn.style.display = 'none';
+        } else {
+          el.listenStatusLabel.textContent = 'Bereit zum Abschließen';
+          el.listenHintText.textContent = 'Sobald du den Podcast vollständig zu Ende gehört hast, bestätige unten – damit schaltest du das Sortierspiel frei.';
+          el.confirmPodcastDoneBtn.style.display = 'inline-flex';
+          el.confirmPodcastDoneBtn.disabled = false;
+          el.confirmPodcastDoneBtn.setAttribute('aria-disabled', 'false');
+          el.podcastReturnHubBtn.style.display = 'none';
+          el.podcastStartGameBtn.style.display = 'none';
+          el.podcastToGameQuickBtn.style.display = unlocked ? 'inline-flex' : 'none';
+        }
+      }
+
+      function loadCanvaPodcastEmbed() {
+        if (state.podcastLoaded) return;
+        state.podcastLoaded = true;
+        el.podcastEmbedHost.innerHTML = `
+          <div style="position: relative; width: 100%; height: 0; padding-top: 177.7778%; padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 0; margin-bottom: 0.9em; overflow: hidden; border-radius: 8px; will-change: transform;">
+            <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0;"
+              src="https://www.canva.com/design/DAHVv6okS3U/BRJ7hLC1naroSc3uNcGlfw/watch?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+            </iframe>
+          </div>
+        `;
+
+        if (!state.podcastTimer) {
+          state.podcastTimer = setInterval(() => {
+            if (document.hidden || state.currentView !== 'podcast' || state.podcastCompleted) return;
+            state.podcastElapsedSec += 1;
+            updateLayerUI();
+            if (state.podcastElapsedSec >= PODCAST_MIN_SECONDS) {
+              clearInterval(state.podcastTimer);
+              state.podcastTimer = null;
+            }
+          }, 1000);
+        }
+        updateLayerUI();
+      }
+
+      function completePodcastAndUnlock() {
+        if (!state.teacherMode && (!state.podcastLoaded || state.podcastElapsedSec < PODCAST_MIN_SECONDS)) return;
+        state.podcastCompleted = true;
+        if (state.podcastTimer) {
+          clearInterval(state.podcastTimer);
+          state.podcastTimer = null;
+        }
+        playSound('success');
+        updateLayerUI();
+      }
+
+      function syncModeButtons() {
+        el.modeStandardBtn.classList.toggle('is-active', state.mode === 'standard');
+        el.modeStandardBtn.setAttribute('aria-pressed', String(state.mode === 'standard'));
+        el.modeProfiBtn.classList.toggle('is-active', state.mode === 'profi');
+        el.modeProfiBtn.setAttribute('aria-pressed', String(state.mode === 'profi'));
+      }
+
+      /* =====================================================================
+         13. EVENT-LISTENER & START
+         ===================================================================== */
+      el.brandHomeBtn.addEventListener('click', () => switchView('hub'));
+      el.crumbHubBtn.addEventListener('click', () => switchView('hub'));
+      el.crumbPodcastBtn.addEventListener('click', () => switchView('podcast'));
+      el.crumbGameBtn.addEventListener('click', () => switchView('game'));
+
+      el.hubPodcastTile.addEventListener('click', () => switchView('podcast'));
+      el.hubGameTile.addEventListener('click', () => switchView('game'));
+
+      el.podcastBackBtn.addEventListener('click', () => switchView('hub'));
+      el.podcastToGameQuickBtn.addEventListener('click', () => switchView('game'));
+      el.loadPodcastBtn.addEventListener('click', loadCanvaPodcastEmbed);
+      el.confirmPodcastDoneBtn.addEventListener('click', completePodcastAndUnlock);
+      el.podcastReturnHubBtn.addEventListener('click', () => switchView('hub', { highlightUnlock: true }));
+      el.podcastStartGameBtn.addEventListener('click', () => switchView('game'));
+
+      el.gameBackBtn.addEventListener('click', () => switchView('hub'));
+      el.gameToPodcastBtn.addEventListener('click', () => switchView('podcast'));
+
+      el.modeStandardBtn.addEventListener('click', () => {
+        if (state.mode === 'standard') return;
+        state.mode = 'standard';
+        state.savedStudentState = null;
+        syncModeButtons();
+        resetRound({ resetAttempts: true });
+      });
+
+      el.modeProfiBtn.addEventListener('click', () => {
+        if (state.mode === 'profi') return;
+        state.mode = 'profi';
+        state.savedStudentState = null;
+        syncModeButtons();
+        resetRound({ resetAttempts: true });
+      });
+
+      el.soundToggleBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        el.soundToggleBtn.setAttribute('aria-pressed', String(state.soundEnabled));
+        el.soundToggleBtn.classList.toggle('is-active-tone', state.soundEnabled);
+        el.soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+        el.soundLabel.textContent = state.soundEnabled ? 'Ton an' : 'Ton aus';
+        if (state.soundEnabled) playSound('place');
+      });
+
+      el.resetBtn.addEventListener('click', () => {
+        state.savedStudentState = null;
+        resetRound({ resetAttempts: true });
+      });
+
+      el.skipCardBtn.addEventListener('click', skipTopCard);
+      el.checkBtn.addEventListener('click', checkSolution);
+
+      el.restartAfterErrorBtn.addEventListener('click', () => resetRound({ resetAttempts: false }));
+      el.showWrongHintBtn.addEventListener('click', triggerThreeSecondHint);
+
+      el.viewSelectionBtn.addEventListener('click', () => closeModal(el.successModal));
+      el.successPlayAgainBtn.addEventListener('click', () => resetRound({ resetAttempts: true }));
+      el.playAgainBtn.addEventListener('click', () => {
+        state.savedStudentState = null;
+        resetRound({ resetAttempts: true });
+      });
+
+      el.openZoomBtn.addEventListener('click', () => {
+        renderZoomSnapshot();
+        setZoomPercent(100);
+        openModal(el.zoomModal);
+      });
+      el.closeZoomBtn.addEventListener('click', () => closeModal(el.zoomModal));
+      el.zoomModal.querySelectorAll('.zoom-level-btn').forEach(btn => {
+        btn.addEventListener('click', () => setZoomPercent(Number(btn.dataset.zoom)));
+      });
+      el.zoomModal.addEventListener('click', (e) => {
+        if (e.target === el.zoomModal) closeModal(el.zoomModal);
+      });
+
+      el.allSolutionsBtn.addEventListener('click', handleTeacherButtonClick);
+      el.teacherBtn.addEventListener('click', handleTeacherButtonClick);
+      el.inlineOpenSolBtn.addEventListener('click', () => openModal(el.teacherSolutionModal));
+      el.inlineApplySolBtn.addEventListener('click', applyTeacherSmartboardSolution);
+      el.teacherGoGameBtn.addEventListener('click', () => {
+        closeModal(el.teacherSolutionModal);
+        switchView('game');
+      });
+      el.teacherCodeSubmitBtn.addEventListener('click', submitTeacherCode);
+      el.teacherCodeCancelBtn.addEventListener('click', () => closeModal(el.teacherCodeModal));
+      el.teacherCodeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') submitTeacherCode();
+      });
+      el.closeTeacherSolBtn.addEventListener('click', () => closeModal(el.teacherSolutionModal));
+      el.teacherApplySolutionBtn.addEventListener('click', applyTeacherSmartboardSolution);
+      el.teacherExitBtn.addEventListener('click', exitTeacherMode);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal(el.zoomModal);
+          closeModal(el.teacherCodeModal);
+          closeModal(el.teacherSolutionModal);
+        }
+      });
+
+      // Start auf Ebene 1 (Übersicht mit Podcast & gesperrtem Sortierspiel)
+      el.flowchartSvgHost.innerHTML = buildConnectorsSVG('main');
+      buildSlotsDOM();
+      buildTeacherSolutionTable();
+      resizeFxCanvas();
+      resetRound({ resetAttempts: true });
+      switchView('hub');
+
+      requestAnimationFrame(() => normalizeSlotSizes());
+      window.addEventListener('resize', () => {
+        resizeFxCanvas();
+        normalizeSlotSizes();
+      });
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => normalizeSlotSizes()).observe(el.flowchartBoard);
+      }
+    })();
   </script>
 </body>
 </html>
