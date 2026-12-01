@@ -440,6 +440,544 @@
       line-height: 1.3;
     }
 
+    .active-card-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    /* ================= FARBSCHEMA SELBSTEINSCHÄTZUNG (GRÜN / GELB / ORANGE) ================= */
+    .conf-badge {
+      display: none;
+      align-self: flex-start;
+      padding: 2px 9px;
+      border-radius: var(--ios-radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .conf-badge.is-visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .conf-badge.is-sure {
+      background: rgba(52, 199, 89, 0.22);
+      color: #14632A;
+    }
+
+    .conf-badge.is-unsure {
+      background: rgba(255, 204, 0, 0.34);
+      color: #7A5400;
+    }
+
+    .conf-badge.is-clueless {
+      background: rgba(255, 149, 0, 0.24);
+      color: #9E4700;
+    }
+
+    .active-card.conf-sure,
+    .drag-proxy.conf-sure {
+      background: linear-gradient(180deg, #F2FCF5 0%, #E3F7E9 100%);
+      border-color: #28B44B;
+    }
+
+    .active-card.conf-unsure,
+    .drag-proxy.conf-unsure {
+      background: linear-gradient(180deg, #FFFDF0 0%, #FFF6CC 100%);
+      border-color: #D9A400;
+    }
+
+    .active-card.conf-clueless,
+    .drag-proxy.conf-clueless {
+      background: linear-gradient(180deg, #FFF8EF 0%, #FFE9CC 100%);
+      border-color: #F08200;
+    }
+
+    .drop-slot.is-filled.conf-sure {
+      background: linear-gradient(180deg, #F2FCF5 0%, #E3F7E9 100%);
+      border-color: #28B44B;
+      box-shadow: 0 4px 12px rgba(40, 180, 75, 0.14);
+    }
+
+    .drop-slot.is-filled.conf-sure .slot-num {
+      background: #28B44B;
+      color: #FFFFFF;
+    }
+
+    .drop-slot.is-filled.conf-unsure {
+      background: linear-gradient(180deg, #FFFDF0 0%, #FFF6CC 100%);
+      border-color: #D9A400;
+      box-shadow: 0 4px 12px rgba(217, 164, 0, 0.16);
+    }
+
+    .drop-slot.is-filled.conf-unsure .slot-num {
+      background: #D9A400;
+      color: #FFFFFF;
+    }
+
+    .drop-slot.is-filled.conf-clueless {
+      background: linear-gradient(180deg, #FFF8EF 0%, #FFE9CC 100%);
+      border-color: #F08200;
+      box-shadow: 0 4px 12px rgba(240, 130, 0, 0.16);
+    }
+
+    .drop-slot.is-filled.conf-clueless .slot-num {
+      background: #F08200;
+      color: #FFFFFF;
+    }
+
+    /* Fest fixierte (grün + richtig) Felder fuer alle weiteren Laeufe */
+    .drop-slot.is-locked-fixed {
+      border-style: solid;
+      border-width: 2.5px;
+      border-color: #1D9A42;
+      background: linear-gradient(180deg, #E8FAEE 0%, #D5F5DF 100%);
+      box-shadow: 0 4px 16px rgba(29, 154, 66, 0.22);
+      cursor: default;
+    }
+
+    .drop-slot.is-locked-fixed:hover {
+      border-color: #1D9A42;
+      background: linear-gradient(180deg, #E8FAEE 0%, #D5F5DF 100%);
+    }
+
+    .drop-slot.is-locked-fixed .slot-num {
+      background: #1D9A42;
+      color: #FFFFFF;
+    }
+
+    .drop-slot.is-locked-fixed .slot-remove-hint {
+      background: rgba(29, 154, 66, 0.18);
+      color: #14632A;
+      font-size: 12px;
+    }
+
+    /* Banner fuer fest fixierte Karten oberhalb des Stapels */
+    .locked-info-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 15px;
+      margin-bottom: 12px;
+      border-radius: var(--ios-radius-lg);
+      background: #EAF9EE;
+      border: 1.5px solid rgba(40, 180, 75, 0.42);
+      color: #14632A;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .locked-info-banner.is-visible {
+      display: flex;
+    }
+
+    .locked-info-banner.is-neutral {
+      background: #FFF8EB;
+      border-color: rgba(240, 130, 0, 0.35);
+      color: #9E4700;
+    }
+
+    /* ================= DIREKTE SELBSTEINSCHÄTZUNG IM FLUSSDIAGRAMM ================= */
+    .selfcheck-dock {
+      display: none;
+      position: sticky;
+      top: 104px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-radius: var(--ios-radius-xl);
+      box-shadow: 0 10px 32px rgba(0, 122, 255, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+      border: 1.5px solid rgba(0, 122, 255, 0.30);
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .selfcheck-dock.is-visible {
+      display: block;
+    }
+
+    .selfcheck-dock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .selfcheck-dock-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .selfcheck-dock-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ios-text-primary);
+      margin: 0;
+    }
+
+    .selfcheck-dock-sub {
+      font-size: 13px;
+      color: var(--ios-text-secondary);
+      margin: 2px 0 0;
+    }
+
+    .selfcheck-dock-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brush-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .brush-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ios-text-tertiary);
+      margin-right: 2px;
+    }
+
+    .brush-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--ios-radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1.8px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .brush-pill:active {
+      transform: scale(0.96);
+    }
+
+    .brush-pill.is-sure {
+      background: #E3F7E9;
+      color: #14632A;
+      border-color: rgba(40, 180, 75, 0.42);
+    }
+
+    .brush-pill.is-unsure {
+      background: #FFF6CC;
+      color: #7A5400;
+      border-color: rgba(217, 164, 0, 0.50);
+    }
+
+    .brush-pill.is-clueless {
+      background: #FFE9CC;
+      color: #9E4700;
+      border-color: rgba(240, 130, 0, 0.45);
+    }
+
+    .brush-pill.is-sure.is-active {
+      background: #28B44B;
+      color: #FFFFFF;
+      border-color: #1E9A3D;
+      box-shadow: 0 4px 12px rgba(40, 180, 75, 0.30);
+    }
+
+    .brush-pill.is-unsure.is-active {
+      background: #EAB308;
+      color: #1C1C1E;
+      border-color: #C49300;
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.34);
+    }
+
+    .brush-pill.is-clueless.is-active {
+      background: #F97316;
+      color: #FFFFFF;
+      border-color: #D95E0A;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.30);
+    }
+
+    /* Noch nicht eingeschätzte Felder im Flussdiagramm sanft hervorheben */
+    .drop-slot.is-needs-rating {
+      border-style: dashed;
+      border-width: 2.4px;
+      border-color: var(--ios-blue);
+      background: #F5F9FF;
+      animation: pulseNeedsRating 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseNeedsRating {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.22); }
+      50% { box-shadow: 0 0 0 5px rgba(0, 122, 255, 0.14); }
+    }
+
+    .drop-slot.is-popover-target {
+      z-index: 12;
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.28), 0 10px 24px rgba(0, 0, 0, 0.12);
+      transform: scale(1.03);
+    }
+
+    /* Schwebendes Apple-Glass-Popover direkt am angetippten Flussdiagramm-Feld */
+    .conf-popover {
+      position: fixed;
+      z-index: 98;
+      display: none;
+      width: min(336px, calc(100vw - 24px));
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-radius: 18px;
+      border: 1.5px solid rgba(60, 60, 67, 0.16);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 12px;
+      animation: popoverPop 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .conf-popover.is-open {
+      display: block;
+    }
+
+    @keyframes popoverPop {
+      from { opacity: 0; transform: scale(0.92) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .conf-popover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .conf-popover-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ios-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .conf-popover-close {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--ios-bg-grouped);
+      color: var(--ios-text-secondary);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .conf-btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .conf-btn {
+      min-height: 44px;
+      padding: 7px 6px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1.5px solid var(--ios-separator-strong);
+      background: #FFFFFF;
+      color: var(--ios-text-secondary);
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .conf-btn:active {
+      transform: scale(0.96);
+    }
+
+    .conf-btn.btn-sure { background: #F1FBF3; border-color: rgba(40, 180, 75, 0.45); color: #14632A; }
+    .conf-btn.btn-unsure { background: #FFFBE6; border-color: rgba(217, 164, 0, 0.50); color: #7A5400; }
+    .conf-btn.btn-clueless { background: #FFF4E5; border-color: rgba(240, 130, 0, 0.45); color: #9E4700; }
+
+    .conf-btn.btn-sure.is-selected,
+    .conf-btn.btn-sure:hover {
+      background: #28B44B;
+      border-color: #229A3F;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(40, 180, 75, 0.28);
+    }
+
+    .conf-btn.btn-unsure.is-selected,
+    .conf-btn.btn-unsure:hover {
+      background: #EAB308;
+      border-color: #CA9600;
+      color: #1C1C1E;
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.30);
+    }
+
+    .conf-btn.btn-clueless.is-selected,
+    .conf-btn.btn-clueless:hover {
+      background: #F97316;
+      border-color: #EA580C;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+    }
+
+    .error-lock-pill {
+      display: none;
+      padding: 9px 14px;
+      border-radius: var(--ios-radius-md);
+      background: #EAF9EE;
+      border: 1.5px solid rgba(40, 180, 75, 0.42);
+      color: #14632A;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .error-lock-pill.is-visible {
+      display: block;
+    }
+
+    /* ================= FACHWORT-HERVORHEBUNG & ERKLÄRUNGSFENSTER ================= */
+    .glossary-term {
+      display: inline;
+      background: rgba(0, 122, 255, 0.10);
+      border-bottom: 1.5px dotted rgba(0, 91, 181, 0.58);
+      border-radius: 5px;
+      padding: 0 3px 1px;
+      color: inherit;
+      cursor: help;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .glossary-term:hover,
+    .glossary-term:focus-visible {
+      background: rgba(0, 122, 255, 0.20);
+      border-bottom-color: var(--ios-blue);
+    }
+
+    /* Auf farbig getoenten Karten dezenter Kontrast erhalten */
+    .conf-sure .glossary-term,
+    .is-locked-fixed .glossary-term,
+    .is-success .glossary-term {
+      background: rgba(20, 99, 42, 0.11);
+      border-bottom-color: rgba(20, 99, 42, 0.55);
+    }
+
+    .conf-unsure .glossary-term {
+      background: rgba(122, 84, 0, 0.11);
+      border-bottom-color: rgba(122, 84, 0, 0.55);
+    }
+
+    .conf-clueless .glossary-term {
+      background: rgba(158, 71, 0, 0.11);
+      border-bottom-color: rgba(158, 71, 0, 0.55);
+    }
+
+    /* Klickbare Fachwoerter direkt im SVG-Flussdiagramm */
+    .svg-glossary-group {
+      pointer-events: auto;
+      cursor: help;
+    }
+
+    .svg-glossary-bg {
+      fill: rgba(0, 122, 255, 0.10);
+      stroke: rgba(0, 91, 181, 0.35);
+      stroke-width: 1.2;
+      stroke-dasharray: 3 2;
+      transition: fill 0.18s ease, stroke 0.18s ease;
+    }
+
+    .svg-glossary-group:hover .svg-glossary-bg,
+    .svg-glossary-group:focus .svg-glossary-bg {
+      fill: rgba(0, 122, 255, 0.22);
+      stroke: #007AFF;
+    }
+
+    .glossary-modal-card {
+      text-align: left;
+      max-width: 480px;
+      padding: 22px 24px 20px;
+    }
+
+    .glossary-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .glossary-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-blue-tint);
+      color: var(--ios-blue-text);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .glossary-term-heading {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      color: var(--ios-text-primary);
+      line-height: 1.2;
+    }
+
+    .glossary-explanation {
+      font-size: 15.5px;
+      color: var(--ios-text-primary);
+      line-height: 1.52;
+      margin: 0 0 14px;
+    }
+
+    .glossary-example-box {
+      padding: 12px 14px;
+      border-radius: var(--ios-radius-md);
+      background: #F1FBF3;
+      border: 1.5px solid rgba(52, 199, 89, 0.32);
+      margin-bottom: 18px;
+    }
+
+    .glossary-example-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ios-green-text);
+      margin-bottom: 4px;
+    }
+
+    .glossary-example-text {
+      font-size: 14.5px;
+      color: var(--ios-text-primary);
+      line-height: 1.45;
+      margin: 0;
+    }
+
     .drag-grip {
       color: var(--ios-blue);
       opacity: 0.7;
@@ -645,11 +1183,13 @@
     .flowchart-slots-layer {
       position: absolute;
       inset: 0;
+      pointer-events: none;
     }
 
     /* Alle 13 Zielfelder im Flussdiagramm sind zu 100 % exakt gleich breit & gleich hoch */
     .drop-slot {
       position: absolute;
+      pointer-events: auto;
       width: 25.5172%;
       height: 7.5862%;
       padding: 6px 10px;
@@ -1793,7 +2333,8 @@
         top: auto;
       }
 
-      .deck-dock {
+      .deck-dock,
+      .selfcheck-dock {
         top: 6px;
         padding: 10px 12px;
       }
@@ -1871,6 +2412,10 @@
 
       .hub-tile-title {
         font-size: 20px;
+      }
+
+      .selfcheck-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -2055,7 +2600,7 @@
         <div class="podcast-guide-card">
           <span class="hub-kicker" style="margin-bottom:10px;">Schritt 1 · Zuhören</span>
           <h2 class="podcast-guide-title">Warum kann nicht jeder Abfall vollständig recycelt werden?</h2>
-          <p class="podcast-guide-desc">Starte links den Podcast und höre ihn in Ruhe bis zum Ende an. Achte dabei besonders darauf, was nach Fehlwürfen passiert und weshalb Qualitätsverluste zum Downcycling führen.</p>
+          <p class="podcast-guide-desc">Starte links den Podcast und höre ihn in Ruhe bis zum Ende an. Achte dabei besonders darauf, was nach <span class="glossary-term" role="button" tabindex="0" data-term="fehlwuerfe">Fehlwürfen</span> passiert und weshalb Qualitätsverluste zum <span class="glossary-term" role="button" tabindex="0" data-term="downcycling">Downcycling</span> führen.</p>
 
           <div class="listen-progress-box">
             <div class="listen-progress-head">
@@ -2111,7 +2656,7 @@
             <path d="M12 8h.01"/>
           </svg>
         </span>
-        <span><strong>Auftrag:</strong> Ziehe die oberste Karte direkt in ein freies Feld im Stoffstromschema – oder tippe das gewünschte Feld an (EU-VO 2025/40 PPWR).</span>
+        <span><strong>Auftrag:</strong> Ziehe die oberste Karte direkt in ein freies Feld im <span class="glossary-term" role="button" tabindex="0" data-term="stoffstromschema">Stoffstromschema</span> – oder tippe das gewünschte Feld an (<span class="glossary-term" role="button" tabindex="0" data-term="ppwr">EU-VO 2025/40 PPWR</span>). <em>Farbig markierte Fachwörter lassen sich für eine kurze Erklärung antippen.</em></span>
       </p>
       <div class="progress-pill num" id="progressPill" aria-live="polite">
         <span class="progress-dot" aria-hidden="true"></span>
@@ -2120,11 +2665,47 @@
     </section>
 
     <div class="hint-banner" id="hintBanner" role="status" aria-live="assertive">
-      <span>Markierte rote Felder stimmen noch nicht – Neustart in <strong class="num" id="hintCountdown">3</strong>&nbsp;Sek.</span>
+      <span>Markierte rote Felder stimmen noch nicht – weiter zur Selbsteinschätzung in <strong class="num" id="hintCountdown">3</strong>&nbsp;Sek.</span>
     </div>
 
+    <div class="locked-info-banner" id="lockedInfoBanner" role="status" aria-live="polite">
+      <span id="lockedInfoText"></span>
+    </div>
+
+    <!-- ================= SELBSTEINSCHÄTZUNGS-LEISTE (DIREKT ÜBER DEM FLUSSDIAGRAMM) ================= -->
+    <section class="selfcheck-dock" id="selfCheckDock" aria-label="Selbsteinschätzung direkt im Stoffstromschema">
+      <div class="selfcheck-dock-top">
+        <div class="selfcheck-dock-info">
+          <span class="progress-pill num" id="selfCheckErrorPill">
+            <span class="progress-dot" style="background:var(--ios-red);" aria-hidden="true"></span>
+            <span id="selfCheckErrorText">Noch Fehler vorhanden</span>
+          </span>
+          <div>
+            <h2 class="selfcheck-dock-title">Schätze deine Zuordnung direkt im Flussdiagramm ein</h2>
+            <p class="selfcheck-dock-sub">Tippe jedes offene Feld im Schema an (oder wähle rechts eine Farbe als Schnell-Pinsel). Grün („Bin sicher“) &amp; richtig wird ab dem nächsten Fehler fest fixiert.</p>
+          </div>
+        </div>
+        <span class="progress-pill num" id="selfCheckProgressPill">
+          <span class="progress-dot" aria-hidden="true"></span>
+          <span id="selfCheckProgressText">0 / 13 eingeschätzt</span>
+        </span>
+      </div>
+
+      <div class="selfcheck-dock-controls">
+        <div class="brush-group" role="group" aria-label="Farb-Schnellauswahl">
+          <span class="brush-label">Schnell-Pinsel:</span>
+          <button type="button" class="brush-pill is-sure" data-brush="sure" aria-pressed="false">● Bin sicher (Grün)</button>
+          <button type="button" class="brush-pill is-unsure" data-brush="unsure" aria-pressed="false">● Bin unsicher (Gelb)</button>
+          <button type="button" class="brush-pill is-clueless" data-brush="clueless" aria-pressed="false">● Keine Ahnung (Orange)</button>
+        </div>
+        <button type="button" class="btn-primary" id="commitSelfCheckBtn" disabled aria-disabled="true">
+          <span id="commitSelfCheckBtnText">Bitte alle Felder einschätzen</span>
+        </button>
+      </div>
+    </section>
+
     <!-- ================= KARTENSTAPEL DIREKT OBERHALB DES FLUSSDIAGRAMMS ================= -->
-    <section class="deck-dock" aria-label="Kartenstapel">
+    <section class="deck-dock" id="deckDock" aria-label="Kartenstapel">
       <div class="deck-row">
         <div class="deck-meta">
           <span class="deck-title">Aktuelle Karte</span>
@@ -2136,7 +2717,10 @@
           <div class="deck-ghost deck-ghost-2" id="ghost2" aria-hidden="true"></div>
           <div class="deck-ghost deck-ghost-1" id="ghost1" aria-hidden="true"></div>
           <div class="active-card" id="activeCard" tabindex="0" role="button" aria-label="Oberste Karte ziehen oder direkt ein freies Feld im Flussdiagramm antippen">
-            <span class="active-card-text" id="activeCardText"></span>
+            <div class="active-card-main">
+              <span class="conf-badge" id="activeCardConfPill"></span>
+              <span class="active-card-text" id="activeCardText"></span>
+            </div>
             <span class="drag-grip" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                 <circle cx="9" cy="6" r="1.2" fill="currentColor"/>
@@ -2217,15 +2801,15 @@
       <div class="transfer-body">
         <div class="merksatz-item">
           <span class="merksatz-dot">1</span>
-          <div><strong>Sortierreste gehen verloren:</strong> Fehlwürfe erzeugen vermischte Fraktionen. Nicht recyclingfähige Reste werden sofort thermisch verwertet – hier entsteht kein Kreislauf.</div>
+          <div><strong><span class="glossary-term" role="button" tabindex="0" data-term="sortierreste">Sortierreste</span> gehen verloren:</strong> <span class="glossary-term" role="button" tabindex="0" data-term="fehlwuerfe">Fehlwürfe</span> erzeugen <span class="glossary-term" role="button" tabindex="0" data-term="vermischte">vermischte Fraktionen</span>. Nicht recyclingfähige Reste werden sofort <span class="glossary-term" role="button" tabindex="0" data-term="thermisch">thermisch verwertet</span> – hier entsteht kein Kreislauf.</div>
         </div>
         <div class="merksatz-item">
           <span class="merksatz-dot">2</span>
-          <div><strong>Qualitätsverlust führt zu Downcycling:</strong> Ist das Rezyklat verschmutzt oder minderwertig, entstehen nur einfachere Produkte. Danach folgt aus Kostengründen meist die thermische Verwertung.</div>
+          <div><strong>Qualitätsverlust führt zu <span class="glossary-term" role="button" tabindex="0" data-term="downcycling">Downcycling</span>:</strong> Ist das <span class="glossary-term" role="button" tabindex="0" data-term="rezyklat">Rezyklat</span> verschmutzt oder minderwertig, entstehen nur einfachere Produkte. Danach folgt aus Kostengründen meist die <span class="glossary-term" role="button" tabindex="0" data-term="thermisch">thermische Verwertung</span>.</div>
         </div>
         <div class="merksatz-item">
           <span class="merksatz-dot">3</span>
-          <div><strong>Echter Kreislauf braucht Reinheit:</strong> Nur saubere, sortenreine Fraktionen liefern hochwertiges Rezyklat für neue gleichwertige Produkte – genau das verlangt die EU-Verordnung 2025/40 (PPWR).</div>
+          <div><strong>Echter Kreislauf braucht Reinheit:</strong> Nur saubere, <span class="glossary-term" role="button" tabindex="0" data-term="sortenreine">sortenreine Fraktionen</span> liefern <span class="glossary-term" role="button" tabindex="0" data-term="hoch_rezyklat">hochwertiges Rezyklat</span> für neue gleichwertige Produkte – genau das verlangt die <span class="glossary-term" role="button" tabindex="0" data-term="ppwr">EU-Verordnung 2025/40 (PPWR)</span>.</div>
         </div>
         <div class="ab-box">
           Übertrag aufs Arbeitsblatt: Nutze diese drei Punkte für deine Antwort auf die Frage „Erkläre, wieso nicht jede Abfallfraktion in der Kreislaufführung vollständig recycelt werden kann.“
@@ -2235,17 +2819,48 @@
     </section>
   </main>
 
+  <!-- Schwebendes Popover zur direkten Einschätzung eines Flussdiagramm-Feldes -->
+  <div class="conf-popover" id="confPopover" role="dialog" aria-label="Sicherheit für dieses Feld wählen">
+    <div class="conf-popover-head">
+      <span class="conf-popover-title" id="confPopoverTitle">Feld einschätzen</span>
+      <button type="button" class="conf-popover-close" id="confPopoverCloseBtn" aria-label="Schließen">×</button>
+    </div>
+    <div class="conf-btn-group">
+      <button type="button" class="conf-btn btn-sure" data-pop-rate="sure">Bin sicher</button>
+      <button type="button" class="conf-btn btn-unsure" data-pop-rate="unsure">Bin unsicher</button>
+      <button type="button" class="conf-btn btn-clueless" data-pop-rate="clueless">Keine Ahnung</button>
+    </div>
+  </div>
+
   <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
   <div class="slot-measurer" id="slotMeasurer" aria-hidden="true"></div>
+
+  <!-- ================= FACHWORT-ERKLÄRUNGSFENSTER (DIDAKTISCHE REDUKTION) ================= -->
+  <div class="modal-backdrop" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+    <div class="ios-modal glossary-modal-card">
+      <div class="glossary-modal-top">
+        <span class="glossary-kicker">Fachwort · Einfach erklärt</span>
+        <button type="button" class="conf-popover-close" id="closeGlossaryTopBtn" aria-label="Fenster schließen">×</button>
+      </div>
+      <h2 class="glossary-term-heading" id="glossaryTitle">Fachbegriff</h2>
+      <p class="glossary-explanation" id="glossaryExplanation"></p>
+      <div class="glossary-example-box" id="glossaryExampleBox">
+        <span class="glossary-example-label">Einfaches Beispiel</span>
+        <p class="glossary-example-text" id="glossaryExampleText"></p>
+      </div>
+      <button type="button" class="btn-primary" id="closeGlossaryBtn" style="width:100%;">Verstanden</button>
+    </div>
+  </div>
 
   <!-- ================= FEHLER-MODAL ================= -->
   <div class="modal-backdrop" id="errorModal" role="dialog" aria-modal="true" aria-labelledby="errorModalTitle">
     <div class="ios-modal">
       <div class="error-count-hero num" id="errorCountBadge">3 Fehler</div>
       <h2 class="modal-title" id="errorModalTitle">Noch nicht ganz richtig</h2>
-      <p class="modal-desc" id="errorModalDesc">Schau dir die Pfeile und Abzweigungen im Stoffstromschema noch einmal genau an und starte einen neuen Durchgang.</p>
+      <p class="modal-desc" id="errorModalDesc">Schätze deine Zuordnung jetzt direkt im Flussdiagramm mit Grün, Gelb und Orange ein – danach startet dein neuer Durchgang.</p>
+      <div class="error-lock-pill" id="errorLockPill"></div>
       <div class="modal-stack-actions">
-        <button type="button" class="btn-primary" id="restartAfterErrorBtn">Alles von vorne zuordnen</button>
+        <button type="button" class="btn-primary" id="restartAfterErrorBtn">Direkt im Schema einschätzen →</button>
         <button type="button" class="btn-secondary" id="showWrongHintBtn" style="display:none;">Falsche Felder kurz zeigen (3&nbsp;Sek.)</button>
       </div>
     </div>
@@ -2395,8 +3010,112 @@
 
       const CARD_MAP = new Map([...BASE_CARDS, ...DISTRACTOR_CARDS].map(c => [c.id, c]));
 
+      /* Didaktisch reduzierte Fachwort-Erklärungen (Klafki / Hering / Hunter) */
+      const GLOSSARY = {
+        stoffstromschema: {
+          title: 'Stoffstromschema',
+          explanation: 'Ein Ablaufplan, der den Weg eines Materials zeigt – von der Herstellung über die Nutzung bis zum Recycling oder zur Verbrennung. So siehst du sofort, wo Material im Kreislauf bleibt und wo es verloren geht.',
+          example: 'Man verfolgt eine PET-Flasche Schritt für Schritt: vom Supermarkt über den Gelben Sack bis zur neuen Flasche oder zur Müllverbrennung.'
+        },
+        ppwr: {
+          title: 'EU-Verordnung 2025/40 (PPWR)',
+          explanation: 'Die europäische Verpackungsverordnung (Packaging and Packaging Waste Regulation). Sie verpflichtet Hersteller, Kommunen und Betriebe, Verpackungen recyclingfähig zu gestalten und möglichst im Kreislauf zu halten.',
+          example: 'Ein Joghurtbecher muss so aufgebaut sein, dass Sortieranlagen Becher und Deckel sauber trennen und wiederverwerten können.'
+        },
+        sortierung: {
+          title: 'Industrielle Sortierung',
+          explanation: 'Das maschinelle Trennen gesammelter Abfälle in großen Anlagen. Dabei arbeiten Siebe, Magnete, Luftströme und optische Sensoren zusammen.',
+          example: 'Ein Infrarot-Scanner erkennt PET-Flaschen auf dem Förderband und bläst sie mit einem kurzen Luftstoß in einen eigenen Schacht.'
+        },
+        fehlwuerfe: {
+          title: 'Fehlwürfe',
+          explanation: 'Abfälle, die in der falschen Tonne landen. Sie verschmutzen den eigentlichen Wertstoff und erschweren die Trennung in der Sortieranlage erheblich.',
+          example: 'Eine volle Windel, Keramik oder Essensreste im Gelben Sack.'
+        },
+        vermischte: {
+          title: 'Vermischte Fraktion',
+          explanation: 'Eine Abfallgruppe, in der mehrere verschiedene Materialien oder Verschmutzungen durcheinanderliegen. Daraus lässt sich nur schwer wieder hochwertiges Material gewinnen.',
+          example: 'Unterschiedliche Kunststoffe, Alufolie und Klebereste zusammen in einem Ballen.'
+        },
+        sortenreine: {
+          title: 'Sortenreine Fraktion',
+          explanation: 'Eine sauber getrennte Abfallgruppe, die fast vollständig aus einem einzigen Material besteht. Sie ist die beste Grundlage für echtes, hochwertiges Recycling.',
+          example: 'Ausschließlich klare PET-Flaschen aus dem Pfandautomaten ohne fremde Kunststoffe.'
+        },
+        sortierreste: {
+          title: 'Sortierreste',
+          explanation: 'Übrig gebliebene Abfallanteile nach der Sortierung, die technisch nicht weiter getrennt oder stofflich recycelt werden können. Sie verlassen den Kreislauf.',
+          example: 'Stark verschmutzte Verbundfolien oder winzige Splitter aus untrennbaren Kunststoffschichten.'
+        },
+        stofflich: {
+          title: 'Stoffliches Recycling',
+          explanation: 'Ein Verfahren, bei dem der Werkstoff selbst erhalten bleibt und gereinigt, zerkleinert und neu aufbereitet wird – statt ihn zu verbrennen.',
+          example: 'Alte PET-Flaschen werden gewaschen, geschreddert und eingeschmolzen, um daraus wieder neues Plastik zu gewinnen.'
+        },
+        thermisch: {
+          title: 'Thermische Verwertung',
+          explanation: 'Abfall wird in einer Müllverbrennungsanlage verbrannt, um Strom oder Wärme zu erzeugen. Das Material selbst geht dabei verloren – es entsteht kein geschlossener Stoffkreislauf.',
+          example: 'Nicht recycelbare Kunststoffreste liefern Fernwärme für Wohnungen, müssen aber als Material neu aus Erdöl hergestellt werden.'
+        },
+        sekundaer: {
+          title: 'Sekundärrohstoffe',
+          explanation: 'Zurückgewonnene Rohstoffe aus gebrauchten Abfällen. Sie ersetzen frische Rohstoffe aus der Natur (Primärrohstoffe) und sparen Energie.',
+          example: 'Saubere PET-Flocken aus alten Flaschen oder eingeschmolzener Aluminiumschrott.'
+        },
+        pruefung: {
+          title: 'Rezyklatprüfung',
+          explanation: 'Die Qualitätskontrolle des wiedergewonnenen Materials. Dabei wird geprüft, wie rein, geruchsfrei, farbstabil und belastbar das Rezyklat ist.',
+          example: 'Ein Labor prüft recyceltes Kunststoffgranulat darauf, ob es sauber genug für neue Trinkflaschen ist.'
+        },
+        rezyklat: {
+          title: 'Rezyklat',
+          explanation: 'Das fertig aufbereitete Recycling-Material, das nach Sortieren, Reinigen und Einschmelzen entsteht. Daraus fertigen Betriebe neue Produkte.',
+          example: 'Kleine Kunststoff-Kügelchen (Granulat) aus eingeschmolzenen Verpackungen.'
+        },
+        hoch_rezyklat: {
+          title: 'Hochwertiges Rezyklat',
+          explanation: 'Sehr reines Recycling-Material mit fast denselben Eigenschaften wie Neuware. Nur damit lassen sich gleichwertige neue Produkte im geschlossenen Kreislauf herstellen.',
+          example: 'Klares, geruchsfreies PET-Granulat, aus dem wieder neue Getränkeflaschen geblasen werden.'
+        },
+        nieder_rezyklat: {
+          title: 'Niederwertiges Rezyklat',
+          explanation: 'Recycling-Material mit geringerer Qualität – etwa durch Verschmutzungen, Verfärbungen oder vermischte Kunststoffe. Es ist weniger belastbar als Neuware.',
+          example: 'Dunkles Mischkunststoff-Granulat, das sich nicht mehr für dünne Lebensmittelverpackungen eignet.'
+        },
+        downcycling: {
+          title: 'Downcycling',
+          explanation: 'Recycling mit Qualitätsverlust: Aus dem gebrauchten Material entsteht nur noch ein einfacheres Produkt. Nach wenigen Durchgängen lässt es sich meist gar nicht mehr recyceln.',
+          example: 'Aus alten Verpackungsfolien werden dicke Parkbänke oder Blumentöpfe statt neuer Folien.'
+        },
+        upcycling: {
+          title: 'Upcycling',
+          explanation: 'Gebrauchte Materialien werden kreativ zu etwas Höherwertigem umgebaut. Das gelingt oft bei Einzelstücken, ist im industriellen Abfall-Stoffstrom aber die Ausnahme.',
+          example: 'Aus alten LKW-Planen wird eine robuste Umhängetasche genäht.'
+        }
+      };
+
+      const CARD_GLOSSARY_PATTERNS = [
+        { regex: /Industrielle Sortierung/g, key: 'sortierung' },
+        { regex: /Vermischte Fraktion/g, key: 'vermischte' },
+        { regex: /Sortenreine Fraktion/g, key: 'sortenreine' },
+        { regex: /Stoffliches Recycling/g, key: 'stofflich' },
+        { regex: /Thermische Verwertung/g, key: 'thermisch' },
+        { regex: /Sekundärrohstoffe/g, key: 'sekundaer' },
+        { regex: /Rezyklatprüfung/g, key: 'pruefung' },
+        { regex: /Hochwertiges Rezyklat/g, key: 'hoch_rezyklat' },
+        { regex: /Niederwertiges Rezyklat/g, key: 'nieder_rezyklat' },
+        { regex: /Downcycling/g, key: 'downcycling' },
+        { regex: /Upcycling/g, key: 'upcycling' }
+      ];
+
       /* Reiner In-Memory-Zustand im RAM – kein lokales Speichern */
       const PODCAST_MIN_SECONDS = 45;
+
+      const CONF_META = {
+        sure:     { cls: 'conf-sure',     badgeCls: 'is-sure',     label: 'Bin sicher' },
+        unsure:   { cls: 'conf-unsure',   badgeCls: 'is-unsure',   label: 'Bin unsicher' },
+        clueless: { cls: 'conf-clueless', badgeCls: 'is-clueless', label: 'Keine Ahnung' }
+      };
 
       const state = {
         currentView: 'hub',       // 'hub' | 'podcast' | 'game'
@@ -2406,9 +3125,16 @@
         podcastTimer: null,
         gameSolvedOnce: false,
         mode: 'standard',
-        phase: 'playing',
+        phase: 'playing',         // 'playing' | 'review-success' | 'error-modal' | 'hint-preview' | 'self-check'
         deck: [],
         placements: {},
+        cardConfidence: {},       // { [cardId]: 'sure' | 'unsure' | 'clueless' }
+        lockedSlots: {},          // { [slotId]: cardId } -> dauerhaft fixiert (grün + richtig)
+        selfCheckDraft: {},       // { [slotId]: 'sure' | 'unsure' | 'clueless' }
+        activeBrush: null,        // null | 'sure' | 'unsure' | 'clueless'
+        popoverSlotId: null,
+        lastErrorCount: 0,
+        lastLockMessage: '',
         inFlightSlots: new Set(),
         attempts: 0,
         soundEnabled: false,
@@ -2431,6 +3157,20 @@
         viewHub: document.getElementById('viewHub'),
         viewPodcast: document.getElementById('viewPodcast'),
         viewGame: document.getElementById('viewGame'),
+        deckDock: document.getElementById('deckDock'),
+        selfCheckDock: document.getElementById('selfCheckDock'),
+        selfCheckErrorText: document.getElementById('selfCheckErrorText'),
+        selfCheckProgressPill: document.getElementById('selfCheckProgressPill'),
+        selfCheckProgressText: document.getElementById('selfCheckProgressText'),
+        commitSelfCheckBtn: document.getElementById('commitSelfCheckBtn'),
+        commitSelfCheckBtnText: document.getElementById('commitSelfCheckBtnText'),
+        confPopover: document.getElementById('confPopover'),
+        confPopoverTitle: document.getElementById('confPopoverTitle'),
+        confPopoverCloseBtn: document.getElementById('confPopoverCloseBtn'),
+        lockedInfoBanner: document.getElementById('lockedInfoBanner'),
+        lockedInfoText: document.getElementById('lockedInfoText'),
+        activeCardConfPill: document.getElementById('activeCardConfPill'),
+        errorLockPill: document.getElementById('errorLockPill'),
         hubPodcastTile: document.getElementById('hubPodcastTile'),
         hubPodcastStatus: document.getElementById('hubPodcastStatus'),
         hubPodcastCta: document.getElementById('hubPodcastCta'),
@@ -2506,6 +3246,13 @@
         zoomModal: document.getElementById('zoomModal'),
         zoomBoardWrap: document.getElementById('zoomBoardWrap'),
         closeZoomBtn: document.getElementById('closeZoomBtn'),
+        glossaryModal: document.getElementById('glossaryModal'),
+        glossaryTitle: document.getElementById('glossaryTitle'),
+        glossaryExplanation: document.getElementById('glossaryExplanation'),
+        glossaryExampleBox: document.getElementById('glossaryExampleBox'),
+        glossaryExampleText: document.getElementById('glossaryExampleText'),
+        closeGlossaryTopBtn: document.getElementById('closeGlossaryTopBtn'),
+        closeGlossaryBtn: document.getElementById('closeGlossaryBtn'),
         teacherCodeModal: document.getElementById('teacherCodeModal'),
         teacherCodeInput: document.getElementById('teacherCodeInput'),
         teacherCodeError: document.getElementById('teacherCodeError'),
@@ -2680,13 +3427,19 @@
           <path class="flow-edge" data-flow-slots="12,13" d="M 912 1000 L 912 1043" fill="none" stroke="#1C1C1E" stroke-width="3.1" marker-end="url(#${mDark})"/>
 
           <!-- ================= PFEIL-BESCHRIFTUNGEN ================= -->
-          <text x="340" y="168" font-size="16.5" font-weight="700" fill="#1C1C1E" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Fehlwürfe</text>
+          <g class="svg-glossary-group" data-term="fehlwuerfe" tabindex="0" role="button" aria-label="Fachwort Fehlwürfe erklären">
+            <rect class="svg-glossary-bg" x="288" y="149" width="104" height="26" rx="7"/>
+            <text x="340" y="168" font-size="16.5" font-weight="700" fill="#1C1C1E" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Fehlwürfe</text>
+          </g>
 
           <text x="266" y="392" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Recyclingfähige</text>
           <text x="266" y="410" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Stoffe</text>
 
           <text x="894" y="392" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Nicht recyclingfähige</text>
-          <text x="894" y="410" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Sortierreste</text>
+          <g class="svg-glossary-group" data-term="sortierreste" tabindex="0" role="button" aria-label="Fachwort Sortierreste erklären">
+            <rect class="svg-glossary-bg" x="890" y="393" width="112" height="24" rx="7"/>
+            <text x="894" y="410" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Sortierreste</text>
+          </g>
 
           <text x="242" y="688" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Qualität hoch &amp; rein</text>
           <text x="920" y="688" font-size="16" font-weight="700" fill="#1C1C1E" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Qualität gering / verschmutzt</text>
@@ -2739,19 +3492,35 @@
         }
       }
 
-      function resetRound({ resetAttempts = false } = {}) {
+      function resetRound({ resetAttempts = false, keepConfidence = false, keepLocked = false } = {}) {
         clearHintTimer();
+        closeConfPopover();
         state.phase = 'playing';
+        state.activeBrush = null;
         state.hintWrongIds.clear();
         state.inFlightSlots.clear();
         document.querySelectorAll('.drag-proxy').forEach(n => n.remove());
-        if (resetAttempts) state.attempts = 0;
 
-        SLOTS.forEach(s => { state.placements[s.id] = null; });
+        if (resetAttempts) state.attempts = 0;
+        if (!keepConfidence) {
+          state.cardConfidence = {};
+          state.lastLockMessage = '';
+        }
+        if (!keepLocked) {
+          state.lockedSlots = {};
+        }
+
+        const lockedCardIds = new Set(Object.values(state.lockedSlots));
+        SLOTS.forEach(s => {
+          state.placements[s.id] = state.lockedSlots[s.id] || null;
+        });
+
         const pool = state.mode === 'profi'
           ? [...BASE_CARDS, ...DISTRACTOR_CARDS]
           : [...BASE_CARDS];
-        state.deck = shuffleArray(pool.map(c => c.id));
+        // Fest fixierte Karten existieren im Kartenstapel nicht mehr
+        const unlockedCards = pool.filter(c => !lockedCardIds.has(c.id));
+        state.deck = shuffleArray(unlockedCards.map(c => c.id));
 
         el.transferCard.classList.remove('is-visible');
         el.transferCard.removeAttribute('open');
@@ -2833,15 +3602,73 @@
         return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
 
+      function formatWithGlossary(str, { interactive = true } = {}) {
+        let html = escapeHtml(str);
+        for (const pat of CARD_GLOSSARY_PATTERNS) {
+          html = html.replace(pat.regex, (match) => (
+            interactive
+              ? `<span class="glossary-term" role="button" tabindex="0" data-term="${pat.key}">${match}</span>`
+              : `<span class="glossary-term" data-term-passive="${pat.key}">${match}</span>`
+          ));
+        }
+        return html;
+      }
+
+      function openGlossaryModal(termKey) {
+        const entry = GLOSSARY[termKey];
+        if (!entry) return;
+        closeConfPopover();
+        el.glossaryTitle.textContent = entry.title;
+        el.glossaryExplanation.textContent = entry.explanation;
+        if (entry.example) {
+          el.glossaryExampleBox.style.display = 'block';
+          el.glossaryExampleText.textContent = entry.example;
+        } else {
+          el.glossaryExampleBox.style.display = 'none';
+        }
+        openModal(el.glossaryModal);
+      }
+
+      function applyConfidenceClass(node, confKey) {
+        node.classList.remove('conf-sure', 'conf-unsure', 'conf-clueless');
+        if (confKey && CONF_META[confKey]) {
+          node.classList.add(CONF_META[confKey].cls);
+        }
+      }
+
       function renderAll({ animateTopCard = false } = {}) {
         const filledCount = getFilledCount();
         const totalSlots = SLOTS.length;
         const allFilled = filledCount === totalSlots;
         const remainingCards = state.deck.length;
+        const lockedCount = Object.keys(state.lockedSlots).length;
 
-        el.progressText.textContent = `${filledCount} / ${totalSlots} Felder belegt`;
+        el.progressText.textContent = lockedCount > 0
+          ? `${filledCount} / ${totalSlots} belegt (${lockedCount} fixiert)`
+          : `${filledCount} / ${totalSlots} Felder belegt`;
         el.progressPill.classList.toggle('is-full', allFilled);
         el.profiPill.classList.toggle('is-visible', state.mode === 'profi');
+
+        const isSelfCheck = state.phase === 'self-check';
+        el.deckDock.style.display = isSelfCheck ? 'none' : '';
+        el.selfCheckDock.classList.toggle('is-visible', isSelfCheck);
+
+        // Hinweisbanner fuer fest fixierte Karten
+        if ((state.phase === 'playing' || isSelfCheck) && lockedCount > 0) {
+          el.lockedInfoBanner.classList.add('is-visible');
+          el.lockedInfoBanner.classList.remove('is-neutral');
+          el.lockedInfoText.textContent = state.lastLockMessage
+            || `🔒 ${lockedCount} von ${totalSlots} Karten (grün & richtig) sind dauerhaft fixiert und nicht mehr im Stapel.`;
+        } else if (state.phase === 'playing' && state.lastLockMessage) {
+          el.lockedInfoBanner.classList.add('is-visible', 'is-neutral');
+          el.lockedInfoText.textContent = state.lastLockMessage;
+        } else {
+          el.lockedInfoBanner.classList.remove('is-visible', 'is-neutral');
+        }
+
+        if (isSelfCheck) {
+          updateSelfCheckDock();
+        }
 
         el.deckCounter.textContent = remainingCards === 1
           ? '1 Karte im Stapel'
@@ -2867,9 +3694,20 @@
           el.deckEmptyState.textContent = `Alle 13 Felder belegt (${remainingCards} Ablenker bleiben auf dem Stapel). Jetzt überprüfen!`;
         } else {
           const topCard = CARD_MAP.get(state.deck[0]);
+          const topConf = topCard ? state.cardConfidence[topCard.id] : null;
           el.deckEmptyState.style.display = 'none';
           el.activeCard.style.display = 'flex';
-          el.activeCardText.textContent = topCard ? topCard.text : '';
+          el.activeCardText.innerHTML = topCard ? formatWithGlossary(topCard.text, { interactive: true }) : '';
+          applyConfidenceClass(el.activeCard, topConf);
+
+          if (topConf && CONF_META[topConf]) {
+            el.activeCardConfPill.className = `conf-badge is-visible ${CONF_META[topConf].badgeCls}`;
+            el.activeCardConfPill.textContent = CONF_META[topConf].label;
+          } else {
+            el.activeCardConfPill.className = 'conf-badge';
+            el.activeCardConfPill.textContent = '';
+          }
+
           if (animateTopCard && !prefersReducedMotion()) {
             el.activeCard.classList.remove('is-entering');
             void el.activeCard.offsetWidth;
@@ -2894,23 +3732,47 @@
 
         const isSuccess = state.phase === 'review-success';
         for (const slot of SLOTS) {
-          const isFlyingHere = state.inFlightSlots.has(slot.id);
+          const isLocked = Boolean(state.lockedSlots[slot.id]);
+          const isFlyingHere = !isLocked && state.inFlightSlots.has(slot.id);
           const cardId = isFlyingHere ? null : state.placements[slot.id];
           const card = cardId ? CARD_MAP.get(cardId) : null;
+          const activeConf = isSelfCheck
+            ? (state.selfCheckDraft[slot.id] || null)
+            : (card ? state.cardConfidence[card.id] : null);
           const slotEl = el.slotsLayer.querySelector(`.drop-slot[data-slot-id="${slot.id}"]`);
           const isHintWrong = state.phase === 'hint-preview' && state.hintWrongIds.has(slot.id);
+          const needsRating = isSelfCheck && !isLocked && !activeConf;
           if (!slotEl) continue;
 
-          slotEl.classList.toggle('is-filled', Boolean(card) && !isSuccess);
+          slotEl.classList.toggle('is-filled', Boolean(card) && !isSuccess && !isLocked && !needsRating);
+          slotEl.classList.toggle('is-locked-fixed', isLocked && !isSuccess);
           slotEl.classList.toggle('is-success', isSuccess);
           slotEl.classList.toggle('is-hint-error', isHintWrong);
+          slotEl.classList.toggle('is-needs-rating', needsRating);
+          slotEl.classList.toggle('is-popover-target', isSelfCheck && state.popoverSlotId === slot.id);
+          applyConfidenceClass(slotEl, (card && !isSuccess && !isLocked && !isHintWrong) ? activeConf : null);
 
           if (card) {
-            slotEl.setAttribute('aria-label', `Feld ${slot.id}: ${card.text}. ${isSuccess ? 'Korrekt zugeordnet.' : 'Antippen zum Zurücklegen.'}`);
+            let actionHint = 'Antippen zum Zurücklegen.';
+            let badgeSymbol = '↺';
+            if (isSuccess) {
+              actionHint = 'Korrekt zugeordnet.';
+              badgeSymbol = '✓';
+            } else if (isLocked) {
+              actionHint = 'Sicher und richtig – fest fixiert.';
+              badgeSymbol = '🔒';
+            } else if (isSelfCheck) {
+              actionHint = activeConf
+                ? `Eingeschätzt als „${CONF_META[activeConf].label}“. Antippen zum Ändern.`
+                : 'Antippen, um deine Sicherheit einzuschätzen.';
+              badgeSymbol = activeConf === 'sure' ? '✓' : (activeConf === 'unsure' ? '?' : (activeConf === 'clueless' ? '!' : '●'));
+            }
+            const glossaryInteractive = isSuccess || isLocked;
+            slotEl.setAttribute('aria-label', `Feld ${slot.id}: ${card.text}. ${actionHint}`);
             slotEl.innerHTML = `
               <span class="slot-num num">${slot.id}</span>
-              <span class="slot-body"><span class="slot-placed-text">${escapeHtml(card.text)}</span></span>
-              <span class="slot-remove-hint" aria-hidden="true">${isSuccess ? '✓' : '↺'}</span>
+              <span class="slot-body"><span class="slot-placed-text">${formatWithGlossary(card.text, { interactive: glossaryInteractive })}</span></span>
+              <span class="slot-remove-hint" aria-hidden="true">${badgeSymbol}</span>
             `;
           } else {
             slotEl.setAttribute('aria-label', `Freies Feld ${slot.id}. Antippen zum Ablegen der obersten Karte.`);
@@ -2926,7 +3788,18 @@
          8. ABLEGEN (FLIP + NATUR-WELLE), ZURÜCKLEGEN, ÜBERSPRINGEN
          ===================================================================== */
       function handleSlotTap(slotId) {
+        if (state.phase === 'self-check') {
+          if (state.lockedSlots[slotId]) return;
+          if (state.activeBrush) {
+            rateSlotInDiagram(slotId, state.activeBrush);
+          } else {
+            const slotEl = el.slotsLayer.querySelector(`.drop-slot[data-slot-id="${slotId}"]`);
+            if (slotEl) openConfPopover(slotId, slotEl);
+          }
+          return;
+        }
         if (state.phase !== 'playing') return;
+        if (state.lockedSlots[slotId]) return;
         if (state.inFlightSlots.has(slotId)) return;
         const currentCardId = state.placements[slotId];
 
@@ -2946,7 +3819,7 @@
 
       function placeTopCardIntoSlot(slotId, fromRect, targetEl, { skipFly = false } = {}) {
         if (state.phase !== 'playing' || state.deck.length === 0) return;
-        if (state.placements[slotId]) return;
+        if (state.lockedSlots[slotId] || state.placements[slotId]) return;
 
         const cardId = state.deck.shift();
         const card = CARD_MAP.get(cardId);
@@ -2986,6 +3859,7 @@
 
         const flyer = document.createElement('div');
         flyer.className = 'drag-proxy';
+        applyConfidenceClass(flyer, state.cardConfidence[cardId]);
         flyer.textContent = card.text;
         flyer.style.width = flyW + 'px';
         flyer.style.transform = `translate3d(${startX}px, ${startY}px, 0) scale(1.02)`;
@@ -3098,6 +3972,7 @@
 
       function handlePlacedCardPointerDown(e, slotId) {
         if (state.phase !== 'playing') return;
+        if (state.lockedSlots[slotId]) return;
         if (e.pointerType === 'touch') return;
         const cardId = state.placements[slotId];
         if (!cardId) return;
@@ -3120,6 +3995,7 @@
           const card = CARD_MAP.get(dragSession.cardId);
           const proxy = document.createElement('div');
           proxy.className = 'drag-proxy';
+          applyConfidenceClass(proxy, state.cardConfidence[dragSession.cardId]);
           proxy.textContent = card.text;
           proxy.style.width = dragSession.width + 'px';
           document.body.appendChild(proxy);
@@ -3150,8 +4026,11 @@
         }
 
         const hit = document.elementFromPoint(e.clientX, e.clientY);
-        const slotNode = hit ? hit.closest('.drop-slot') : null;
-        const hitSlotId = slotNode ? Number(slotNode.dataset.slotId) : null;
+        const rawSlotNode = hit ? hit.closest('.drop-slot') : null;
+        const rawSlotId = rawSlotNode ? Number(rawSlotNode.dataset.slotId) : null;
+        const isLockedTarget = rawSlotId !== null && Boolean(state.lockedSlots[rawSlotId]);
+        const slotNode = isLockedTarget ? null : rawSlotNode;
+        const hitSlotId = isLockedTarget ? null : rawSlotId;
 
         if (hitSlotId !== dragSession.hoverSlotId) {
           el.slotsLayer.querySelectorAll('.is-drag-over').forEach(n => n.classList.remove('is-drag-over'));
@@ -3176,7 +4055,7 @@
         setTimeout(() => window.removeEventListener('click', suppressClick, { capture: true }), 80);
 
         const targetSlotId = session.hoverSlotId;
-        if (targetSlotId === null) return;
+        if (targetSlotId === null || state.lockedSlots[targetSlotId]) return;
 
         if (session.sourceType === 'deck') {
           if (!state.placements[targetSlotId]) {
@@ -3243,14 +4122,49 @@
         } else {
           state.attempts += 1;
           state.phase = 'error-modal';
+          state.lastErrorCount = wrongSlotIds.length;
           state.hintWrongIds = new Set(wrongSlotIds);
 
+          // Falls ab dem 2. Durchgang (mit Farbschema) immer noch mindestens 1 Fehler vorliegt:
+          // Alle Karten, die grün ("bin sicher") UND richtig zugeordnet wurden, dauerhaft fixieren!
+          let newlyLockedCount = 0;
+          if (state.attempts >= 2) {
+            for (const slot of SLOTS) {
+              if (state.lockedSlots[slot.id]) continue;
+              const cardId = state.placements[slot.id];
+              const card = cardId ? CARD_MAP.get(cardId) : null;
+              if (card && card.matchKey === slot.expectedKey && state.cardConfidence[cardId] === 'sure') {
+                state.lockedSlots[slot.id] = cardId;
+                newlyLockedCount += 1;
+              }
+            }
+          }
+
+          const totalLocked = Object.keys(state.lockedSlots).length;
           const count = wrongSlotIds.length;
           el.errorCountBadge.textContent = count === 1 ? '1 Fehler' : `${count} Fehler`;
           el.errorModalTitle.textContent = count <= 2 ? 'Fast geschafft!' : 'Noch nicht ganz richtig';
           el.errorModalDesc.textContent = count === 1
-            ? 'Ein einziges Feld passt noch nicht zum Pfeil im Schema. Probier es gleich noch einmal – diesmal klappt es!'
-            : 'Schau dir besonders die Abzweigungen bei Fehlwürfen und der Qualitätsprüfung im Schema an und ordne alle Karten neu zu.';
+            ? 'Ein einziges Feld passt noch nicht zum Pfeil im Schema. Bewerte kurz deine Sicherheit – dann startet der nächste Durchgang.'
+            : 'Bewerte im nächsten Schritt deine Zuordnung mit Grün, Gelb und Orange, damit du beim neuen Versuch gezielt an den unsicheren Karten arbeiten kannst.';
+
+          if (newlyLockedCount > 0) {
+            el.errorLockPill.classList.add('is-visible');
+            el.errorLockPill.textContent = newlyLockedCount === 1
+              ? '🔒 1 grün („Bin sicher“) & richtig zugeordnete Karte wurde dauerhaft fixiert und aus dem Stapel entfernt!'
+              : `🔒 ${newlyLockedCount} grün („Bin sicher“) & richtig zugeordnete Karten wurden dauerhaft fixiert und aus dem Stapel entfernt!`;
+            state.lastLockMessage = `🔒 ${totalLocked} von ${SLOTS.length} Karten (grün & richtig) sind fest im Schema fixiert und nicht mehr im Stapel.`;
+          } else if (state.attempts >= 2 && totalLocked > 0) {
+            el.errorLockPill.classList.add('is-visible');
+            el.errorLockPill.textContent = `🔒 Deine ${totalLocked} bereits fixierten Karten bleiben dauerhaft im Schema stehen.`;
+            state.lastLockMessage = `🔒 ${totalLocked} von ${SLOTS.length} Karten (grün & richtig) sind fest im Schema fixiert und nicht mehr im Stapel.`;
+          } else if (state.attempts >= 2) {
+            el.errorLockPill.classList.remove('is-visible');
+            state.lastLockMessage = 'Tipp: Grün markierte („Bin sicher“) und richtig platzierte Karten werden beim nächsten Fehler dauerhaft fixiert.';
+          } else {
+            el.errorLockPill.classList.remove('is-visible');
+            state.lastLockMessage = '';
+          }
 
           el.showWrongHintBtn.style.display = state.attempts >= 3 ? 'inline-flex' : 'none';
 
@@ -3273,11 +4187,139 @@
           secondsLeft -= 1;
           if (secondsLeft <= 0) {
             clearHintTimer();
-            resetRound({ resetAttempts: false });
+            el.hintBanner.classList.remove('is-visible');
+            openSelfCheckView();
           } else {
             el.hintCountdown.textContent = String(secondsLeft);
           }
         }, 1000);
+      }
+
+      /* =====================================================================
+         10b. DIREKTE SELBSTEINSCHÄTZUNG IM FLUSSDIAGRAMM (POPOVER & PINSEL)
+         ===================================================================== */
+      function openSelfCheckView() {
+        closeAllModals();
+        closeConfPopover();
+        clearHintTimer();
+        el.hintBanner.classList.remove('is-visible');
+        state.phase = 'self-check';
+        state.activeBrush = null;
+        state.selfCheckDraft = {};
+
+        // Vorhandene Farbmarkierungen aus dem vorherigen Versuch vorauswaehlen
+        for (const slot of SLOTS) {
+          if (state.lockedSlots[slot.id]) continue;
+          const cardId = state.placements[slot.id];
+          if (cardId && state.cardConfidence[cardId]) {
+            state.selfCheckDraft[slot.id] = state.cardConfidence[cardId];
+          }
+        }
+
+        renderAll();
+        updateLayerUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateSelfCheckDock() {
+        const err = state.lastErrorCount;
+        el.selfCheckErrorText.textContent = err === 1
+          ? `1 Fehler (${state.attempts}. Versuch)`
+          : `${err} Fehler (${state.attempts}. Versuch)`;
+
+        const openSlotsList = SLOTS.filter(s => !state.lockedSlots[s.id]);
+        const totalToRate = openSlotsList.length;
+        const ratedCount = openSlotsList.reduce((acc, s) => acc + (state.selfCheckDraft[s.id] ? 1 : 0), 0);
+        const done = ratedCount >= totalToRate;
+
+        el.selfCheckProgressText.textContent = `${ratedCount} / ${totalToRate} eingeschätzt`;
+        el.selfCheckProgressPill.classList.toggle('is-full', done);
+        el.commitSelfCheckBtn.disabled = !done;
+        el.commitSelfCheckBtn.setAttribute('aria-disabled', String(!done));
+        el.commitSelfCheckBtnText.textContent = done
+          ? 'Neuen Versuch mit Farbschema starten →'
+          : `Noch ${totalToRate - ratedCount} ${totalToRate - ratedCount === 1 ? 'Feld' : 'Felder'} einschätzen`;
+
+        el.selfCheckDock.querySelectorAll('.brush-pill').forEach(btn => {
+          const active = btn.dataset.brush === state.activeBrush;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      function openConfPopover(slotId, slotEl) {
+        const cardId = state.placements[slotId];
+        const card = cardId ? CARD_MAP.get(cardId) : null;
+        const currentRate = state.selfCheckDraft[slotId] || null;
+        state.popoverSlotId = slotId;
+
+        el.confPopoverTitle.textContent = `Feld ${slotId}: ${card ? card.text : ''}`;
+        el.confPopover.querySelectorAll('[data-pop-rate]').forEach(btn => {
+          const selected = btn.dataset.popRate === currentRate;
+          btn.classList.toggle('is-selected', selected);
+          btn.setAttribute('aria-pressed', String(selected));
+        });
+
+        el.confPopover.classList.add('is-open');
+        const popRect = el.confPopover.getBoundingClientRect();
+        const slotRect = slotEl.getBoundingClientRect();
+
+        // Horizontal mittig ueber dem Feld, sicher innerhalb des Viewports geklemmt
+        const rawLeft = slotRect.left + (slotRect.width - popRect.width) / 2;
+        const left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, rawLeft));
+
+        // Bevorzugt oberhalb des Felds; falls oben zu wenig Platz (Sticky-Leiste), direkt darunter
+        const aboveTop = slotRect.top - popRect.height - 10;
+        const belowTop = slotRect.bottom + 10;
+        const top = aboveTop >= 120 ? aboveTop : Math.min(window.innerHeight - popRect.height - 12, belowTop);
+
+        el.confPopover.style.left = Math.round(left) + 'px';
+        el.confPopover.style.top = Math.round(Math.max(12, top)) + 'px';
+        renderAll();
+      }
+
+      function closeConfPopover() {
+        const wasOpen = state.popoverSlotId !== null || el.confPopover.classList.contains('is-open');
+        state.popoverSlotId = null;
+        el.confPopover.classList.remove('is-open');
+        if (wasOpen && state.phase === 'self-check') {
+          el.slotsLayer.querySelectorAll('.is-popover-target').forEach(n => n.classList.remove('is-popover-target'));
+        }
+      }
+
+      function rateSlotInDiagram(slotId, rate) {
+        if (state.phase !== 'self-check' || state.lockedSlots[slotId]) return;
+        state.selfCheckDraft[slotId] = rate;
+        state.popoverSlotId = null;
+        el.confPopover.classList.remove('is-open');
+        playSound('place');
+        renderAll();
+
+        const slotEl = el.slotsLayer.querySelector(`.drop-slot[data-slot-id="${slotId}"]`);
+        if (slotEl && !prefersReducedMotion()) {
+          slotEl.classList.remove('is-snap');
+          void slotEl.offsetWidth;
+          slotEl.classList.add('is-snap');
+        }
+      }
+
+      function commitSelfCheckAndRestart() {
+        const openSlotsList = SLOTS.filter(s => !state.lockedSlots[s.id]);
+        const ratedCount = openSlotsList.reduce((acc, s) => acc + (state.selfCheckDraft[s.id] ? 1 : 0), 0);
+        if (ratedCount < openSlotsList.length) return;
+
+        // Gewaehlte Farben (grün/gelb/orange) fest an die jeweilige Karte binden
+        for (const slot of openSlotsList) {
+          const cardId = state.placements[slot.id];
+          const rate = state.selfCheckDraft[slot.id];
+          if (cardId && rate) {
+            state.cardConfidence[cardId] = rate;
+          }
+        }
+
+        closeConfPopover();
+        resetRound({ resetAttempts: false, keepConfidence: true, keepLocked: true });
+        updateLayerUI();
       }
 
       /* =====================================================================
@@ -3680,18 +4722,23 @@
       }
 
       function closeAllModals() {
-        [el.errorModal, el.successModal, el.zoomModal, el.teacherCodeModal, el.teacherSolutionModal]
+        [el.errorModal, el.successModal, el.zoomModal, el.glossaryModal, el.teacherCodeModal, el.teacherSolutionModal]
           .forEach(m => m.classList.remove('is-open'));
       }
 
       function renderZoomSnapshot() {
         const isSuccess = state.phase === 'review-success';
         const slotsHtml = SLOTS.map(slot => {
+          const isLocked = Boolean(state.lockedSlots[slot.id]);
           const cardId = state.placements[slot.id];
           const card = cardId ? CARD_MAP.get(cardId) : null;
+          const cardConf = state.phase === 'self-check'
+            ? (state.selfCheckDraft[slot.id] || null)
+            : (card ? state.cardConfidence[card.id] : null);
+          const confCls = (card && !isSuccess && !isLocked && cardConf && CONF_META[cardConf]) ? ' ' + CONF_META[cardConf].cls : '';
           const left = ((slot.x / BOARD_W) * 100).toFixed(4) + '%';
           const top = ((slot.y / BOARD_H) * 100).toFixed(4) + '%';
-          const cls = `drop-slot${card && !isSuccess ? ' is-filled' : ''}${isSuccess ? ' is-success' : ''}`;
+          const cls = `drop-slot${card && !isSuccess && !isLocked ? ' is-filled' : ''}${isLocked && !isSuccess ? ' is-locked-fixed' : ''}${isSuccess ? ' is-success' : ''}${confCls}`;
           return `
             <div class="${cls}" style="left:${left};top:${top};pointer-events:none;">
               <span class="slot-num num">${slot.id}</span>
@@ -3699,6 +4746,7 @@
                 ? `<span class="slot-placed-text">${escapeHtml(card.text)}</span>`
                 : '<span class="slot-placeholder">Freies Feld</span>'
               }</span>
+              ${isLocked && !isSuccess ? '<span class="slot-remove-hint" aria-hidden="true">🔒</span>' : ''}
             </div>
           `;
         }).join('');
@@ -3756,12 +4804,18 @@
       }
 
       function applyTeacherSmartboardSolution() {
+        closeConfPopover();
         if (!state.savedStudentState) {
           state.savedStudentState = {
+            currentView: state.currentView,
             mode: state.mode,
             phase: state.phase,
             deck: state.deck.slice(),
             placements: { ...state.placements },
+            cardConfidence: { ...state.cardConfidence },
+            lockedSlots: { ...state.lockedSlots },
+            selfCheckDraft: { ...state.selfCheckDraft },
+            lastLockMessage: state.lastLockMessage,
             attempts: state.attempts
           };
         }
@@ -3798,6 +4852,10 @@
           state.phase = snap.phase;
           state.deck = snap.deck;
           state.placements = snap.placements;
+          state.cardConfidence = snap.cardConfidence;
+          state.lockedSlots = snap.lockedSlots;
+          state.selfCheckDraft = snap.selfCheckDraft || {};
+          state.lastLockMessage = snap.lastLockMessage;
           state.attempts = snap.attempts;
           syncModeButtons();
           if (state.phase !== 'review-success') {
@@ -3826,6 +4884,7 @@
           triggerLockedTileFeedback();
           return;
         }
+        closeConfPopover();
         state.currentView = viewName;
         el.viewHub.classList.toggle('is-active', viewName === 'hub');
         el.viewPodcast.classList.toggle('is-active', viewName === 'podcast');
@@ -3837,7 +4896,9 @@
         } else if (viewName === 'podcast') {
           el.headerKicker.textContent = 'Schritt 1 · Einstiegs-Podcast';
         } else {
-          el.headerKicker.textContent = 'Schritt 2 · Sortierspiel';
+          el.headerKicker.textContent = state.phase === 'self-check'
+            ? 'Schritt 2 · Selbsteinschätzung im Schema'
+            : 'Schritt 2 · Sortierspiel';
         }
 
         updateLayerUI();
@@ -3874,8 +4935,13 @@
           + (state.currentView === 'game' ? ' is-active' : (state.gameSolvedOnce ? ' is-done' : (!unlocked ? ' is-locked' : '')));
         el.crumbGameBtn.setAttribute('aria-disabled', String(!unlocked));
         el.crumbGameBtn.textContent = unlocked
-          ? (state.gameSolvedOnce ? '✓ 2. Sortierspiel' : '2. Sortierspiel')
+          ? (state.phase === 'self-check' ? '2. Sortierspiel · Einschätzen' : (state.gameSolvedOnce ? '✓ 2. Sortierspiel' : '2. Sortierspiel'))
           : '🔒 2. Sortierspiel';
+        if (state.currentView === 'game') {
+          el.headerKicker.textContent = state.phase === 'self-check'
+            ? 'Schritt 2 · Selbsteinschätzung im Schema'
+            : 'Schritt 2 · Sortierspiel';
+        }
 
         // Layer-1 Quadrat 1: Podcast
         el.hubPodcastStatus.textContent = state.podcastCompleted ? '✓ Vollständig gehört' : (state.podcastLoaded ? 'Gestartet' : 'Offen');
@@ -4048,8 +5114,39 @@
       el.skipCardBtn.addEventListener('click', skipTopCard);
       el.checkBtn.addEventListener('click', checkSolution);
 
-      el.restartAfterErrorBtn.addEventListener('click', () => resetRound({ resetAttempts: false }));
+      el.restartAfterErrorBtn.addEventListener('click', openSelfCheckView);
       el.showWrongHintBtn.addEventListener('click', triggerThreeSecondHint);
+      el.commitSelfCheckBtn.addEventListener('click', commitSelfCheckAndRestart);
+
+      // Schnell-Pinsel-Auswahl in der Selbsteinschaetzungs-Leiste
+      el.selfCheckDock.querySelectorAll('.brush-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const brush = btn.dataset.brush;
+          state.activeBrush = state.activeBrush === brush ? null : brush;
+          closeConfPopover();
+          updateSelfCheckDock();
+        });
+      });
+
+      // Schwebendes Popover direkt am Flussdiagramm-Feld
+      el.confPopoverCloseBtn.addEventListener('click', closeConfPopover);
+      el.confPopover.querySelectorAll('[data-pop-rate]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.popoverSlotId !== null) {
+            rateSlotInDiagram(state.popoverSlotId, btn.dataset.popRate);
+          }
+        });
+      });
+
+      document.addEventListener('pointerdown', (e) => {
+        if (!el.confPopover.classList.contains('is-open')) return;
+        if (el.confPopover.contains(e.target) || e.target.closest('.drop-slot')) return;
+        closeConfPopover();
+      });
+
+      window.addEventListener('scroll', () => {
+        if (el.confPopover.classList.contains('is-open')) closeConfPopover();
+      }, { passive: true });
 
       el.viewSelectionBtn.addEventListener('click', () => closeModal(el.successModal));
       el.successPlayAgainBtn.addEventListener('click', () => resetRound({ resetAttempts: true }));
@@ -4088,8 +5185,34 @@
       el.teacherApplySolutionBtn.addEventListener('click', applyTeacherSmartboardSolution);
       el.teacherExitBtn.addEventListener('click', exitTeacherMode);
 
+      // Fachwort-Erklärungsfenster (Tap-to-Explain überall in der App)
+      document.addEventListener('click', (e) => {
+        const termNode = e.target.closest('[data-term]');
+        if (!termNode) return;
+        e.stopPropagation();
+        e.preventDefault();
+        openGlossaryModal(termNode.dataset.term);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const termNode = e.target.closest('[data-term]');
+        if (!termNode) return;
+        e.stopPropagation();
+        e.preventDefault();
+        openGlossaryModal(termNode.dataset.term);
+      });
+
+      el.closeGlossaryBtn.addEventListener('click', () => closeModal(el.glossaryModal));
+      el.closeGlossaryTopBtn.addEventListener('click', () => closeModal(el.glossaryModal));
+      el.glossaryModal.addEventListener('click', (e) => {
+        if (e.target === el.glossaryModal) closeModal(el.glossaryModal);
+      });
+
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          closeConfPopover();
+          closeModal(el.glossaryModal);
           closeModal(el.zoomModal);
           closeModal(el.teacherCodeModal);
           closeModal(el.teacherSolutionModal);
