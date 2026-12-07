@@ -1,0 +1,3778 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaV Rechts-Kompendium · Wasserrecht (11.–12. Klasse)</title>
+  <style>
+    :root {
+      /* Apple HIG Light Palette */
+      --bg-main: #F5F5F7;
+      --bg-elevated: #FFFFFF;
+      --bg-glass: rgba(255, 255, 255, 0.86);
+      --bg-subtle: #ECECF0;
+      --text-primary: #1D1D1F;
+      --text-secondary: #56565B;
+      --text-tertiary: #737378;
+      --border-light: rgba(0, 0, 0, 0.065);
+      --border-strong: rgba(0, 0, 0, 0.13);
+
+      /* System & Law Accents */
+      --accent-blue: #0071E3;
+      --accent-blue-soft: rgba(0, 113, 227, 0.10);
+      --law-eu: #0066CC;
+      --law-eu-soft: rgba(0, 102, 204, 0.10);
+      --law-whg: #2E4DA7;
+      --law-whg-soft: rgba(46, 77, 167, 0.10);
+      --law-grwv: #0E8A7D;
+      --law-grwv-soft: rgba(14, 138, 125, 0.10);
+      --law-baywg: #007A99;
+      --law-baywg-soft: rgba(0, 122, 153, 0.10);
+      --law-ustatg: #6355C7;
+      --law-ustatg-soft: rgba(99, 85, 199, 0.10);
+
+      /* Geometry & Elevation */
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.025);
+      --shadow-card-hover: 0 12px 32px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.035);
+      --shadow-popover: 0 20px 50px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06);
+
+      /* Typography */
+      --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-gutter: stable;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-stack);
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    svg text {
+      font-family: var(--font-stack);
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2.5px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    /* Sticky Glass Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #0071E3 0%, #0E8A7D 100%);
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 113, 227, 0.22);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Apple Segmented Navigation */
+    .nav-segmented {
+      display: inline-flex;
+      background: rgba(118, 118, 128, 0.12);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      gap: 2px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      min-height: 36px;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-btn.is-active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .teacher-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-light);
+      background: rgba(118, 118, 128, 0.10);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      min-height: 40px;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .teacher-btn:hover {
+      color: var(--text-primary);
+      background: rgba(118, 118, 128, 0.16);
+    }
+
+    .teacher-btn.is-teacher-active {
+      background: #FFF4C2;
+      border-color: #E6BE3A;
+      color: #6E5000;
+      box-shadow: 0 2px 10px rgba(230, 190, 58, 0.25);
+    }
+
+    .teacher-banner {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+      display: none;
+    }
+
+    .teacher-banner.is-visible {
+      display: block;
+    }
+
+    .teacher-banner.is-visible + .app-shell {
+      padding-top: 18px;
+    }
+
+    .teacher-banner-inner {
+      background: #FFF9E0;
+      border: 1px solid #F0CC52;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: #5C4300;
+    }
+
+    .teacher-banner-exit {
+      border: 1px solid #E2BA3B;
+      background: #FFFFFF;
+      color: #5C4300;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .teacher-banner-exit:hover {
+      background: #FFF3B8;
+    }
+
+    /* Teacher Mode Gentle Yellow Highlights */
+    .teacher-hl {
+      background: #FFF3B0;
+      color: inherit;
+      padding: 1px 4px;
+      border-radius: 5px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .provision-card.is-teacher-hit,
+    .register-item.is-teacher-hit {
+      background: #FFFBEB;
+      border-color: #F0CA4D;
+      box-shadow: 0 4px 20px rgba(230, 185, 30, 0.14);
+    }
+
+    .teacher-tf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: #FEF0B3;
+      color: #6B4D00;
+      border: 1px solid #EBC648;
+      white-space: nowrap;
+    }
+
+    /* iOS Teacher PIN Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 29, 31, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ios-modal {
+      width: min(390px, 100%);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 24px 24px 20px;
+      box-shadow: var(--shadow-popover);
+      transform: translateY(10px) scale(0.97);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .ios-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #FFF4C2;
+      color: #7A5900;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .modal-desc {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-main);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-align: center;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+    }
+
+    .modal-error {
+      min-height: 20px;
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #C9342B;
+      text-align: center;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-btn-secondary,
+    .modal-btn-primary {
+      border-radius: var(--radius-pill);
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 42px;
+      border: none;
+      transition: opacity 0.18s ease, background-color 0.18s ease;
+    }
+
+    .modal-btn-secondary {
+      background: var(--bg-main);
+      color: var(--text-primary);
+    }
+
+    .modal-btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .modal-btn-primary {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .modal-btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    /* Main Shell */
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 30px 24px 72px;
+    }
+
+    .view-panel {
+      animation: fadeSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero / Section Intro */
+    .section-hero {
+      margin-bottom: 26px;
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.6vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .lead-text {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    /* Interactive Hierarchy Ribbon on Layer 1 */
+    .hierarchy-strip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hierarchy-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hierarchy-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .hierarchy-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .hierarchy-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .hierarchy-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-main);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .hierarchy-pill:hover {
+      transform: translateY(-2px);
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .hierarchy-step-lvl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    .hierarchy-step-name {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--text-primary);
+    }
+
+    .hierarchy-step-role {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    /* Layer 1: Large Rectangular Law Cards */
+    .law-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .law-rect-card {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 26px 28px 24px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 224px;
+      text-align: left;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+      overflow: hidden;
+    }
+
+    .law-rect-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--card-accent, var(--accent-blue));
+    }
+
+    .law-rect-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .law-rect-card:active {
+      transform: translateY(-1px) scale(0.994);
+    }
+
+    .law-rect-card:hover .open-profile-cta span[aria-hidden="true"],
+    .portal-rect-card:hover .open-profile-cta span[aria-hidden="true"] {
+      transform: translateX(3px);
+    }
+
+    .open-profile-cta span[aria-hidden="true"] {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+
+    .law-rect-card:focus-visible {
+      outline: 3px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    .law-rect-card.is-featured {
+      grid-column: 1 / -1;
+      min-height: 196px;
+      flex-direction: row;
+      align-items: center;
+      gap: 28px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7FAFF 100%);
+    }
+
+    .law-rect-card.is-featured .law-card-body {
+      flex: 1;
+    }
+
+    .law-rect-card.is-featured .law-card-footer {
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      border-top: none;
+      padding-top: 0;
+      min-width: 210px;
+      gap: 12px;
+    }
+
+    .law-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--card-accent-soft, var(--accent-blue-soft));
+      color: var(--card-accent, var(--accent-blue));
+    }
+
+    .norm-count-badge {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+    }
+
+    .law-acronym {
+      font-size: clamp(22px, 2.4vw, 27px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .law-official-name {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin: 0 0 12px;
+    }
+
+    .law-summary {
+      font-size: 15px;
+      color: var(--text-primary);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag-chip {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-main);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .law-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .open-profile-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--card-accent, var(--accent-blue));
+    }
+
+    .external-source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-main);
+      min-height: 34px;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .external-source-link:hover {
+      background: rgba(0, 113, 227, 0.10);
+      color: var(--accent-blue);
+    }
+
+    /* Quick Bridge Banner under Layer 1 */
+    .bridge-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .bridge-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .bridge-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .bridge-card h3 {
+      margin: 0 0 3px;
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--text-primary);
+    }
+
+    .bridge-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .bridge-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-main);
+      display: grid;
+      place-items: center;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    /* Detail View (Law Steckbrief & Topic Steckbrief) */
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 550;
+      color: var(--text-primary);
+      cursor: pointer;
+      min-height: 40px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: #FFFFFF;
+      transform: translateX(-2px);
+    }
+
+    .primary-ext-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-blue);
+      color: #FFFFFF;
+      border-radius: var(--radius-pill);
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      min-height: 40px;
+      box-shadow: 0 4px 14px rgba(0, 113, 227, 0.24);
+      transition: transform 0.15s ease, opacity 0.18s ease;
+    }
+
+    .primary-ext-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .detail-hero-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .detail-hero-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      height: 5px;
+      background: var(--card-accent, var(--accent-blue));
+    }
+
+    .detail-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .meta-pill {
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--text-secondary);
+      background: var(--bg-main);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .detail-title {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+
+    .detail-subtitle {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .core-role-box {
+      background: var(--bg-main);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      font-size: 15.5px;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .core-role-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--accent-blue));
+      margin-bottom: 4px;
+    }
+
+    /* Bento Grid inside Profiles */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .bento-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bento-card.is-wide,
+    .bento-grid > .bento-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .bento-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--card-accent, var(--accent-blue));
+      margin-bottom: 6px;
+    }
+
+    .bento-card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .bento-card p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .bento-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .compact-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .compact-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--text-primary);
+      line-height: 1.52;
+    }
+
+    .compact-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--card-accent, var(--accent-blue));
+    }
+
+    /* Provisions List in Law Detail */
+    .section-block-title {
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 26px 0 14px;
+      color: var(--text-primary);
+    }
+
+    .provisions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .provision-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .provision-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .para-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 650;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--card-accent-soft, var(--accent-blue-soft));
+      color: var(--card-accent, var(--accent-blue));
+    }
+
+    .provision-topic-tag {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+
+    .provision-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+    }
+
+    .provision-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.54;
+    }
+
+    .cross-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .cross-link-btn {
+      border: 1px solid var(--border-light);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 550;
+      cursor: pointer;
+      min-height: 40px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: transform 0.15s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .cross-link-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    /* Layer 1: Start-Portal (2 große rechteckige Flächen) */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .portal-rect-card {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 28px 30px 26px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 368px;
+      text-align: left;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .portal-rect-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      height: 5px;
+      background: var(--card-accent, var(--accent-blue));
+    }
+
+    .portal-rect-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .portal-rect-card:active {
+      transform: translateY(-1px) scale(0.994);
+    }
+
+    .portal-rect-card:focus-visible {
+      outline: 3px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    .portal-rect-card.is-laws-portal {
+      background: linear-gradient(155deg, #FFFFFF 0%, #F4F8FF 100%);
+    }
+
+    .portal-card-title {
+      margin: 10px 0 8px;
+      font-size: clamp(21px, 2.4vw, 25px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .portal-card-desc {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.54;
+    }
+
+    .portal-steps-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .portal-step-row {
+      display: grid;
+      grid-template-columns: 70px 70px 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-main);
+      border-left: 3px solid var(--row-accent, var(--accent-blue));
+      font-size: 13px;
+      line-height: 1.38;
+    }
+
+    .portal-step-row.is-cross-cut {
+      margin-top: 6px;
+      background: #F4F2FC;
+      border: 1px dashed rgba(99, 85, 199, 0.35);
+      border-left: 3px solid var(--law-ustatg);
+    }
+
+    .portal-step-rank {
+      display: inline-flex;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--row-accent, var(--accent-blue));
+      background: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+
+    .portal-step-code {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .portal-step-desc {
+      color: var(--text-secondary);
+    }
+
+    .portal-rule-note {
+      margin: 0 0 14px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: var(--accent-blue-soft);
+      color: #004A99;
+      font-size: 13px;
+      font-weight: 550;
+      line-height: 1.45;
+    }
+
+    .portal-rule-note.is-neutral-note {
+      background: rgba(46, 77, 167, 0.08);
+      color: #213B82;
+    }
+
+    /* Stufenbau Detail: Vergleichstabelle der 5 Ebenen */
+    .hierarchy-matrix {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .hierarchy-matrix-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-left: 5px solid var(--row-accent, var(--accent-blue));
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 165px 150px 1fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .hierarchy-matrix-row.is-cross-cut {
+      border-style: dashed;
+      border-left-style: solid;
+      background: #FAF9FE;
+    }
+
+    .matrix-cell-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-tertiary);
+      margin-bottom: 3px;
+    }
+
+    .matrix-law-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .matrix-law-sub {
+      font-size: 12.5px;
+      color: var(--row-accent, var(--accent-blue));
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .matrix-cell-val {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.46;
+    }
+
+    .diagram-svg-wrap.is-tall svg {
+      max-height: 360px;
+    }
+
+    .portal-law-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .portal-law-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--row-accent, var(--accent-blue));
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.025);
+    }
+
+    .portal-law-pill.is-wide-pill {
+      grid-column: 1 / -1;
+    }
+
+    .portal-law-pill strong {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .portal-law-pill span {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .diagram-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 20px 22px 18px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .diagram-caption {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .diagram-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #FAFAFC;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      border-radius: 16px;
+      padding: 12px 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .diagram-svg-wrap svg {
+      width: 100%;
+      min-width: 580px;
+      height: auto;
+      display: block;
+      max-height: 240px;
+    }
+
+    .diagram-svg-wrap.is-tall svg {
+      max-height: 360px;
+    }
+
+    /* Normen-Register (Filter & Search) */
+    .register-controls {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 42px 12px 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-main);
+      font-size: 15px;
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: rgba(118, 118, 128, 0.16);
+      color: var(--text-secondary);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .clear-search-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-light);
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 550;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      min-height: 38px;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-pill.is-active {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      border-color: var(--text-primary);
+    }
+
+    .register-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .register-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .register-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 3px solid var(--card-accent, var(--accent-blue));
+    }
+
+    .register-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .register-law-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--card-accent, var(--accent-blue));
+    }
+
+    .register-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .register-link-btn {
+      border: none;
+      background: none;
+      color: var(--accent-blue);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .register-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Tap-to-Explain Terms */
+    .glossary-term {
+      display: inline;
+      background: rgba(0, 113, 227, 0.09);
+      color: #005BB8;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border-bottom: 1.5px dotted rgba(0, 113, 227, 0.6);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .glossary-term:hover,
+    .glossary-term:focus-visible {
+      background: rgba(0, 113, 227, 0.18);
+      color: #004494;
+      outline: none;
+    }
+
+    /* Floating Term Popover */
+    .popover-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.14);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .popover-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .term-popover {
+      position: fixed;
+      z-index: 100;
+      width: min(380px, calc(100vw - 32px));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-popover);
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .term-popover.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .popover-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .popover-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-blue);
+      margin-bottom: 2px;
+    }
+
+    .popover-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .popover-close {
+      border: none;
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .popover-close:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .popover-step {
+      margin-bottom: 12px;
+    }
+
+    .popover-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .popover-step-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .popover-step-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .popover-step.is-detail {
+      background: var(--bg-main);
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    .popover-step.is-detail .popover-step-text {
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .app-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px 36px;
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .app-header {
+        position: relative;
+        top: auto;
+      }
+
+      .header-inner {
+        padding: 14px 16px;
+      }
+
+      .app-shell {
+        padding: 22px 16px 56px;
+      }
+
+      .hierarchy-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .portal-grid,
+      .law-cards-grid,
+      .bento-grid,
+      .provisions-grid,
+      .register-list,
+      .bridge-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portal-rect-card {
+        min-height: auto;
+      }
+
+      .hierarchy-matrix-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .law-rect-card.is-featured {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .law-rect-card.is-featured .law-card-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid var(--border-light);
+        padding-top: 14px;
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .header-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .nav-segmented {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .teacher-btn {
+        align-self: flex-start;
+      }
+
+      .teacher-banner {
+        padding: 0 16px;
+      }
+
+      .nav-btn {
+        padding: 8px 6px;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .hierarchy-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .portal-rect-card,
+      .law-rect-card {
+        padding: 20px 20px 18px;
+        min-height: auto;
+      }
+
+      .portal-law-preview-grid,
+      .hierarchy-matrix-row {
+        grid-template-columns: 1fr;
+      }
+
+      .portal-step-row {
+        grid-template-columns: 62px 66px 1fr;
+        font-size: 12.5px;
+      }
+
+      .detail-hero-card,
+      .bento-card,
+      .diagram-card {
+        padding: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <button type="button" class="brand" id="brand-home-btn" aria-label="Zur Startübersicht">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.7C12 2.7 6 9.3 6 14a6 6 0 0 0 12 0c0-4.7-6-11.3-6-11.3Z"/>
+            <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title" style="display:block;">WaV Rechts-Kompendium</span>
+          <span class="brand-sub" style="display:block;">Wasserrecht · Berufsschule 11.–12. Klasse</span>
+        </span>
+      </button>
+
+      <div class="header-actions">
+        <nav class="nav-segmented" aria-label="Hauptnavigation">
+          <button type="button" class="nav-btn is-active" data-nav="start">Übersicht</button>
+          <button type="button" class="nav-btn" data-nav="laws">5 Gesetze</button>
+          <button type="button" class="nav-btn" data-nav="register">Normen-Register</button>
+        </nav>
+
+        <button type="button" class="teacher-btn" id="teacher-mode-btn" aria-label="Lehrkraft-Modus öffnen">
+          <svg id="teacher-lock-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          </svg>
+          <span id="teacher-btn-label">Lehrkraft</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="teacher-banner" id="teacher-banner" role="status" aria-live="polite">
+    <div class="teacher-banner-inner">
+      <span><strong>Lehrkraft-Modus aktiv:</strong> Alle tabellenrelevanten Zeilen und Schlüsselnormen (TF 1–4) sind leicht gelb hervorgehoben.</span>
+      <button type="button" class="teacher-banner-exit" id="teacher-banner-exit">Modus beenden</button>
+    </div>
+  </div>
+
+  <main class="app-shell" id="app-root" aria-live="polite"></main>
+
+  <footer class="app-footer">
+    <span>Informatives Nachschlagewerk · Rechenfrei &amp; ohne Bewertungsfunktion</span>
+    <span>Blau markierte Fachbegriffe lassen sich antippen.</span>
+  </footer>
+
+  <!-- iOS Teacher PIN Modal -->
+  <div class="modal-backdrop" id="teacher-modal-backdrop" aria-hidden="true">
+    <div class="ios-modal" id="teacher-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title">
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+      </div>
+      <h2 class="modal-title" id="teacher-modal-title">Lehrkraft-Modus</h2>
+      <p class="modal-desc">Gib den Mastercode ein, um alle relevanten Textzeilen und Schlüsselnormen für die Arbeitsblatt-Tabellen leicht gelb hervorzuheben.</p>
+      <form id="teacher-pin-form" novalidate>
+        <input
+          type="password"
+          id="teacher-pin-input"
+          class="modal-input"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="6"
+          placeholder="Mastercode"
+          aria-label="Mastercode für Lehrkraft-Modus"
+        >
+        <p class="modal-error" id="teacher-pin-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn-secondary" id="teacher-modal-cancel">Abbrechen</button>
+          <button type="submit" class="modal-btn-primary">Aktivieren</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tap-to-Explain Popover -->
+  <div class="popover-backdrop" id="popover-backdrop" aria-hidden="true"></div>
+  <aside class="term-popover" id="term-popover" role="dialog" aria-modal="false" aria-labelledby="popover-title" aria-hidden="true">
+    <div class="popover-head">
+      <div>
+        <div class="popover-kicker">Fachbegriff kurz erklärt</div>
+        <h3 class="popover-title" id="popover-title"></h3>
+      </div>
+      <button type="button" class="popover-close" id="popover-close" aria-label="Schließen">&times;</button>
+    </div>
+    <div class="popover-step">
+      <div class="popover-step-label">In einem Satz</div>
+      <p class="popover-step-text" id="popover-short"></p>
+    </div>
+    <div class="popover-step is-detail">
+      <div class="popover-step-label">Im Fachkontext (WaV)</div>
+      <p class="popover-step-text" id="popover-detail"></p>
+    </div>
+  </aside>
+
+  <script>
+    "use strict";
+
+    /* =========================================================================
+       1. FACHWORT-GLOSSAR (Tap-to-Explain, 2-Stufen-Aufbau)
+       ========================================================================= */
+    const GLOSSARY = {
+      "Flussgebietseinheit": {
+        short: "Ein geografischer Raum aus einem oder mehreren benachbarten Flusseinzugsgebieten samt dem zugehörigen Grundwasser.",
+        detail: "Wasser richtet sich nicht nach politischen Grenzen. Deshalb ordnet das europäische Wasserrecht alle Flüsse, Seen und Grundwasserkörper nach natürlichen Einzugsgebieten – etwa Donau, Rhein oder Elbe."
+      },
+      "Daseinsvorsorge": {
+        short: "Grundlegende öffentliche Leistungen, die jeder Mensch für ein sicheres Alltagsleben braucht.",
+        detail: "Die Versorgung mit einwandfreiem Trinkwasser zählt zu den wichtigsten kommunalen Pflichtaufgaben. Sie hat im Konfliktfall ein besonders hohes Gewicht gegenüber rein wirtschaftlichen Interessen."
+      },
+      "Wasserschutzgebiet": {
+        short: "Ein behördlich festgelegter Bereich rund um Wasserfassungen, in dem besondere Schutzregeln gelten.",
+        detail: "Durch abgestufte Schutzzonen (I bis III) werden Einträge von Schadstoffen, Düngemitteln oder riskante Eingriffe in den Untergrund begrenzt, um bestehende und künftige Brunnen zu sichern."
+      },
+      "Erlaubnisvorbehalt": {
+        short: "Der Grundsatz, dass eine Gewässerbenutzung erst nach vorheriger behördlicher Prüfung und Genehmigung zulässig ist.",
+        detail: "Ohne Genehmigung dürfen weder größere Grundwassermengen gefördert noch Stoffe eingeleitet werden. So behält der Staat den Überblick über alle Eingriffe in den Wasserhaushalt."
+      },
+      "Beschränkte Erlaubnis": {
+        short: "Eine landesrechtliche, widerrufliche Genehmigungsform in Bayern mit vereinfachtem Verfahren.",
+        detail: "Sie kommt im bayerischen Vollzug zum Einsatz, wenn keine weitreichende Rechtsstellung wie bei einer gehobenen Erlaubnis oder Bewilligung erforderlich ist, und erlaubt schnelle Anpassungen."
+      },
+      "Wasserbuch": {
+        short: "Ein amtliches Verzeichnis, in dem wasserrechtliche Rechte, Genehmigungen und Schutzgebiete dokumentiert werden.",
+        detail: "Das Wasserbuch bündelt genehmigte Entnahmerechte und Schutzfestsetzungen an einer Stelle. In Bayern wird es von den zuständigen Stellen digital geführt."
+      },
+      "Gewässeraufsicht": {
+        short: "Die laufende staatliche Kontrolle über Gewässer, Förderanlagen und die Einhaltung wasserrechtlicher Auflagen.",
+        detail: "Die zuständigen Fach- und Verwaltungsbehörden prüfen, ob Anlagen sicher betrieben und genehmigte Fördergrenzen tatsächlich eingehalten werden."
+      },
+      "Eigenüberwachung": {
+        short: "Die gesetzliche Pflicht von Anlagenbetreibern, ihren Betrieb und reale Fördermengen selbst zu messen und zu dokumentieren.",
+        detail: "Wasserversorger prüfen ihre Brunnen, Zähler und Betriebswerte fortlaufend selbst und melden die erfassten Mengen an die bayerischen Fachbehörden."
+      },
+      "Rückhaltefläche": {
+        short: "Unversiegelte Flächen wie Auen, Wiesen oder Mulden, die Regen- und Hochwasser aufnehmen und versickern lassen.",
+        detail: "Bleibt Niederschlagswasser länger in der Landschaft, speist es den Bodenfeuchte- und Grundwasserspeicher statt ungenutzt und schadensbringend abzufließen."
+      },
+      "Grundwasserdargebot": {
+        short: "Die Wassermenge, die in einem Grundwasserkörper langfristig durch Neubildung zur Verfügung steht.",
+        detail: "Nur der nachhaltig nutzbare Anteil dieses Dargebots darf dauerhaft entnommen werden, ohne dass der Grundwasserspiegel stetig absinkt oder Ökosysteme trockenfallen."
+      },
+      "Anthropogene Absenkung": {
+        short: "Ein Absinken des Grundwasserspiegels, das durch menschliche Eingriffe wie dauerhafte Überförderung entsteht.",
+        detail: "Anders als kurzfristige Trockenphasen im Jahresverlauf drohen bei anhaltender menschlich verursachter Absenkung bleibende Schäden an Mooren, Quellen und Fließgewässern."
+      },
+      "WEI+": {
+        short: "Der europäische Wassernutzungsindex (Water Exploitation Index Plus), der den regionalen Wasserstress als Verhältnis von Nutzung zu erneuerbarer Ressource abbildet.",
+        detail: "Der WEI+ ist kein gesetzlicher Grenzwert, sondern eine analytische Kennzahl auf europäischer Ebene. Für seine Ermittlung werden amtliche Daten aus Wasserbüchern, Statistik und Eigenüberwachung zusammengeführt."
+      },
+      "EU-Richtlinie": {
+        short: "Ein verbindlicher europäischer Rechtsrahmen, der gemeinsame Ziele vorgibt, den Mitgliedstaaten aber die konkrete Umsetzung im nationalen Recht überlässt.",
+        detail: "Die EU-Wasserrahmenrichtlinie gilt nicht isoliert wie ein einzelner Bescheid, sondern wird in Deutschland vor allem durch das WHG, die GrwV und die Landeswassergesetze umgesetzt."
+      },
+      "Rechtsverordnung": {
+        short: "Eine verbindliche Detailvorschrift, die nicht direkt vom Parlament, sondern auf gesetzlicher Grundlage von der Regierung oder einer Behörde erlassen wird.",
+        detail: "Während das WHG den großen gesetzlichen Rahmen bildet, füllt die Grundwasserverordnung (GrwV) diesen Rahmen mit konkreten Bewertungskriterien und Messvorgaben aus."
+      }
+    };
+
+    /* =========================================================================
+       2. GESETZE & VERORDNUNGEN (5 abstrakte Steckbriefe mit organisch
+          integrierten Fachthemen & Schlüsselnormen)
+       ========================================================================= */
+    const LAWS = [
+      {
+        id: "eu-wrrl",
+        acronym: "EU-WRRL",
+        shortName: "Europäische Wasserrahmenrichtlinie",
+        miniRole: "EU-Ziele, Flussgebietseinheiten, Begriffe & EU-Berichte",
+        officialTitle: "Richtlinie 2000/60/EG des Europäischen Parlaments und des Rates zur Schaffung eines Ordnungsrahmens für Maßnahmen der Gemeinschaft im Bereich der Wasserpolitik",
+        level: "Ebene 1 · Europarecht",
+        levelShort: "EU-Richtlinie",
+        rankLabel: "Stufe 1",
+        scope: "Europäische Union (Umsetzung durch Mitgliedstaaten)",
+        accent: "var(--law-eu)",
+        accentSoft: "var(--law-eu-soft)",
+        url: "https://eur-lex.europa.eu/resource.html?uri=cellar:5c835afb-2ec6-4577-bdf8-756d3d694eeb.0003.02/DOC_1&format=PDF",
+        sourceLabel: "EUR-Lex (PDF)",
+        featured: true,
+        cardSummary: "Setzt als europäische [[EU-Richtlinie]] einheitliche Ziele, Begriffe und Berichtswege für alle Binnengewässer und das Grundwasser in [[Flussgebietseinheit]]en.",
+        tags: ["Flussgebietseinheiten", "Bestandsaufnahme", "Grundwasserressource", "EU-Bericht & WEI+"],
+        coreRole: "Die EU-WRRL bildet das gemeinsame Dach der europäischen Wasserpolitik. Sie denkt Gewässer konsequent grenzüberschreitend nach natürlichen Einzugsgebieten, definiert zentrale Fachbegriffe für den Ressourcenschutz und verpflichtet die Mitgliedstaaten zu systematischen Analysen und regelmäßigen Meldungen an die Europäische Kommission.",
+        diagramCaption: "Zusammenspiel von europäischer Bestandsaufnahme, nationalem Ausgleich und laufender Überwachung in der Wasserbilanz.",
+        svgDiagram: `
+          <svg viewBox="0 0 820 205" role="img" aria-label="Schema Wasserbilanz und europäischer Rahmen">
+            <rect x="10" y="16" width="186" height="172" rx="16" fill="#F2F7FD" stroke="#BFD8F5"/>
+            <text x="26" y="44" font-size="11" font-weight="700" fill="#0066CC">1 · RAUMANALYSE</text>
+            <text x="26" y="70" font-size="15" font-weight="700" fill="#1D1D1F">Bestandsaufnahme</text>
+            <text x="26" y="94" font-size="12.5" fill="#525257">Flussgebietseinheiten</text>
+            <text x="26" y="112" font-size="12.5" fill="#525257">erfassen; Belastungen</text>
+            <text x="26" y="130" font-size="12.5" fill="#525257">&amp; Haushalt prüfen.</text>
+            <rect x="26" y="148" width="118" height="24" rx="12" fill="#FFFFFF"/>
+            <text x="40" y="164" font-size="11.5" font-weight="600" fill="#0066CC">EU-Rahmenebene</text>
+
+            <path d="M202 102 L222 102" stroke="#86868B" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="220,97 229,102 220,107" fill="#86868B"/>
+
+            <rect x="232" y="16" width="182" height="172" rx="16" fill="#F2F5FC" stroke="#C5D1F0"/>
+            <text x="248" y="44" font-size="11" font-weight="700" fill="#2E4DA7">2 · LEITPRINZIP</text>
+            <text x="248" y="70" font-size="15" font-weight="700" fill="#1D1D1F">Balance &amp; Rückhalt</text>
+            <text x="248" y="94" font-size="12.5" fill="#525257">Entnahme im Ausgleich</text>
+            <text x="248" y="112" font-size="12.5" fill="#525257">mit Neubildung halten;</text>
+            <text x="248" y="130" font-size="12.5" fill="#525257">Versickerung sichern.</text>
+            <rect x="248" y="148" width="104" height="24" rx="12" fill="#FFFFFF"/>
+            <text x="262" y="164" font-size="11.5" font-weight="600" fill="#2E4DA7">Bundesgesetz</text>
+
+            <path d="M420 102 L440 102" stroke="#86868B" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="438,97 447,102 438,107" fill="#86868B"/>
+
+            <rect x="450" y="16" width="172" height="172" rx="16" fill="#EFFAF8" stroke="#B6E3DC"/>
+            <text x="466" y="44" font-size="11" font-weight="700" fill="#0E8A7D">3 · MESSUNG</text>
+            <text x="466" y="70" font-size="15" font-weight="700" fill="#1D1D1F">Monitoring</text>
+            <text x="466" y="94" font-size="12.5" fill="#525257">Zustand, Pegel und</text>
+            <text x="466" y="112" font-size="12.5" fill="#525257">Entnahmedaten laufend</text>
+            <text x="466" y="130" font-size="12.5" fill="#525257">erheben &amp; prüfen.</text>
+            <rect x="466" y="148" width="124" height="24" rx="12" fill="#FFFFFF"/>
+            <text x="478" y="164" font-size="11.5" font-weight="600" fill="#0E8A7D">Bund &amp; Länder</text>
+
+            <path d="M628 102 L648 102" stroke="#86868B" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="646,97 655,102 646,107" fill="#86868B"/>
+
+            <rect x="658" y="16" width="152" height="172" rx="16" fill="#F2F7FD" stroke="#BFD8F5"/>
+            <text x="674" y="44" font-size="11" font-weight="700" fill="#0066CC">4 · BERICHT</text>
+            <text x="674" y="70" font-size="15" font-weight="700" fill="#1D1D1F">EU-Meldung</text>
+            <text x="674" y="94" font-size="12.5" fill="#525257">Zustands- und</text>
+            <text x="674" y="112" font-size="12.5" fill="#525257">Nutzungsdaten an</text>
+            <text x="674" y="130" font-size="12.5" fill="#525257">EU-Kommission.</text>
+            <rect x="674" y="148" width="106" height="24" rx="12" fill="#FFFFFF"/>
+            <text x="687" y="164" font-size="11.5" font-weight="600" fill="#0066CC">EU-Steuerung</text>
+          </svg>
+        `,
+        pillars: [
+          {
+            kicker: "Wasserbilanz & Raumprinzip",
+            title: "Bilanzdenken in natürlichen Flussgebietseinheiten",
+            text: "Rechtlich wird kein Gewässer isoliert an einem einzelnen Brunnen betrachtet, sondern im Verbund aus Niederschlag, Verdunstung, Versickerung, Abfluss und Nutzung. {{Deshalb verpflichtet die Richtlinie die Mitgliedstaaten, für jede [[Flussgebietseinheit]] eine systematische Bestandsaufnahme der Belastungen und des Wasserhaushalts zu erstellen.}}",
+            points: [
+              "Planung orientiert sich an natürlichen Einzugsgebieten statt an politischen Grenzen.",
+              "Wiederkehrende Überprüfung und Fortschreibung in europäischen Bewirtschaftungszyklen."
+            ]
+          },
+          {
+            kicker: "Wasserdargebot & Begriffsrahmen",
+            title: "Was rechtlich als „verfügbare Grundwasserressource“ gilt",
+            text: "Nicht jeder versickerte Tropfen darf entnommen werden. {{Die Richtlinie definiert europaweit einheitlich, dass von der langfristigen mittleren Neubildungsrate eines Grundwasserkörpers zunächst der ökologisch notwendige Abfluss für verbundene Fließgewässer abgezogen werden muss.}}",
+            points: [
+              "Sichert den ökologischen Eigenbedarf von Flüssen, Quellen und Feuchtgebieten vor jeder Nutzung.",
+              "Schafft den einheitlichen Begriffsmaßstab, auf dem nationale Grundwasserverordnungen aufbauen."
+            ]
+          },
+          {
+            kicker: "Berichtspflicht & Wasserstress (WEI+)",
+            title: "Regelmäßige Meldung nach Brüssel als Grundlage für Kennzahlen",
+            text: "{{Die Mitgliedstaaten übermitteln Bewirtschaftungspläne sowie Zustands- und Nutzungsdaten ihrer [[Flussgebietseinheit]]en turnusmäßig an die Europäische Kommission.}} Auf solchen europaweiten Datensätzen basieren auch Auswertungskennzahlen wie der [[WEI+]], der den regionalen Wasserstress sichtbar macht, selbst aber keinen gesetzlichen Grenzwert setzt.",
+            points: [
+              "Liefert vergleichbare europäische Informationen über Zustand und Beanspruchung der Ressourcen.",
+              "Verbindet nationale Erhebungen und Register mit der europäischen Umweltberichterstattung."
+            ]
+          },
+          {
+            kicker: "Umsetzungslogik im Stufenbau",
+            title: "Vom EU-Rahmen in deutsches Bundes- und Landesrecht",
+            text: "Als [[EU-Richtlinie]] richtet sich die WRRL verbindlich an die Mitgliedstaaten und nicht wie ein einzelner Bescheid direkt an Anlagenbetreiber. Deutschland setzt ihre Ziele („guter Zustand“ und Verschlechterungsverbot) über das WHG, die GrwV und die Landeswassergesetze um.",
+            points: [
+              "Gibt die Richtung, Begriffe und Meldezyklen für alle nachgelagerten Gesetze vor.",
+              "Einzelne Brunnengenehmigungen und Vor-Ort-Kontrollen regeln hingegen Bund und Länder."
+            ]
+          }
+        ],
+        provisions: [
+          {
+            ref: "Art. 1 & Art. 4 EU-WRRL",
+            topic: "Umweltziele & Rahmen",
+            title: "Ordnungsrahmen und Bewirtschaftungsziele",
+            text: "Schaffen einen gemeinsamen Schutzrahmen für alle europäischen Gewässer und verpflichten zum Verschlechterungsverbot sowie zum Erreichen eines guten Zustands."
+          },
+          {
+            ref: "Art. 2 Nr. 27 EU-WRRL",
+            topic: "Wasserdargebot",
+            tableRef: "TF 2 · Nr. 1",
+            title: "Begriffsbestimmung „verfügbare Grundwasserressource“",
+            text: "{{Definiert die verfügbare Grundwasserressource als langfristige mittlere Neubildungsrate abzüglich des ökologisch notwendigen Abflusses für angeschlossene Fließ- und Oberflächengewässer.}}"
+          },
+          {
+            ref: "Art. 3 EU-WRRL",
+            topic: "Raumordnung",
+            title: "Koordinierung in Flussgebietseinheiten",
+            text: "Verpflichtet die Mitgliedstaaten, alle oberirdischen Gewässer und Grundwasserkörper natürlichen [[Flussgebietseinheit]]en zuzuordnen und grenzüberschreitend zu koordinieren."
+          },
+          {
+            ref: "Art. 5, Anh. II EU-WRRL",
+            topic: "Wasserbilanz",
+            tableRef: "TF 1 · Nr. 1",
+            title: "Bestandsaufnahme der Flussgebietseinheiten",
+            text: "{{Verpflichtet die Mitgliedstaaten, für jede [[Flussgebietseinheit]] eine systematische Bestandsaufnahme der Merkmale, menschlichen Belastungen und des Wasserhaushalts zu erstellen.}}"
+          },
+          {
+            ref: "Art. 8 & Art. 11 EU-WRRL",
+            topic: "Überwachung & Maßnahmen",
+            title: "Überwachungs- und Maßnahmenprogramme",
+            text: "Schreiben laufende Programme zur Zustandskontrolle der Gewässer sowie abgestimmte Maßnahmenprogramme zur Erreichung der Umweltziele vor."
+          },
+          {
+            ref: "Art. 15 EU-WRRL",
+            topic: "Daten & WEI+",
+            tableRef: "TF 4 · Nr. 1",
+            title: "Berichterstattung an die Europäische Kommission",
+            text: "{{Verpflichtet die Mitgliedstaaten, Bewirtschaftungspläne sowie Zustands- und Nutzungsdaten ihrer [[Flussgebietseinheit]]en regelmäßig an die Europäische Kommission zu melden.}}"
+          }
+        ],
+        relatedLaws: ["whg", "grwv", "ustatg"]
+      },
+      {
+        id: "whg",
+        acronym: "WHG",
+        shortName: "Wasserhaushaltsgesetz",
+        miniRole: "Bundesregeln: Bewirtschaftung, Erlaubnis, Trinkwasser & Wasserbuch",
+        officialTitle: "Gesetz zur Ordnung des Wasserhaushalts (Wasserhaushaltsgesetz – WHG)",
+        level: "Ebene 2 · Bundesgesetz",
+        levelShort: "Bundesgesetz",
+        rankLabel: "Stufe 2",
+        scope: "Bundesrepublik Deutschland",
+        accent: "var(--law-whg)",
+        accentSoft: "var(--law-whg-soft)",
+        url: "https://www.gesetze-im-internet.de/whg_2009/BJNR258510009.html",
+        sourceLabel: "gesetze-im-internet.de",
+        featured: false,
+        cardSummary: "Zentrales deutsches Bundesgesetz für nachhaltige Bewirtschaftung, Genehmigungspflichten, öffentliche Wasserversorgung und amtliche Wasserdaten.",
+        tags: ["Erlaubnis & Versagung", "Rückhalteflächen", "Daseinsvorsorge", "Wasserbuch"],
+        coreRole: "Das WHG ist das Herzstück des deutschen Wasserrechts. Es regelt bundesweit einheitlich, nach welchen Grundsätzen Gewässer bewirtschaftet werden, wann Nutzungen genehmigt, begrenzt oder zwingend versagt werden müssen, welchen Vorrang die öffentliche Wasserversorgung besitzt und wie zentrale Wasserdaten dokumentiert und weitergegeben werden.",
+        diagramCaption: "Steuerungskette bei der Grundwasserentnahme vom präventiven Genehmigungsvorbehalt bis zur dynamischen Nachsteuerung.",
+        svgDiagram: `
+          <svg viewBox="0 0 820 198" role="img" aria-label="Schema Genehmigung und Steuerung von Wasserentnahmen im WHG">
+            <rect x="14" y="22" width="180" height="152" rx="16" fill="#F2F5FC" stroke="#C5D1F0"/>
+            <text x="30" y="50" font-size="11" font-weight="700" fill="#2E4DA7">1 · GRUNDREGEL</text>
+            <text x="30" y="74" font-size="15" font-weight="700" fill="#1D1D1F">Antragspflicht</text>
+            <text x="30" y="98" font-size="12.5" fill="#525257">Grundwasser fördern</text>
+            <text x="30" y="116" font-size="12.5" fill="#525257">erfordert grundsätzlich</text>
+            <text x="30" y="134" font-size="12.5" fill="#525257">Erlaubnis / Bewilligung.</text>
+
+            <path d="M198 98 L216 98" stroke="#86868B" stroke-width="2"/>
+            <polygon points="214,93 223,98 214,103" fill="#86868B"/>
+
+            <rect x="226" y="22" width="180" height="152" rx="16" fill="#FFF6F5" stroke="#F4C7C3"/>
+            <text x="242" y="50" font-size="11" font-weight="700" fill="#C9342B">2 · PRÜFUNG</text>
+            <text x="242" y="74" font-size="15" font-weight="700" fill="#1D1D1F">Versagungsgrenze</text>
+            <text x="242" y="98" font-size="12.5" fill="#525257">Schädliche, nicht aus-</text>
+            <text x="242" y="116" font-size="12.5" fill="#525257">gleichbare Folgen führen</text>
+            <text x="242" y="134" font-size="12.5" fill="#525257">zwingend zur Ablehnung.</text>
+
+            <path d="M410 98 L428 98" stroke="#86868B" stroke-width="2"/>
+            <polygon points="426,93 435,98 426,103" fill="#86868B"/>
+
+            <rect x="438" y="22" width="176" height="152" rx="16" fill="#F2F5FC" stroke="#C5D1F0"/>
+            <text x="454" y="50" font-size="11" font-weight="700" fill="#2E4DA7">3 · DYNAMIK</text>
+            <text x="454" y="74" font-size="15" font-weight="700" fill="#1D1D1F">Nachsteuerung</text>
+            <text x="454" y="98" font-size="12.5" fill="#525257">Nachträgliche Auflagen,</text>
+            <text x="454" y="116" font-size="12.5" fill="#525257">Mengenbegrenzung oder</text>
+            <text x="454" y="134" font-size="12.5" fill="#525257">Widerruf der Erlaubnis.</text>
+
+            <path d="M618 98 L636 98" stroke="#86868B" stroke-width="2"/>
+            <polygon points="634,93 643,98 634,103" fill="#86868B"/>
+
+            <rect x="646" y="22" width="160" height="152" rx="16" fill="#EFF7FA" stroke="#B7DCE8"/>
+            <text x="662" y="50" font-size="11" font-weight="700" fill="#007A99">4 · TRANSPARENZ</text>
+            <text x="662" y="74" font-size="15" font-weight="700" fill="#1D1D1F">Register &amp; Daten</text>
+            <text x="662" y="98" font-size="12.5" fill="#525257">Wasserbuch bündelt</text>
+            <text x="662" y="116" font-size="12.5" fill="#525257">Rechte; Datenweitergabe</text>
+            <text x="662" y="134" font-size="12.5" fill="#525257">für Berichte.</text>
+          </svg>
+        `,
+        pillars: [
+          {
+            kicker: "Wasserbilanz & Flächenschutz",
+            title: "Gleichgewicht im Grundwasser und Schutz natürlicher Rückhalteflächen",
+            text: "{{Gewässer sind als Lebensgrundlage nachhaltig zu bewirtschaften – mit dem klaren Ziel, Grundwasserentnahme und Grundwasserneubildung dauerhaft in Balance zu halten.}} Weil versiegelte Böden Regen rasch in Kanäle ableiten und den Bodenspeicher leer lassen, {{schützt und fördert das Gesetz gezielt natürliche [[Rückhaltefläche]]n zur Versickerung.}}",
+            points: [
+              "Stärkt die natürliche Grundwasserneubildung in trockenen Jahren und dämpft zugleich Hochwasserspitzen.",
+              "Verbindliche bundesweite Bewirtschaftungsprinzipien für den gesamten Wasserhaushalt."
+            ]
+          },
+          {
+            kicker: "Wasserentnahme & Dürre-Steuerung",
+            title: "Erlaubnisvorbehalt, Versagung und Widerruf bei Knappheit",
+            text: "Grundwasser gehört nicht zur freien Verfügung eines Grundstückseigentümers: {{Entnehmen und Zutagefördern unterliegen grundsätzlich dem [[Erlaubnisvorbehalt]]. Drohen schädliche, nicht ausgleichbare Gewässerveränderungen, muss die Behörde zwingend ablehnen. Bereits erteilte Erlaubnisse bleiben widerruflich und lassen sich bei Trockenheit nachträglich durch Auflagen begrenzen.}}",
+            points: [
+              "Verhindert unkontrollierten Wettbewerb um denselben Grundwasserleiter bereits vor dem Brunnenbau.",
+              "Wichtige Unterscheidung: Eine einfache Erlaubnis ist jederzeit widerruflich; eine Bewilligung bietet stärkeren Bestandsschutz, unterliegt aber strengeren Hürden."
+            ]
+          },
+          {
+            kicker: "Wasserdargebot & Trinkwasserschutz",
+            title: "Ortsnahe Daseinsvorsorge und Ausweisung von Wasserschutzgebieten",
+            text: "{{Die öffentliche Wasserversorgung gilt bundesrechtlich ausdrücklich als Aufgabe der [[Daseinsvorsorge]]. Der Bedarf soll vorrangig aus dem ortsnahen Wasserdargebot gedeckt werden}}, statt aufwendige Fernleitungen zu erzwingen. {{Zum vorsorgenden Schutz bestehender und künftiger Fassungen ermächtigt das Gesetz zur Festsetzung von [[Wasserschutzgebiet]]en per [[Rechtsverordnung]].}}",
+            points: [
+              "Verleiht der Trinkwasserversorgung im Nutzungskonflikt ein besonders hohes Gewicht.",
+              "Schirmt Einzugsgebiete über abgestufte Schutzzonen langfristig vor Schadstoffen ab."
+            ]
+          },
+          {
+            kicker: "Wasserbuch & Berichtswege",
+            title: "Genehmigte Rechte im Überblick und behördlicher Datenaustausch",
+            text: "{{Um alle rechtlich zugelassenen Nutzungen transparent zu halten, schreibt das Bundesrecht die Führung von Wasserbüchern vor. Zudem ermächtigt es die Behörden, Wasserhaushaltsdaten zu beschaffen und für nationale sowie internationale Berichtspflichten weiterzugeben.}}",
+            points: [
+              "Das [[Wasserbuch]] dokumentiert genehmigte Entnahmerechte (die reale Jahresförderung kommt ergänzend aus der Betreiber-Eigenüberwachung).",
+              "Trennlinie zu Bayern: Die Grundpflicht zum Wasserbuch steht im WHG, die konkrete digitale Führung vor Ort regelt das BayWG."
+            ]
+          }
+        ],
+        provisions: [
+          {
+            ref: "§ 1 WHG",
+            topic: "Umweltziele & Rahmen",
+            title: "Zweck des Wasserhaushaltsgesetzes",
+            text: "Schützt Gewässer als Bestandteil des Naturhaushalts, als Lebensgrundlage des Menschen sowie als nutzbares Gut durch eine nachhaltige Gewässerbewirtschaftung."
+          },
+          {
+            ref: "§ 6 Abs. 1 WHG",
+            topic: "Wasserbilanz",
+            tableRef: "TF 1 · Nr. 2 & Nr. 5",
+            title: "Grundsätze nachhaltiger Bewirtschaftung & Rückhalt",
+            text: "{{Fordert eine nachhaltige Gewässerbewirtschaftung im Ausgleich mit der natürlichen Leistungsfähigkeit – darunter nach Nr. 6 den Erhalt und Schutz natürlicher [[Rückhaltefläche]]n.}}"
+          },
+          {
+            ref: "§§ 8, 9 Abs. 1 Nr. 5 WHG",
+            topic: "Wasserentnahme",
+            tableRef: "TF 3 · Nr. 1",
+            title: "Erlaubnis- und Bewilligungspflicht bei Grundwasserentnahme",
+            text: "{{Macht das Entnehmen, Zutagefördern, Zutageleiten und Ableiten von Grundwasser grundsätzlich von einer vorherigen behördlichen Erlaubnis oder Bewilligung abhängig.}}"
+          },
+          {
+            ref: "§ 12 Abs. 1 WHG",
+            topic: "Wasserentnahme",
+            tableRef: "TF 3 · Nr. 5",
+            title: "Zwingende Versagung bei schädlichen Gewässerveränderungen",
+            text: "{{Versagt eine beantragte Erlaubnis oder Bewilligung zwingend, wenn durch die Nutzung schädliche, nicht durch Auflagen ausgleichbare Gewässerveränderungen zu erwarten sind.}}"
+          },
+          {
+            ref: "§ 13 Abs. 1 WHG",
+            topic: "Wasserentnahme",
+            tableRef: "TF 3 · Nr. 2",
+            title: "Inhalts-, Nebenbestimmungen und nachträgliche Auflagen",
+            text: "{{Ermöglicht es der Behörde, Genehmigungen mit Bedingungen zu verknüpfen und Fördermengen auch nachträglich durch Auflagen zu begrenzen.}}"
+          },
+          {
+            ref: "§ 18 Abs. 1 WHG",
+            topic: "Wasserentnahme",
+            tableRef: "TF 3 · Nr. 2",
+            title: "Widerruflichkeit wasserrechtlicher Erlaubnisse",
+            text: "{{Stellt klar, dass eine wasserrechtliche Erlaubnis grundsätzlich jederzeit widerruflich bleibt}} – im Unterschied zur enger geschützten Bewilligung."
+          },
+          {
+            ref: "§ 46 WHG",
+            topic: "Wasserentnahme",
+            title: "Erlaubnisfreie Grundwasserbenutzungen",
+            text: "Regelt eng begrenzte Ausnahmen vom [[Erlaubnisvorbehalt]], etwa für geringe Entnahmen im eigenen Haushalt, solange keine nachteiligen Folgen für den Wasserhaushalt entstehen."
+          },
+          {
+            ref: "§ 47 Abs. 1 Nr. 3 WHG",
+            topic: "Wasserbilanz",
+            tableRef: "TF 1 · Nr. 2",
+            title: "Bewirtschaftungsziel für das Grundwasser (Gleichgewicht)",
+            text: "{{Schreibt als Ziel einer nachhaltigen Grundwasserbewirtschaftung vor, das Gleichgewicht zwischen Grundwasserentnahme und Grundwasserneubildung dauerhaft zu wahren.}}"
+          },
+          {
+            ref: "§ 50 Abs. 1–2 WHG",
+            topic: "Wasserdargebot",
+            tableRef: "TF 2 · Nr. 3",
+            title: "Öffentliche Wasserversorgung als Daseinsvorsorge",
+            text: "{{Stuft die öffentliche Wasserversorgung als Aufgabe der [[Daseinsvorsorge]] ein und sieht vor, den Bedarf vorrangig aus dem ortsnahen Wasserdargebot zu decken.}}"
+          },
+          {
+            ref: "§ 51 Abs. 1 WHG",
+            topic: "Wasserdargebot",
+            tableRef: "TF 2 · Nr. 4",
+            title: "Festsetzung von Wasserschutzgebieten",
+            text: "{{Ermächtigt die zuständigen Stellen, im Interesse der bestehenden oder künftigen öffentlichen Wasserversorgung [[Wasserschutzgebiet]]e durch [[Rechtsverordnung]] festzusetzen.}}"
+          },
+          {
+            ref: "§ 77 WHG",
+            topic: "Wasserbilanz",
+            tableRef: "TF 1 · Nr. 5",
+            title: "Schutz und Wiederherstellung natürlicher Rückhalteflächen",
+            text: "{{Schützt und fördert natürliche [[Rückhaltefläche]]n, damit Niederschlagswasser in der Fläche verweilt und versickert, statt ungenutzt oberflächlich abzufließen.}}"
+          },
+          {
+            ref: "§ 87 WHG",
+            topic: "Daten & WEI+",
+            tableRef: "TF 4 · Nr. 4",
+            title: "Führung amtlicher Wasserbücher",
+            text: "{{Schreibt die Führung von Wasserbüchern vor, die alle genehmigten Entnahmerechte, Bewilligungen, alte Rechte und Schutzgebiete als bilanziellen Überblick erfassen.}}"
+          },
+          {
+            ref: "§ 88 WHG",
+            topic: "Daten & WEI+",
+            tableRef: "TF 4 · Nr. 3",
+            title: "Beschaffung und Weitergabe von Wasserhaushaltsdaten",
+            text: "{{Ermächtigt Behörden, relevante Daten zum Wasserhaushalt zu beschaffen und für nationale sowie internationale Berichtspflichten weiterzugeben.}}"
+          }
+        ],
+        relatedLaws: ["eu-wrrl", "grwv", "baywg"]
+      },
+      {
+        id: "grwv",
+        acronym: "GrwV",
+        shortName: "Grundwasserverordnung",
+        miniRole: "Fachmaßstäbe für guten Zustand, Ökosystemschutz & Messnetze",
+        officialTitle: "Verordnung zum Schutz des Grundwassers (Grundwasserverordnung – GrwV)",
+        level: "Ebene 3 · Bundesverordnung",
+        levelShort: "Bundesverordnung",
+        rankLabel: "Stufe 3",
+        scope: "Bundesrepublik Deutschland (auf Basis des WHG)",
+        accent: "var(--law-grwv)",
+        accentSoft: "var(--law-grwv-soft)",
+        url: "https://www.gesetze-im-internet.de/grwv_2010/BJNR151300010.html",
+        sourceLabel: "gesetze-im-internet.de",
+        featured: false,
+        cardSummary: "Konkretisiert als fachliche [[Rechtsverordnung]] die Bewertung des Grundwasserzustands, ökologische Belastungsgrenzen und repräsentative Messnetze.",
+        tags: ["Mengenmäßiger Zustand", "Ökosystemschutz", "Messnetze", "Schwellenwerte"],
+        coreRole: "Während das WHG den allgemeinen gesetzlichen Rahmen setzt, liefert die Grundwasserverordnung die konkreten fachlichen Maßstäbe für den Zustand des Grundwassers. Sie legt fest, wann der mengenmäßige und chemische Zustand als „gut“ gilt, welche schädlichen Absenkungen unzulässig sind und wie Messnetze langfristige Veränderungen erfassen müssen.",
+        diagramCaption: "Abgrenzung zwischen gesamter Grundwasserneubildung, ökologischem Vorbehalt und nachhaltig nutzbarem Grundwasserdargebot.",
+        svgDiagram: `
+          <svg viewBox="0 0 820 196" role="img" aria-label="Schema Grundwasserneubildung und nutzbares Dargebot in der GrwV">
+            <rect x="16" y="20" width="788" height="48" rx="14" fill="#EAF4FC" stroke="#B7D7F2"/>
+            <text x="36" y="49" font-size="13.5" font-weight="700" fill="#0066CC">Langfristige mittlere Grundwasserneubildung (gesamter Zufluss in den Grundwasserkörper)</text>
+
+            <path d="M210 68 L210 96" stroke="#86868B" stroke-width="2"/>
+            <path d="M600 68 L600 96" stroke="#86868B" stroke-width="2"/>
+
+            <rect x="16" y="98" width="382" height="78" rx="16" fill="#EFFAF8" stroke="#A9DDD4"/>
+            <text x="36" y="126" font-size="12" font-weight="700" fill="#0E8A7D">ÖKOLOGISCHER VORBEHALT</text>
+            <text x="36" y="148" font-size="14" font-weight="600" fill="#1D1D1F">Abfluss für Flüsse, Quellen &amp; Feuchtgebiete</text>
+            <text x="36" y="166" font-size="12" fill="#525257">Anthropogene Absenkungen dürfen hier nicht schädigen.</text>
+
+            <rect x="414" y="98" width="390" height="78" rx="16" fill="#F2F5FC" stroke="#BACAEF"/>
+            <text x="434" y="126" font-size="12" font-weight="700" fill="#2E4DA7">NUTZBARES GRUNDWASSERDARGEBOT</text>
+            <text x="434" y="148" font-size="14" font-weight="600" fill="#1D1D1F">Kriterium für den guten mengenmäßigen Zustand</text>
+            <text x="434" y="166" font-size="12" fill="#525257">Langfristige mittlere Entnahme darf diesen Anteil nicht übersteigen.</text>
+          </svg>
+        `,
+        pillars: [
+          {
+            kicker: "Wasserdargebot & Mengenbilanz",
+            title: "Wann ist der mengenmäßige Zustand „gut“?",
+            text: "Die Verordnung übersetzt den abstrakten Ressourcenbegriff aus dem Europarecht in ein verbindliches Prüfkriterium: {{Ein Grundwasserkörper erreicht nur dann den „guten mengenmäßigen Zustand“, wenn die langfristige mittlere Entnahme das nutzbare [[Grundwasserdargebot]] nicht übersteigt.}}",
+            points: [
+              "Klare Arbeitsteilung: Die EU-WRRL definiert den Begriff der Ressource – die GrwV regelt die konkrete Zustandseinstufung.",
+              "Verhindert eine schleichende Übernutzung unterirdischer Wasserspeicher über mehrere Jahre."
+            ]
+          },
+          {
+            kicker: "Ökologischer Stoppschalter",
+            title: "Verbot schädlicher anthropogener Absenkungen",
+            text: "Selbst wenn rechnerisch noch Förderreserven bestünden, zieht die GrwV strenge ökologische Grenzen: {{Eine [[Anthropogene Absenkung|anthropogene Absenkung]] ist unzulässig, sobald sie verbundene Oberflächengewässer oder grundwasserabhängige Landökosysteme schädigt}} oder Salzwasser bzw. Schadstoffe einzieht.",
+            points: [
+              "Schützt sensible Lebensräume wie Auwälder, Quellfluren, Feuchtgebiete und Niedermoore.",
+              "Betrachtet Grundwasser nicht isoliert, sondern im ökologischen Verbund mit Flüssen und Seen."
+            ]
+          },
+          {
+            kicker: "Messstandard vs. Messdienst",
+            title: "Repräsentative Messnetze für langfristige Grundwasserstände",
+            text: "Ohne verlässliche Zeitreihen lässt sich kein Zustand seriös einstufen. {{Deshalb schreibt die Verordnung repräsentative Messnetze vor, die Grundwasserstände und ihre langfristigen zeitlichen Schwankungen systematisch erfassen.}}",
+            points: [
+              "Legt bundeseinheitliche fachliche Anforderungen an Messstellen-Auswahl und Zeitreihen fest.",
+              "Abgrenzung zum Landesrecht: Die GrwV definiert den Messstandard – das BayWG überträgt den praktischen gewässerkundlichen Dienst den bayerischen Fachbehörden."
+            ]
+          },
+          {
+            kicker: "Qualität & Güteschutz",
+            title: "Ergänzende Prüfung der chemischen Beschaffenheit",
+            text: "Neben der Wassermenge regelt die Verordnung auch den chemischen Zustand des Grundwassers über verbindliche Schwellenwerte (etwa für Nitrat oder Pflanzenschutzmittel) sowie Pflichten zur Trendumkehr bei steigenden Belastungen.",
+            points: [
+              "Verbindet Mengen- und Güteschutz in einer spezialisierten [[Rechtsverordnung]].",
+              "Setzt europäische Grundwasservorgaben fachlich präzise für Deutschland um."
+            ]
+          }
+        ],
+        provisions: [
+          {
+            ref: "§ 1 GrwV",
+            topic: "Umweltziele & Rahmen",
+            title: "Zweck und Anwendungsbereich",
+            text: "Konkretisiert den Grundwasserschutz in Deutschland und setzt die fachlichen Anforderungen der EU-Wasserrahmen- und Grundwasserrichtlinie um."
+          },
+          {
+            ref: "§ 2 GrwV",
+            topic: "Grundwasserkörper",
+            title: "Bestimmung und Beschreibung der Grundwasserkörper",
+            text: "Verpflichtet die Länder, Lage, Grenzen, Nutzungen und Zielgefährdung aller Grundwasserkörper im Sechsjahresrhythmus zu überprüfen und zu aktualisieren."
+          },
+          {
+            ref: "§ 4 Abs. 2 Nr. 1 GrwV",
+            topic: "Wasserdargebot",
+            tableRef: "TF 2 · Nr. 2",
+            title: "Kriterium für den guten mengenmäßigen Zustand",
+            text: "{{Knüpft die Einstufung als guter mengenmäßiger Zustand daran, dass die langfristige mittlere Entnahme das nutzbare [[Grundwasserdargebot]] nicht übersteigt.}}"
+          },
+          {
+            ref: "§ 4 Abs. 2 Nr. 2 GrwV",
+            topic: "Wasserdargebot",
+            tableRef: "TF 2 · Nr. 5",
+            title: "Verbot schädlicher anthropogener Absenkungen",
+            text: "{{Untersagt [[Anthropogene Absenkung|anthropogene Absenkungen]] des Grundwasserspiegels, die angeschlossene Oberflächengewässer oder grundwasserabhängige Landökosysteme schädigen}} oder Salzwasser bzw. Schadstoffe einziehen."
+          },
+          {
+            ref: "§§ 5, 7 GrwV",
+            topic: "Qualität & Schwellenwerte",
+            title: "Schwellenwerte und chemischer Grundwasserzustand",
+            text: "Regeln die Beurteilung und Einstufung der stofflichen Grundwasserbeschaffenheit anhand bundeseinheitlicher Schwellenwerte (z. B. Nitrat, Pflanzenschutzmittel)."
+          },
+          {
+            ref: "§ 9 Abs. 1, Anl. 4 GrwV",
+            topic: "Wasserbilanz",
+            tableRef: "TF 1 · Nr. 3",
+            title: "Repräsentative Messnetze für Grundwasserstände",
+            text: "{{Schreibt repräsentative Messnetze vor, um Grundwasserstände und ihre langfristigen zeitlichen Schwankungen systematisch und vergleichbar zu erfassen.}}"
+          },
+          {
+            ref: "§§ 10, 13 GrwV",
+            topic: "Güteschutz & Vorsorge",
+            title: "Trendumkehr und Begrenzung von Schadstoffeinträgen",
+            text: "Verpflichten zur Trendumkehr bei anhaltend steigenden Schadstoffkonzentrationen sowie zur Verhinderung bzw. Begrenzung neuer Schadstoffeinträge ins Grundwasser."
+          }
+        ],
+        relatedLaws: ["eu-wrrl", "whg", "baywg"]
+      },
+      {
+        id: "baywg",
+        acronym: "BayWG",
+        shortName: "Bayerisches Wassergesetz",
+        miniRole: "Vollzug in Bayern: Behörden, Aufsicht, Messdienst & EÜV",
+        officialTitle: "Bayerisches Wassergesetz (BayWG) vom 25. Februar 2010 (Art. 1–101)",
+        level: "Ebene 4 · Landesgesetz Bayern",
+        levelShort: "Landesgesetz",
+        rankLabel: "Stufe 4",
+        scope: "Freistaat Bayern (Ausfüllung & Vollzug des WHG)",
+        accent: "var(--law-baywg)",
+        accentSoft: "var(--law-baywg-soft)",
+        url: "https://www.gesetze-bayern.de/Content/Document/BayWG/true",
+        sourceLabel: "gesetze-bayern.de",
+        featured: false,
+        cardSummary: "Regelt den bayerischen Vollzug: zuständige Behörden, gewässerkundliches Messwesen, [[Beschränkte Erlaubnis|beschränkte Erlaubnis]], [[Gewässeraufsicht]] und [[Eigenüberwachung]].",
+        tags: ["Zuständigkeiten", "Gewässerkundlicher Dienst", "Aufsicht & EÜV", "Digitales Wasserbuch"],
+        coreRole: "Das Bundesrecht bestimmt, was im Wasserrecht gilt – das Bayerische Wassergesetz klärt, wer es in Bayern wie umsetzt. Es legt die zuständigen Behörden fest, regelt landeseigene Verfahren und die digitale Führung des Wasserbuchs, überträgt Fachbehörden das gewässerkundliche Messwesen und verpflichtet Anlagenbetreiber zur laufenden Eigenüberwachung.",
+        diagramCaption: "Umsetzung in Bayern: Behördenzuständigkeit, digitale Register, laufende Aufsicht, Messdienst und Betreiberkontrolle.",
+        svgDiagram: `
+          <svg viewBox="0 0 820 198" role="img" aria-label="Schema bayerischer Vollzug nach dem BayWG">
+            <rect x="14" y="22" width="182" height="152" rx="16" fill="#EFF7FA" stroke="#B7DCE8"/>
+            <text x="30" y="50" font-size="11" font-weight="700" fill="#007A99">1 · ZUSTÄNDIGKEIT</text>
+            <text x="30" y="74" font-size="14.5" font-weight="700" fill="#1D1D1F">Behörde &amp; Register</text>
+            <text x="30" y="98" font-size="12.5" fill="#525257">Kreisverwaltungsbehörde</text>
+            <text x="30" y="116" font-size="12.5" fill="#525257">genehmigt; digitales</text>
+            <text x="30" y="134" font-size="12.5" fill="#525257">Wasserbuch dokumentiert.</text>
+
+            <path d="M200 98 L218 98" stroke="#86868B" stroke-width="2"/>
+            <polygon points="216,93 225,98 216,103" fill="#86868B"/>
+
+            <rect x="228" y="22" width="182" height="152" rx="16" fill="#EFF7FA" stroke="#B7DCE8"/>
+            <text x="244" y="50" font-size="11" font-weight="700" fill="#007A99">2 · LANDESVERFAHREN</text>
+            <text x="244" y="74" font-size="14.5" font-weight="700" fill="#1D1D1F">Erlaubnis &amp; Aufsicht</text>
+            <text x="244" y="98" font-size="12.5" fill="#525257">Beschränkte Erlaubnis</text>
+            <text x="244" y="116" font-size="12.5" fill="#525257">und technische Aufsicht</text>
+            <text x="244" y="134" font-size="12.5" fill="#525257">über Förderanlagen.</text>
+
+            <path d="M414 98 L432 98" stroke="#86868B" stroke-width="2"/>
+            <polygon points="430,93 439,98 430,103" fill="#86868B"/>
+
+            <rect x="442" y="22" width="174" height="152" rx="16" fill="#EFF7FA" stroke="#B7DCE8"/>
+            <text x="458" y="50" font-size="11" font-weight="700" fill="#007A99">3 · FACHBEHÖRDEN</text>
+            <text x="458" y="74" font-size="14.5" font-weight="700" fill="#1D1D1F">Messwesen</text>
+            <text x="458" y="98" font-size="12.5" fill="#525257">Niederschläge, Abflüsse</text>
+            <text x="458" y="116" font-size="12.5" fill="#525257">und Grundwasserstände</text>
+            <text x="458" y="134" font-size="12.5" fill="#525257">laufend dokumentieren.</text>
+
+            <path d="M620 98 L638 98" stroke="#86868B" stroke-width="2"/>
+            <polygon points="636,93 645,98 636,103" fill="#86868B"/>
+
+            <rect x="648" y="22" width="158" height="152" rx="16" fill="#EFF7FA" stroke="#B7DCE8"/>
+            <text x="664" y="50" font-size="11" font-weight="700" fill="#007A99">4 · BETREIBER</text>
+            <text x="664" y="74" font-size="14.5" font-weight="700" fill="#1D1D1F">Eigenüberwachung</text>
+            <text x="664" y="98" font-size="12.5" fill="#525257">Reale Fördermengen</text>
+            <text x="664" y="116" font-size="12.5" fill="#525257">selbst messen und</text>
+            <text x="664" y="134" font-size="12.5" fill="#525257">nach EÜV melden.</text>
+          </svg>
+        `,
+        pillars: [
+          {
+            kicker: "Vollzug & Zuständigkeit",
+            title: "Genehmigungsbehörden vor Ort und digitales Wasserbuch",
+            text: "Während das Bundesrecht die Grundpflichten für Genehmigungen und Register vorgibt, organisiert Bayern den praktischen Vollzug: {{Das Gesetz legt die sachliche und örtliche Zuständigkeit der Kreisverwaltungsbehörden (Landratsämter, kreisfreie Städte) fest und regelt die konkrete elektronische Führung des [[Wasserbuch|Wasserbuchs]].}}",
+            points: [
+              "Klare Ansprechpartner vor Ort für Anträge, Bescheide und Änderungen.",
+              "Trennlinie zum Bund: Das WHG schreibt Wasserbücher generell vor – das BayWG gestaltet ihre digitale Führung in Bayern aus."
+            ]
+          },
+          {
+            kicker: "Landesverfahren & Kontrolle",
+            title: "Beschränkte Erlaubnis und technische Gewässeraufsicht",
+            text: "{{Ergänzend zu den bundesrechtlichen Genehmigungsformen stellt Bayern das Instrument der [[Beschränkte Erlaubnis|beschränkten Erlaubnis]] als vereinfachtes, widerrufliches Verfahren bereit. Parallel regelt das Gesetz die laufende technische [[Gewässeraufsicht]] über bestehende Förderanlagen und Entnahmen.}}",
+            points: [
+              "Praxisnahe Verfahrensform im bayerischen Vollzug mit schneller Reaktionsmöglichkeit.",
+              "Überwacht fortlaufend im Betrieb, ob Anlagen sicher arbeiten und Auflagen eingehalten werden."
+            ]
+          },
+          {
+            kicker: "Wasserbilanz & Hydrologie",
+            title: "Gewässerkundliches Messwesen der Landesfachbehörden",
+            text: "Um die reale Wasserlage im Freistaat jederzeit beurteilen zu können, {{überträgt das BayWG den staatlichen Fachbehörden (z. B. Wasserwirtschaftsämter und Landesamt für Umwelt) das gewässerkundliche Messwesen. Sie dokumentieren laufend Niederschläge, Abflüsse und Grundwasserstände.}}",
+            points: [
+              "Liefert kontinuierliche hydrologische Messreihen für Dürre-, Niedrigwasser- und Hochwasserbeobachtung.",
+              "Praktisches Gegenstück zur GrwV: Bayern weist die konkrete Messaufgabe den Fachbehörden zu."
+            ]
+          },
+          {
+            kicker: "Betreiberpflichten & Datenbasis",
+            title: "Eigenüberwachung realer Fördermengen (EÜV)",
+            text: "Ein genehmigtes Recht im Wasserbuch zeigt nur die zulässige Obergrenze – nicht die tatsächlich geförderte Wassermenge. {{Deshalb verpflichtet das Landesrecht (konkretisiert durch die bayerische Eigenüberwachungsverordnung – EÜV) Betreiber von Wassergewinnungsanlagen zur [[Eigenüberwachung]] sowie zur Meldung ihrer realen Fördermengen.}}",
+            points: [
+              "Schließt die Lücke zwischen Papier-Recht und realem Betrieb am Brunnen.",
+              "Wichtige Praxisquelle für wasserwirtschaftliche Bilanzen und Indikatoren wie den [[WEI+]]."
+            ]
+          }
+        ],
+        provisions: [
+          {
+            ref: "Art. 1–2 BayWG",
+            topic: "Umweltziele & Rahmen",
+            title: "Geltungsbereich und Gewässereinteilung in Bayern",
+            text: "Ergänzen das Bundesrecht für den Freistaat Bayern und teilen oberirdische Gewässer in Gewässer erster, zweiter und dritter Ordnung ein."
+          },
+          {
+            ref: "Art. 15 BayWG",
+            topic: "Wasserentnahme",
+            tableRef: "TF 3 · Nr. 4",
+            title: "Beschränkte Erlaubnis",
+            text: "{{Regelt die [[Beschränkte Erlaubnis|beschränkte Erlaubnis]] als landesspezifisches, widerrufliches und vereinfachtes Genehmigungsverfahren in Bayern.}}"
+          },
+          {
+            ref: "Art. 53 BayWG (zu § 87 WHG)",
+            topic: "Wasserentnahme",
+            tableRef: "TF 3 · Nr. 3",
+            title: "Konkrete digitale Führung des bayerischen Wasserbuchs",
+            text: "{{Konkretisiert die bayernweite Einrichtung und elektronische Führung des [[Wasserbuch|Wasserbuchs]] für Wasserrechte, Anlagen und Planbeilagen.}}"
+          },
+          {
+            ref: "Art. 58 Abs. 1 BayWG",
+            topic: "Wasserentnahme",
+            tableRef: "TF 3 · Nr. 4",
+            title: "Technische Gewässeraufsicht über bestehende Anlagen",
+            text: "{{Regelt die laufende staatliche und technische [[Gewässeraufsicht]] über bestehende Förderanlagen}}, Einleitungen und die Einhaltung wasserrechtlicher Vorgaben."
+          },
+          {
+            ref: "Art. 58 Abs. 2 BayWG",
+            topic: "Wasserbilanz",
+            tableRef: "TF 1 · Nr. 4",
+            title: "Gewässerkundliches Messwesen der Landesfachbehörden",
+            text: "{{Überträgt den bayerischen Fachbehörden das gewässerkundliche Messwesen, um Niederschläge, Abflüsse und Grundwasserstände systematisch zu dokumentieren.}}"
+          },
+          {
+            ref: "Art. 60 BayWG / EÜV",
+            topic: "Daten & WEI+",
+            tableRef: "TF 4 · Nr. 5",
+            title: "Eigenüberwachung und Meldung realer Fördermengen",
+            text: "{{Verpflichtet Betreiber von Wassergewinnungsanlagen über landesrechtliche Vorgaben (insbesondere die bayerische Eigenüberwachungsverordnung) zur [[Eigenüberwachung]] sowie Meldung realer Fördermengen.}}"
+          },
+          {
+            ref: "Art. 61 BayWG",
+            topic: "Anlagenbau",
+            title: "Bauabnahme von Wassergewinnungsanlagen",
+            text: "Schreibt nach Fertigstellung genehmigungspflichtiger Anlagen wie Brunnen oder Pumpwerke eine fachliche Bauabnahme durch private Sachverständige in der Wasserwirtschaft vor."
+          },
+          {
+            ref: "Art. 63 BayWG",
+            topic: "Wasserentnahme",
+            tableRef: "TF 3 · Nr. 3",
+            title: "Sachliche und örtliche Behördenzuständigkeit",
+            text: "{{Legt die sachlich und örtlich zuständigen bayerischen Behörden – im Regelfall die Kreisverwaltungsbehörden – für Entnahmegenehmigungen und den Vollzug fest.}}"
+          }
+        ],
+        relatedLaws: ["whg", "grwv", "ustatg"]
+      },
+      {
+        id: "ustatg",
+        acronym: "UStatG",
+        shortName: "Umweltstatistikgesetz",
+        miniRole: "Bundesweite Statistik zu öffentlichen & nichtöffentlichen Mengen",
+        officialTitle: "Umweltstatistikgesetz (UStatG)",
+        level: "Querschnitt · Bundesstatistik",
+        levelShort: "Statistikgesetz",
+        rankLabel: "Daneben",
+        isCrossCut: true,
+        scope: "Bundesrepublik Deutschland (Amtliche Statistik)",
+        accent: "var(--law-ustatg)",
+        accentSoft: "var(--law-ustatg-soft)",
+        url: "https://www.gesetze-im-internet.de/ustatg_2005/BJNR244610005.html",
+        sourceLabel: "gesetze-im-internet.de",
+        featured: false,
+        cardSummary: "Regelt bundesweite amtliche Erhebungen über gewonnene, bezogene und genutzte Wassermengen als objektive Datengrundlage für Umweltberichte.",
+        tags: ["Amtliche Erhebung", "Öffentliche Versorgung", "Nichtöffentliche Nutzung", "Daten für WEI+"],
+        coreRole: "Das Umweltstatistikgesetz erteilt keine Wasserrechte und spricht keine Verbote für einzelne Brunnen aus. Seine Aufgabe ist die verlässliche Datenerhebung: Es ordnet bundesweit einheitliche amtliche Statistiken über Wassergewinnung und Wasserverwendung an, damit Politik, Fachbehörden und europäische Stellen den realen Ressourcenverbrauch überblicken.",
+        diagramCaption: "Datenfluss vom einzelnen Brunnen über Behördenregister und amtliche Bundesstatistik bis zur europäischen Auswertung (WEI+).",
+        svgDiagram: `
+          <svg viewBox="0 0 820 200" role="img" aria-label="Schema Datenfluss vom Brunnen zur Statistik und EU-Auswertung">
+            <rect x="14" y="20" width="176" height="158" rx="16" fill="#EFF7FA" stroke="#B7DCE8"/>
+            <text x="28" y="46" font-size="11" font-weight="700" fill="#007A99">ANLAGENBETREIBER</text>
+            <text x="28" y="70" font-size="14.5" font-weight="700" fill="#1D1D1F">Reale Fördermengen</text>
+            <text x="28" y="94" font-size="12" fill="#525257">Eigenüberwachung und</text>
+            <text x="28" y="112" font-size="12" fill="#525257">Meldung tatsächlicher</text>
+            <text x="28" y="130" font-size="12" fill="#525257">Entnahmen vor Ort.</text>
+            <text x="28" y="158" font-size="11.5" font-weight="600" fill="#007A99">Landesrecht / EÜV</text>
+
+            <path d="M194 99 L212 99" stroke="#86868B" stroke-width="2"/>
+            <polygon points="210,94 219,99 210,104" fill="#86868B"/>
+
+            <rect x="222" y="20" width="182" height="158" rx="16" fill="#F2F5FC" stroke="#C5D1F0"/>
+            <text x="236" y="46" font-size="11" font-weight="700" fill="#2E4DA7">BEHÖRDENREGISTER</text>
+            <text x="236" y="70" font-size="14.5" font-weight="700" fill="#1D1D1F">Wasserbuch &amp; Daten</text>
+            <text x="236" y="94" font-size="12" fill="#525257">Genehmigte Rechte im</text>
+            <text x="236" y="112" font-size="12" fill="#525257">Überblick; Beschaffung</text>
+            <text x="236" y="130" font-size="12" fill="#525257">&amp; Weitergabe von Daten.</text>
+            <text x="236" y="158" font-size="11.5" font-weight="600" fill="#2E4DA7">Bundeswasserrecht</text>
+
+            <path d="M408 99 L426 99" stroke="#86868B" stroke-width="2"/>
+            <polygon points="424,94 433,99 424,104" fill="#86868B"/>
+
+            <rect x="436" y="20" width="176" height="158" rx="16" fill="#F4F2FC" stroke="#CFC8F2"/>
+            <text x="450" y="46" font-size="11" font-weight="700" fill="#6355C7">AMTLICHE STATISTIK</text>
+            <text x="450" y="70" font-size="14.5" font-weight="700" fill="#1D1D1F">Bundes-Erhebung</text>
+            <text x="450" y="94" font-size="12" fill="#525257">Öffentliche und nicht-</text>
+            <text x="450" y="112" font-size="12" fill="#525257">öffentliche Wasser-</text>
+            <text x="450" y="130" font-size="12" fill="#525257">gewinnung erfasst.</text>
+            <text x="450" y="158" font-size="11.5" font-weight="600" fill="#6355C7">Statistikrecht</text>
+
+            <path d="M616 99 L634 99" stroke="#86868B" stroke-width="2"/>
+            <polygon points="632,94 641,99 632,104" fill="#86868B"/>
+
+            <rect x="644" y="20" width="162" height="158" rx="16" fill="#F2F7FD" stroke="#BFD8F5"/>
+            <text x="658" y="46" font-size="11" font-weight="700" fill="#0066CC">EU-AUSWERTUNG</text>
+            <text x="658" y="70" font-size="14.5" font-weight="700" fill="#1D1D1F">Bericht &amp; WEI+</text>
+            <text x="658" y="94" font-size="12" fill="#525257">Regelmäßige Meldung</text>
+            <text x="658" y="112" font-size="12" fill="#525257">an EU-Kommission;</text>
+            <text x="658" y="130" font-size="12" fill="#525257">Wasserstress-Analyse.</text>
+            <text x="658" y="158" font-size="11.5" font-weight="600" fill="#0066CC">EU-Richtlinie</text>
+          </svg>
+        `,
+        pillars: [
+          {
+            kicker: "Öffentliche & nichtöffentliche Mengen",
+            title: "Bundesweite amtliche Erfassung der Wassergewinnung",
+            text: "{{Das Gesetz ordnet turnusmäßige bundesweite Erhebungen bei Wasserversorgern und Eigengewinnern an. Erfasst wird, wie viel Grund-, Quell- und Oberflächenwasser sowohl in der öffentlichen Wasserversorgung als auch in der nichtöffentlichen Versorgung (z. B. Industrie, Gewerbe, Landwirtschaft) gewonnen wird.}}",
+            points: [
+              "Unterscheidet sauber zwischen öffentlicher Trinkwasserversorgung und betrieblicher Eigengewinnung.",
+              "Gesetzliche Auskunftspflicht sorgt für belastbare, bundesweit vergleichbare Datensätze."
+            ]
+          },
+          {
+            kicker: "Datenbasis für den WEI+",
+            title: "Warum der Wassernutzungsindex auf Statistik- und Vollzugsdaten ruht",
+            text: "Der europäische Wassernutzungsindex ([[WEI+]]) legt keinen gesetzlichen Grenzwert fest, sondern misst als analytische Kennzahl den regionalen Wasserstress. Für seine Berechnung greifen amtliche Bundesstatistiken (UStatG), behördliche Wasserbücher und Datenweitergabe (WHG), betriebliche Eigenüberwachung (BayWG) sowie EU-Meldungen ineinander.",
+            points: [
+              "Hilft, Regionen mit erhöhtem oder starkem Wasserstress frühzeitig sichtbar zu machen.",
+              "Verlässliche Aussagen gelingen nur durch lückenloses Zusammenspiel aller Datenquellen."
+            ]
+          },
+          {
+            kicker: "Abgrenzung zum Vollzugsrecht",
+            title: "Messen und Berichten statt Genehmigen",
+            text: "Anders als WHG oder BayWG steuert das UStatG keinen einzelnen Brunnen und erteilt keine Auflagen. Die erhobenen Mengen unterliegen der statistischen Geheimhaltung und fließen gebündelt in nationale Umweltbilanzen und internationale Berichte ein.",
+            points: [
+              "Klare Abgrenzung: Reale Betreibermeldungen für die Anlagenaufsicht regelt das Landesrecht – bundesweite statistische Erhebungen ordnet das UStatG an."
+            ]
+          }
+        ],
+        provisions: [
+          {
+            ref: "§ 1 UStatG",
+            topic: "Umweltziele & Rahmen",
+            title: "Zweck der Umweltstatistiken",
+            text: "Bestimmt die Erhebung objektiver, bundesweit vergleichbarer Umweltdaten als Informationsgrundlage für Umweltpolitik und Berichtspflichten."
+          },
+          {
+            ref: "§ 7 UStatG",
+            topic: "Daten & WEI+",
+            tableRef: "TF 4 · Nr. 2",
+            title: "Erhebung der öffentlichen Wasserversorgung",
+            text: "{{Ordnet bundesweite amtliche Erhebungen im Dreijahresrhythmus über gewonnene, bezogene und abgegebene Wassermengen in der öffentlichen Wasserversorgung an.}}"
+          },
+          {
+            ref: "§ 8 UStatG",
+            topic: "Daten & WEI+",
+            tableRef: "TF 4 · Nr. 2",
+            title: "Erhebung der nichtöffentlichen Wasserversorgung",
+            text: "{{Erfasst bundesweit die gewonnenen und genutzten Wassermengen nichtöffentlicher Betriebe (z. B. Industrie, Gewerbe, Landwirtschaft)}} ab den gesetzlichen Schwellenwerten."
+          },
+          {
+            ref: "§ 14 UStatG",
+            topic: "Daten & WEI+",
+            title: "Gesetzliche Auskunftspflicht",
+            text: "Verpflichtet Anlagenbetreiber, Gemeinden und Betriebe gegenüber den Statistischen Ämtern zur fristgerechten Übermittlung der statistischen Mengenangaben."
+          }
+        ],
+        relatedLaws: ["eu-wrrl", "whg", "baywg"]
+      }
+    ];
+
+    /* =========================================================================
+       3. STUFENBAU & ARBEITSTEILUNG (Layer-1-Erklärbereich & Detailansicht)
+       ========================================================================= */
+    const STUFENBAU = {
+      title: "Stufenbau & Arbeitsteilung im deutschen Wasserrecht",
+      shortLead: "Im Wasserrecht greifen fünf Rechtsquellen wie ein Baukasten ineinander. Von oben nach unten werden die Vorgaben immer konkreter – vom europäischen Ziel bis zur Kontrolle am einzelnen Brunnen.",
+      ruleHighlight: "Goldene Regel: Keine untere Stufe darf einer höheren widersprechen. Sie füllt sie nur mit genauen Regeln und Zuständigkeiten aus.",
+      detailLead: "Warum gibt es nicht einfach ein einziges Wassergesetz? Weil Europa, der Bund und das Land Bayern unterschiedliche Aufgaben teilen. Oben stehen gemeinsame Ziele für alle Mitgliedstaaten, darunter die einheitlichen Spielregeln für Deutschland und ganz unten die konkrete Umsetzung vor Ort. Daneben liefert das Statistikrecht die bundesweiten Mengendaten.",
+      diagramCaption: "Links: Die 4-stufige Vollzugskette wird von oben nach unten immer konkreter. Rechts: Das UStatG steht als eigenes Bundesgesetz für amtliche Mengendaten daneben.",
+      svgDiagram: `
+        <svg viewBox="0 0 900 332" role="img" aria-label="Hierarchischer Aufbau der fünf Rechtsquellen im deutschen Wasserrecht">
+          <!-- Linke Vertikal-Achse -->
+          <line x1="34" y1="24" x2="34" y2="296" stroke="#0071E3" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="28,292 34,306 40,292" fill="#0071E3"/>
+          <text x="19" y="164" font-size="11" font-weight="700" fill="#0071E3" text-anchor="middle" transform="rotate(-90 19 164)">VON OBEN NACH UNTEN IMMER KONKRETER</text>
+
+          <!-- Stufe 1: EU-WRRL -->
+          <rect x="64" y="14" width="584" height="58" rx="14" fill="#E8F2FC" stroke="#9EC6F0" stroke-width="1.2"/>
+          <rect x="78" y="25" width="66" height="22" rx="11" fill="#0066CC"/>
+          <text x="111" y="40" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">STUFE 1</text>
+          <text x="156" y="38" font-size="14.5" font-weight="700" fill="#004C99">EU-WRRL (Europäische Richtlinie)</text>
+          <text x="156" y="57" font-size="12" fill="#3A3A3C">Gibt gemeinsame Ziele, Begriffe &amp; Berichtspflichten für alle EU-Staaten vor.</text>
+
+          <!-- Pfeil 1 -> 2 -->
+          <line x1="356" y1="72" x2="356" y2="93" stroke="#6E6E73" stroke-width="1.8"/>
+          <polygon points="351,90 356,98 361,90" fill="#6E6E73"/>
+          <text x="368" y="89" font-size="11" font-weight="600" fill="#56565B">wird in deutsches Recht umgesetzt durch</text>
+
+          <!-- Stufe 2: WHG -->
+          <rect x="64" y="100" width="584" height="58" rx="14" fill="#ECEFFA" stroke="#B2C2EA" stroke-width="1.2"/>
+          <rect x="78" y="111" width="66" height="22" rx="11" fill="#2E4DA7"/>
+          <text x="111" y="126" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">STUFE 2</text>
+          <text x="156" y="124" font-size="14.5" font-weight="700" fill="#1F367A">WHG (Bundesgesetz)</text>
+          <text x="156" y="143" font-size="12" fill="#3A3A3C">Einheitliche Regeln: Bewirtschaftung, Erlaubnis, Daseinsvorsorge, Wasserbuch.</text>
+
+          <!-- Pfeil 2 -> 3 -->
+          <line x1="356" y1="158" x2="356" y2="179" stroke="#6E6E73" stroke-width="1.8"/>
+          <polygon points="351,176 356,184 361,176" fill="#6E6E73"/>
+          <text x="368" y="175" font-size="11" font-weight="600" fill="#56565B">wird fachlich &amp; technisch konkretisiert durch</text>
+
+          <!-- Stufe 3: GrwV -->
+          <rect x="64" y="186" width="584" height="58" rx="14" fill="#EBF8F6" stroke="#9ED6CE" stroke-width="1.2"/>
+          <rect x="78" y="197" width="66" height="22" rx="11" fill="#0E8A7D"/>
+          <text x="111" y="212" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">STUFE 3</text>
+          <text x="156" y="210" font-size="14.5" font-weight="700" fill="#0A635A">GrwV (Bundesverordnung auf Basis des WHG)</text>
+          <text x="156" y="229" font-size="12" fill="#3A3A3C">Prüfmaßstäbe: guter Grundwasserzustand, Absenkungsverbot &amp; Messnetze.</text>
+
+          <!-- Pfeil 3 -> 4 -->
+          <line x1="356" y1="244" x2="356" y2="265" stroke="#6E6E73" stroke-width="1.8"/>
+          <polygon points="351,262 356,270 361,262" fill="#6E6E73"/>
+          <text x="368" y="261" font-size="11" font-weight="600" fill="#56565B">wird vor Ort ausgefüllt &amp; vollzogen durch</text>
+
+          <!-- Stufe 4: BayWG -->
+          <rect x="64" y="272" width="584" height="50" rx="14" fill="#EBF5F8" stroke="#9ACCE0" stroke-width="1.2"/>
+          <rect x="78" y="281" width="66" height="22" rx="11" fill="#007A99"/>
+          <text x="111" y="296" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">STUFE 4</text>
+          <text x="156" y="294" font-size="14.5" font-weight="700" fill="#00556B">BayWG (Landesgesetz Bayern)</text>
+          <text x="156" y="311" font-size="12" fill="#3A3A3C">Behörden, digitales Wasserbuch, Aufsicht, Messdienst &amp; Eigenüberwachung.</text>
+
+          <!-- Verbindungslinie zum Querschnitt UStatG -->
+          <line x1="648" y1="129" x2="682" y2="129" stroke="#6355C7" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <line x1="648" y1="297" x2="682" y2="297" stroke="#6355C7" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+          <!-- Querschnitt rechts: UStatG -->
+          <rect x="684" y="100" width="202" height="222" rx="16" fill="#F4F2FC" stroke="#BDB4EC" stroke-width="1.4" stroke-dasharray="6 4"/>
+          <rect x="700" y="116" width="104" height="22" rx="11" fill="#6355C7"/>
+          <text x="752" y="131" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">QUERSCHNITT</text>
+          <text x="700" y="160" font-size="16" font-weight="700" fill="#463A96">UStatG</text>
+          <text x="700" y="178" font-size="12" font-weight="600" fill="#6355C7">Bundesstatistikgesetz</text>
+          <text x="700" y="204" font-size="12" fill="#3A3A3C">Steht nicht unter dem</text>
+          <text x="700" y="221" font-size="12" fill="#3A3A3C">Landesrecht, sondern</text>
+          <text x="700" y="238" font-size="12" fill="#3A3A3C">neben dem Vollzug:</text>
+          <text x="700" y="264" font-size="12" font-weight="600" fill="#1D1D1F">Sammelt bundesweit</text>
+          <text x="700" y="281" font-size="12" font-weight="600" fill="#1D1D1F">amtliche Wassermengen</text>
+          <text x="700" y="298" font-size="12" fill="#56565B">(genehmigt keine Brunnen).</text>
+        </svg>
+      `,
+      levels: [
+        {
+          rank: "Stufe 1 · EU-Dach",
+          acronym: "EU-WRRL",
+          issuer: "Europäisches Parlament & Rat der EU",
+          task: "Legt europaweite Ziele („guter Zustand“), einheitliche Begriffe, Flussgebietseinheiten und Berichtspflichten fest.",
+          effect: "Gilt als [[EU-Richtlinie]] zunächst für die Mitgliedstaaten – diese müssen sie in eigene Gesetze übersetzen.",
+          accent: "var(--law-eu)",
+          isCrossCut: false
+        },
+        {
+          rank: "Stufe 2 · Bundesgesetz",
+          acronym: "WHG",
+          issuer: "Deutscher Bundestag (mit Bundesrat)",
+          task: "Setzt bundesweit einheitliche Grundregeln: Bewirtschaftung, Erlaubnisvorbehalt, Versagung, Trinkwasser-[[Daseinsvorsorge]] und Wasserbuch.",
+          effect: "Gilt direkt in ganz Deutschland. Kein Bundesland darf diese Grundstandards unterlaufen.",
+          accent: "var(--law-whg)",
+          isCrossCut: false
+        },
+        {
+          rank: "Stufe 3 · Bundesverordnung",
+          acronym: "GrwV",
+          issuer: "Bundesregierung (auf Basis des WHG)",
+          task: "Liefert die technischen Detailregeln für das Grundwasser: Kriterien für guten Zustand, Absenkungsverbot, Schwellenwerte und Messnetze.",
+          effect: "Als [[Rechtsverordnung]] rangiert sie unter dem WHG, füllt es aber fachlich exakt aus und lässt sich schneller an den Stand der Technik anpassen.",
+          accent: "var(--law-grwv)",
+          isCrossCut: false
+        },
+        {
+          rank: "Stufe 4 · Landesgesetz",
+          acronym: "BayWG",
+          issuer: "Bayerischer Landtag",
+          task: "Regelt den praktischen Vollzug in Bayern: zuständige Behörden, digitales Wasserbuch, beschränkte Erlaubnis, [[Gewässeraufsicht]], Messdienst und [[Eigenüberwachung]].",
+          effect: "Klärt vor Ort das „Wer“ und „Wie“. Ergänzt das WHG dort, wo die Länder eigene Ausfüllungsspielräume haben.",
+          accent: "var(--law-baywg)",
+          isCrossCut: false
+        },
+        {
+          rank: "Querschnitt · Bundesgesetz",
+          acronym: "UStatG",
+          issuer: "Deutscher Bundestag (Bundesrecht)",
+          task: "Ordnet bundesweite amtliche Erhebungen über gewonnene Wassermengen in der öffentlichen und nichtöffentlichen Versorgung an.",
+          effect: "Steht als eigenes Bundesgesetz neben der Vollzugskette: Es erteilt keine Genehmigungen, sondern liefert objektive Zahlen für Bilanzen und den [[WEI+]].",
+          accent: "var(--law-ustatg)",
+          isCrossCut: true
+        }
+      ],
+      cards: [
+        {
+          kicker: "Grundprinzip · Einfach gemerkt",
+          title: "Die Bauplan-Analogie: Warum fünf Ebenen sinnvoll sind",
+          text: "Stell dir das Wasserrecht wie die Regeln für ein großes Versorgungsnetz vor – jede Ebene hat eine andere Flughöhe:",
+          points: [
+            "EU-WRRL (Zielvorgabe): Europa legt fest, wohin die Reise geht und in welcher Fachsprache alle Staaten messen.",
+            "WHG (Regelbuch): Deutschland schreibt die verbindlichen Grundregeln für jede Wasserentnahme und den Trinkwasserschutz.",
+            "GrwV (Prüfhandbuch): Die Fachverordnung liefert die genauen technischen Maßstäbe, ab wann der Grundwasserzustand „gut“ ist.",
+            "BayWG (Werkzeug vor Ort): Bayern bestimmt die zuständigen Ämter, die tägliche Aufsicht und die Meldepflichten der Betreiber – während das UStatG daneben die bundesweite Mengen-Buchhaltung führt."
+          ]
+        },
+        {
+          kicker: "Vorrangregel · Normenhierarchie",
+          title: "Was gilt, wenn zwei Regeln sich berühren?",
+          text: "Die Stufenfolge ist keine bloße Sortierung, sondern eine rechtliche Rangordnung:",
+          points: [
+            "Oben sticht Unten: Europarechtliche Ziele und das Bundesgesetz (WHG) setzen den verbindlichen Rahmen, an den sich Verordnungen und Landesgesetze halten müssen.",
+            "Gesetz vor Verordnung: Die Grundwasserverordnung (GrwV) gilt nur, weil das WHG die Regierung ausdrücklich dazu ermächtigt hat.",
+            "Wichtiger Sonderfall UStatG: Das Umweltstatistikgesetz ist ein Bundesgesetz – es steht also nicht „unter“ dem bayerischen BayWG, sondern übernimmt eine eigene Statistik-Aufgabe neben dem Vollzug."
+          ]
+        },
+        {
+          kicker: "Schritt 1 · Prüfschema",
+          title: "Vier Leitfragen zum sicheren Einordnen jeder Rechtsregel",
+          text: "Wenn dir im Betrieb oder Unterricht eine wasserrechtliche Vorgabe begegnet, helfen vier einfache Fragen bei der Zuordnung:",
+          points: [
+            "Geht es um EU-Mitgliedstaaten, [[Flussgebietseinheit]]en, Grundbegriffe oder Meldungen an die EU-Kommission?",
+            "Geht es um grundsätzliche bundesweite Pflichten, Genehmigungen, Versagung oder Trinkwasser-[[Daseinsvorsorge]]?",
+            "Geht es um fachliche Detailkriterien speziell für den Grundwasserzustand und repräsentative Messnetze?",
+            "Geht es um bayerische Behörden, landeseigene Verfahren, [[Gewässeraufsicht]] – oder um bundesweite Wasserstatistiken?"
+          ]
+        },
+        {
+          kicker: "Schritt 2 · Typische Abgrenzungen",
+          title: "Wo Grenzen im Alltag oft verschwimmen",
+          text: "Manche Themen tauchen in mehreren Gesetzen gleichzeitig auf, übernehmen dort aber jeweils eine andere Aufgabe:",
+          points: [
+            "[[Wasserbuch]]: Die generelle Pflicht steht im Bundesgesetz – die konkrete digitale Führung vor Ort im bayerischen Landesgesetz.",
+            "Messungen: Fachliche Messnetz-Anforderungen stehen in der Grundwasserverordnung – der praktische gewässerkundliche Dienst bei den bayerischen Fachbehörden.",
+            "Mengendaten: Betreiber melden reale Förderwerte über die [[Eigenüberwachung]] nach Landesrecht; bundesweite statistische Erhebungen ordnet das Umweltstatistikgesetz an."
+          ]
+        }
+      ]
+    };
+
+    /* =========================================================================
+       4. APP STATE & HELPERS
+       ========================================================================= */
+    const state = {
+      view: "start",         // "start" | "stufenbau" | "laws" | "law-detail" | "register"
+      activeLawId: null,
+      registerLawFilter: "all",
+      registerQuery: "",
+      teacherMode: false
+    };
+
+    const TEACHER_PIN = "86";
+
+    const appRoot = document.getElementById("app-root");
+    const navButtons = Array.from(document.querySelectorAll(".nav-btn"));
+    const brandHomeBtn = document.getElementById("brand-home-btn");
+    const teacherModeBtn = document.getElementById("teacher-mode-btn");
+    const teacherBtnLabel = document.getElementById("teacher-btn-label");
+    const teacherLockIcon = document.getElementById("teacher-lock-icon");
+    const teacherBanner = document.getElementById("teacher-banner");
+    const teacherBannerExit = document.getElementById("teacher-banner-exit");
+    const teacherModalBackdrop = document.getElementById("teacher-modal-backdrop");
+    const teacherPinForm = document.getElementById("teacher-pin-form");
+    const teacherPinInput = document.getElementById("teacher-pin-input");
+    const teacherPinError = document.getElementById("teacher-pin-error");
+    const teacherModalCancel = document.getElementById("teacher-modal-cancel");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function stripMarkup(raw) {
+      return String(raw)
+        .replace(/\{\{|\}\}/g, "")
+        .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, k, l) => (l || k).trim());
+    }
+
+    /**
+     * Wandelt [[Begriff]] oder [[Glossar-Key|Anzeigetext]] in interaktive
+     * Tap-to-Explain-Buttons um, typografiert Paragrafen mit geschütztem Leerzeichen
+     * und hebt im aktiven Lehrkraft-Modus {{...}}-Passagen leicht gelb hervor.
+     */
+    function formatRichText(raw) {
+      const safe = escapeHtml(raw)
+        .replace(/§§\s+/g, "§§&nbsp;")
+        .replace(/§\s+/g, "§&nbsp;")
+        .replace(/Art\.\s+/g, "Art.&nbsp;");
+
+      const withTerms = safe.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, key, label) => {
+        const cleanKey = key.trim();
+        const display = (label || cleanKey).trim();
+        if (!GLOSSARY[cleanKey]) return display;
+        return `<span class="glossary-term" role="button" tabindex="0" data-term="${escapeHtml(cleanKey)}">${display}</span>`;
+      });
+
+      return withTerms.replace(/\{\{([\s\S]*?)\}\}/g, (_, inner) => {
+        return state.teacherMode ? `<mark class="teacher-hl">${inner}</mark>` : inner;
+      });
+    }
+
+    function getLawById(id) {
+      return LAWS.find((law) => law.id === id) || null;
+    }
+
+    function getAllProvisions() {
+      const items = [];
+      for (const law of LAWS) {
+        for (const p of law.provisions) {
+          items.push({
+            ...p,
+            lawId: law.id,
+            lawAcronym: law.acronym,
+            lawShortName: law.shortName,
+            lawUrl: law.url,
+            accent: law.accent,
+            accentSoft: law.accentSoft
+          });
+        }
+      }
+      return items;
+    }
+
+    function syncNavigationUI() {
+      let activeTab = state.view;
+      if (state.view === "stufenbau") activeTab = "start";
+      if (state.view === "law-detail") activeTab = "laws";
+
+      navButtons.forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.nav === activeTab);
+      });
+    }
+
+    function navigate(nextState, scrollTop = true) {
+      Object.assign(state, nextState);
+      closePopover();
+      syncNavigationUI();
+      render();
+      if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    /* =========================================================================
+       5. RENDER FUNCTIONS
+       ========================================================================= */
+    function render() {
+      if (state.view === "start") {
+        renderStartLayer();
+      } else if (state.view === "stufenbau") {
+        renderStufenbauDetail();
+      } else if (state.view === "laws") {
+        renderLawsLayer();
+      } else if (state.view === "law-detail") {
+        renderLawDetail(state.activeLawId);
+      } else if (state.view === "register") {
+        renderRegister();
+      }
+    }
+
+    /* --- NEUER LAYER 1: 2 große rechteckige Einstiegsflächen --- */
+    function renderStartLayer() {
+      const miniStepsHtml = LAWS.map((law) => `
+        <div class="portal-step-row ${law.isCrossCut ? "is-cross-cut" : ""}" style="--row-accent:${law.accent};">
+          <span class="portal-step-rank">${escapeHtml(law.rankLabel)}</span>
+          <span class="portal-step-code">${escapeHtml(law.acronym)}</span>
+          <span class="portal-step-desc">${escapeHtml(law.miniRole)}</span>
+        </div>
+      `).join("");
+
+      const lawPreviewPillsHtml = LAWS.map((law, idx) => `
+        <div class="portal-law-pill ${idx === 0 ? "is-wide-pill" : ""}" style="--row-accent:${law.accent};">
+          <strong>${escapeHtml(law.acronym)} · ${escapeHtml(law.levelShort)}</strong>
+          <span>${escapeHtml(law.shortName)}</span>
+        </div>
+      `).join("");
+
+      appRoot.innerHTML = `
+        <section class="view-panel">
+          <div class="section-hero">
+            <div class="eyebrow">Rechts-Kompendium · WaV 11.–12. Klasse</div>
+            <h1>Wasserrecht kompakt verstehen &amp; nachschlagen</h1>
+            <p class="lead-text">
+              Starte links mit dem kompakten Überblick über Hierarchie und Arbeitsteilung oder wechsle rechts direkt in die fünf zusammengefassten Gesetze und Verordnungen.
+            </p>
+          </div>
+
+          <div class="portal-grid" aria-label="Startbereich mit zwei großen Auswahlflächen">
+            <article
+              class="portal-rect-card"
+              style="--card-accent:var(--accent-blue); --card-accent-soft:var(--accent-blue-soft);"
+              role="button"
+              tabindex="0"
+              data-jump-nav="stufenbau"
+              aria-label="Stufenbau und Arbeitsteilung im deutschen Wasserrecht öffnen"
+            >
+              <div>
+                <div class="law-card-top">
+                  <span class="level-badge">Orientierung · Normenhierarchie</span>
+                  <span class="norm-count-badge">4 Stufen + 1 Querschnitt</span>
+                </div>
+                <h2 class="portal-card-title">${escapeHtml(STUFENBAU.title)}</h2>
+                <p class="portal-card-desc">${formatRichText(STUFENBAU.shortLead)}</p>
+                <p class="portal-rule-note">${escapeHtml(STUFENBAU.ruleHighlight)}</p>
+                <div class="portal-steps-mini">
+                  ${miniStepsHtml}
+                </div>
+              </div>
+              <div class="law-card-footer">
+                <span class="open-profile-cta">
+                  Hierarchie, Vergleich &amp; Prüfschema öffnen <span aria-hidden="true">&rarr;</span>
+                </span>
+              </div>
+            </article>
+
+            <article
+              class="portal-rect-card is-laws-portal"
+              style="--card-accent:var(--law-whg); --card-accent-soft:var(--law-whg-soft);"
+              role="button"
+              tabindex="0"
+              data-jump-nav="laws"
+              aria-label="Zu den 5 Gesetzen und Verordnungen wechseln"
+            >
+              <div>
+                <div class="law-card-top">
+                  <span class="level-badge">Nachschlagewerk · Steckbriefe</span>
+                  <span class="norm-count-badge">5 Rechtsquellen · ${getAllProvisions().length} Schlüsselnormen</span>
+                </div>
+                <h2 class="portal-card-title">Die 5 Gesetze &amp; Verordnungen</h2>
+                <p class="portal-card-desc">
+                  Öffne die fünf zentralen Rechtsquellen als didaktisch reduzierte Steckbriefe mit integrierten Fachthemen, Schlüsselnormen und direkten Links zum Originaltext.
+                </p>
+                <p class="portal-rule-note is-neutral-note">Jeder Steckbrief bündelt Kernauftrag, Struktur-Grafik, Regelungsfelder und alle prüfungsrelevanten Schlüsselnormen.</p>
+                <div class="portal-law-preview-grid">
+                  ${lawPreviewPillsHtml}
+                </div>
+              </div>
+              <div class="law-card-footer">
+                <span class="open-profile-cta">
+                  Zu den 5 Gesetzen schalten <span aria-hidden="true">&rarr;</span>
+                </span>
+              </div>
+            </article>
+          </div>
+        </section>
+      `;
+    }
+
+    /* --- DETAILANSICHT: Stufenbau & Arbeitsteilung --- */
+    function renderStufenbauDetail() {
+      const levelsMatrixHtml = STUFENBAU.levels.map((lvl) => `
+        <article class="hierarchy-matrix-row ${lvl.isCrossCut ? "is-cross-cut" : ""}" style="--row-accent:${lvl.accent};">
+          <div>
+            <span class="matrix-cell-label">Rang im Aufbau</span>
+            <div class="matrix-law-name">${escapeHtml(lvl.acronym)}</div>
+            <div class="matrix-law-sub">${escapeHtml(lvl.rank)}</div>
+          </div>
+          <div>
+            <span class="matrix-cell-label">Wer erlässt es?</span>
+            <div class="matrix-cell-val">${escapeHtml(lvl.issuer)}</div>
+          </div>
+          <div>
+            <span class="matrix-cell-label">Was regelt es?</span>
+            <div class="matrix-cell-val">${formatRichText(lvl.task)}</div>
+          </div>
+          <div>
+            <span class="matrix-cell-label">Wirkung vor Ort</span>
+            <div class="matrix-cell-val">${formatRichText(lvl.effect)}</div>
+          </div>
+        </article>
+      `).join("");
+
+      const cardsHtml = STUFENBAU.cards.map((card) => `
+        <article class="bento-card" style="--card-accent:var(--accent-blue);">
+          <div class="bento-kicker">${escapeHtml(card.kicker)}</div>
+          <h3>${escapeHtml(card.title)}</h3>
+          <p>${formatRichText(card.text)}</p>
+          <ul class="compact-list">
+            ${card.points.map((pt) => `<li>${formatRichText(pt)}</li>`).join("")}
+          </ul>
+        </article>
+      `).join("");
+
+      const lawButtonsHtml = LAWS.map((law) => `
+        <button type="button" class="cross-link-btn" data-open-law="${law.id}">
+          ${escapeHtml(law.acronym)} – ${escapeHtml(law.shortName)} &rarr;
+        </button>
+      `).join("");
+
+      appRoot.innerHTML = `
+        <section class="view-panel" style="--card-accent:var(--accent-blue); --card-accent-soft:var(--accent-blue-soft);">
+          <div class="back-bar">
+            <button type="button" class="back-btn" data-jump-nav="start">
+              <span aria-hidden="true">&larr;</span> Zur Übersicht
+            </button>
+            <button type="button" class="back-btn" data-jump-nav="laws">
+              Weiter zu den 5 Gesetzen &rarr;
+            </button>
+          </div>
+
+          <header class="detail-hero-card">
+            <div class="detail-meta-row">
+              <span class="level-badge">Normenhierarchie · WaV 11.–12. Klasse</span>
+              <span class="meta-pill">4 Vollzugsstufen + 1 Querschnittsgesetz</span>
+            </div>
+            <h1 class="detail-title">${escapeHtml(STUFENBAU.title)}</h1>
+            <div class="core-role-box" style="margin-top:14px;">
+              <span class="core-role-label">Warum die Hierarchie so aufgebaut ist</span>
+              ${formatRichText(STUFENBAU.detailLead)}
+            </div>
+          </header>
+
+          <div class="diagram-card">
+            <div class="diagram-svg-wrap is-tall">
+              ${STUFENBAU.svgDiagram}
+            </div>
+            <div class="diagram-caption">${escapeHtml(STUFENBAU.diagramCaption)}</div>
+          </div>
+
+          <h2 class="section-block-title">Die fünf Rechtsquellen im direkten Vergleich</h2>
+          <div class="hierarchy-matrix">
+            ${levelsMatrixHtml}
+          </div>
+
+          <h2 class="section-block-title">So wendest du den Stufenbau sicher an</h2>
+          <div class="bento-grid">
+            ${cardsHtml}
+          </div>
+
+          <div class="bento-card is-wide">
+            <div class="bento-kicker">Direkt einsteigen</div>
+            <h3>Einzelne Gesetzes-Steckbriefe öffnen</h3>
+            <p>Wähle eine der fünf Rechtsquellen direkt aus oder nutze das Normen-Register für die Paragrafensuche.</p>
+            <div class="cross-links-row">
+              ${lawButtonsHtml}
+              <button type="button" class="cross-link-btn" data-jump-nav="register">
+                Normen-Register öffnen &rarr;
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* --- LAYER 2: 5 große rechteckige Flächen für Gesetze & Verordnungen --- */
+    function renderLawsLayer() {
+      const hierarchyHtml = LAWS.map((law) => `
+        <button type="button" class="hierarchy-pill" data-open-law="${law.id}">
+          <span class="hierarchy-step-lvl" style="color:${law.accent};">${escapeHtml(law.rankLabel)} · ${escapeHtml(law.levelShort)}</span>
+          <span class="hierarchy-step-name">${escapeHtml(law.acronym)}</span>
+          <span class="hierarchy-step-role">${escapeHtml(law.shortName)}</span>
+        </button>
+      `).join("");
+
+      const cardsHtml = LAWS.map((law) => `
+        <article
+          class="law-rect-card ${law.featured ? "is-featured" : ""}"
+          style="--card-accent:${law.accent}; --card-accent-soft:${law.accentSoft};"
+          role="button"
+          tabindex="0"
+          data-open-law="${law.id}"
+          aria-label="${escapeHtml(law.acronym)} – ${escapeHtml(law.shortName)} öffnen"
+        >
+          <div class="law-card-body">
+            <div class="law-card-top">
+              <span class="level-badge">${escapeHtml(law.level)}</span>
+              <span class="norm-count-badge">${law.provisions.length} Schlüsselnormen</span>
+            </div>
+            <h2 class="law-acronym">${escapeHtml(law.acronym)}</h2>
+            <p class="law-official-name">${escapeHtml(law.shortName)}</p>
+            <p class="law-summary">${formatRichText(law.cardSummary)}</p>
+            <div class="tag-row">
+              ${law.tags.map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("")}
+            </div>
+          </div>
+          <div class="law-card-footer">
+            <span class="open-profile-cta">
+              Steckbrief öffnen
+              <span aria-hidden="true">&rarr;</span>
+            </span>
+            <a
+              class="external-source-link"
+              href="${escapeHtml(law.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-stop-card="true"
+            >
+              ${escapeHtml(law.sourceLabel)} <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </article>
+      `).join("");
+
+      appRoot.innerHTML = `
+        <section class="view-panel">
+          <div class="back-bar">
+            <button type="button" class="back-btn" data-jump-nav="start">
+              <span aria-hidden="true">&larr;</span> Zur Startübersicht
+            </button>
+            <button type="button" class="back-btn" data-jump-nav="stufenbau">
+              Stufenbau &amp; Prüfschema ansehen &rarr;
+            </button>
+          </div>
+
+          <div class="section-hero">
+            <div class="eyebrow">Die 5 Rechtsquellen · WaV 11.–12. Klasse</div>
+            <h1>Gesetze &amp; Verordnungen im Wasserrecht</h1>
+            <p class="lead-text">
+              Wähle eine Rechtsquelle aus, um ihren zusammengefassten Steckbrief mit allen relevanten Fachthemen, Schlüsselnormen und dem direkten Link zum amtlichen Gesetzestext zu öffnen.
+            </p>
+          </div>
+
+          <div class="hierarchy-strip" aria-label="Schnellzugriff nach Stufenbau">
+            <div class="hierarchy-head">
+              <span class="hierarchy-title">Direktwahl nach Rechtsebene</span>
+              <span class="hierarchy-hint">Von der europäischen Rahmenvorgabe über Bund und Bayern bis zur amtlichen Statistik</span>
+            </div>
+            <div class="hierarchy-steps">
+              ${hierarchyHtml}
+            </div>
+          </div>
+
+          <div class="law-cards-grid" aria-label="Anklickbare Gesetzes- und Verordnungsflächen">
+            ${cardsHtml}
+          </div>
+
+          <div class="bridge-grid">
+            <button type="button" class="bridge-card" data-jump-nav="stufenbau">
+              <div>
+                <h3>Stufenbau &amp; Arbeitsteilung</h3>
+                <p>Die vier Leitfragen und typische Abgrenzungen zwischen EU, Bund, Verordnung, Land und Statistik.</p>
+              </div>
+              <span class="bridge-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" class="bridge-card" data-jump-nav="register">
+              <div>
+                <h3>Normen-Register &amp; Gesetzesfilter</h3>
+                <p>Gezielt nach Rechtsquelle filtern oder einzelne Paragrafen und Stichworte nachschlagen.</p>
+              </div>
+              <span class="bridge-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* --- LAYER 3: Detail-Steckbrief eines Gesetzes / einer Verordnung --- */
+    function renderLawDetail(lawId) {
+      const law = getLawById(lawId);
+      if (!law) {
+        navigate({ view: "laws", activeLawId: null }, false);
+        return;
+      }
+
+      const pillarsHtml = law.pillars.map((pillar) => `
+        <article class="bento-card" style="--card-accent:${law.accent};">
+          <div class="bento-kicker">${escapeHtml(pillar.kicker)}</div>
+          <h3>${escapeHtml(pillar.title)}</h3>
+          <p>${formatRichText(pillar.text)}</p>
+          <ul class="compact-list">
+            ${pillar.points.map((pt) => `<li>${formatRichText(pt)}</li>`).join("")}
+          </ul>
+        </article>
+      `).join("");
+
+      const provisionsHtml = law.provisions.map((p) => {
+        const isHit = Boolean(state.teacherMode && p.tableRef);
+        return `
+        <article class="provision-card ${isHit ? "is-teacher-hit" : ""}" style="--card-accent:${law.accent}; --card-accent-soft:${law.accentSoft};">
+          <div class="provision-top">
+            <span class="para-pill">${formatRichText(p.ref)}</span>
+            ${isHit
+              ? `<span class="teacher-tf-badge">AB · ${escapeHtml(p.tableRef)}</span>`
+              : `<span class="provision-topic-tag">${escapeHtml(p.topic)}</span>`
+            }
+          </div>
+          <h4 class="provision-title">${escapeHtml(p.title)}</h4>
+          <p class="provision-text">${formatRichText(p.text)}</p>
+        </article>
+      `;
+      }).join("");
+
+      const relatedLawsHtml = (law.relatedLaws || [])
+        .map((lid) => getLawById(lid))
+        .filter(Boolean)
+        .map((l) => `<button type="button" class="cross-link-btn" data-open-law="${l.id}">${escapeHtml(l.acronym)} – ${escapeHtml(l.shortName)} &rarr;</button>`)
+        .join("");
+
+      const diagramHtml = law.svgDiagram ? `
+        <div class="diagram-card">
+          <div class="diagram-svg-wrap">
+            ${law.svgDiagram}
+          </div>
+          <div class="diagram-caption">${escapeHtml(law.diagramCaption || "")}</div>
+        </div>
+      ` : "";
+
+      appRoot.innerHTML = `
+        <section class="view-panel" style="--card-accent:${law.accent}; --card-accent-soft:${law.accentSoft};">
+          <div class="back-bar">
+            <button type="button" class="back-btn" data-jump-nav="laws">
+              <span aria-hidden="true">&larr;</span> Alle 5 Gesetze &amp; Verordnungen
+            </button>
+            <a class="primary-ext-btn" href="${escapeHtml(law.url)}" target="_blank" rel="noopener noreferrer">
+              Amtlicher Gesetzestext (${escapeHtml(law.sourceLabel)}) <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+
+          <header class="detail-hero-card">
+            <div class="detail-meta-row">
+              <span class="level-badge">${escapeHtml(law.level)}</span>
+              <span class="meta-pill">Geltungsbereich: ${escapeHtml(law.scope)}</span>
+            </div>
+            <h1 class="detail-title">${escapeHtml(law.acronym)} – ${escapeHtml(law.shortName)}</h1>
+            <p class="detail-subtitle">${escapeHtml(law.officialTitle)}</p>
+            <div class="core-role-box">
+              <span class="core-role-label">Kernauftrag auf einen Blick</span>
+              ${formatRichText(law.coreRole)}
+            </div>
+          </header>
+
+          ${diagramHtml}
+
+          <h2 class="section-block-title">Wesentliche Regelungsfelder &amp; Fachzusammenhänge</h2>
+          <div class="bento-grid">
+            ${pillarsHtml}
+          </div>
+
+          <h2 class="section-block-title">Ausgewählte Schlüsselnormen in ${escapeHtml(law.acronym)}</h2>
+          <div class="provisions-grid">
+            ${provisionsHtml}
+          </div>
+
+          <div class="bento-card is-wide" style="margin-top:22px;">
+            <div class="bento-kicker">Zusammenspiel im Stufenbau</div>
+            <h3>Angrenzende Rechtsquellen direkt vergleichen</h3>
+            <p>Diese Gesetze und Verordnungen ergänzen ${escapeHtml(law.acronym)} unmittelbar im wasserrechtlichen Vollzug und Datenfluss.</p>
+            <div class="cross-links-row">
+              ${relatedLawsHtml}
+              <button type="button" class="cross-link-btn" data-open-register-law="${law.id}">
+                Im Normen-Register filtern &rarr;
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderRegisterCardsHtml(filtered) {
+      if (!filtered.length) {
+        return `
+          <div class="empty-state">
+            <p style="margin:0 0 8px; font-weight:600; color:var(--text-primary);">Keine passenden Einträge gefunden</p>
+            <p style="margin:0; font-size:14px;">Prüfe die Schreibweise oder setze den Gesetzesfilter auf „Alle Rechtsquellen“ zurück.</p>
+          </div>
+        `;
+      }
+      return filtered.map((item) => {
+        const isHit = Boolean(state.teacherMode && item.tableRef);
+        return `
+          <article class="register-item ${isHit ? "is-teacher-hit" : ""}" style="--card-accent:${item.accent}; --card-accent-soft:${item.accentSoft};">
+            <div>
+              <div class="register-item-head" style="margin-bottom:8px;">
+                <span class="para-pill">${formatRichText(item.ref)}</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  ${isHit ? `<span class="teacher-tf-badge">AB · ${escapeHtml(item.tableRef)}</span>` : ""}
+                  <span class="register-law-tag">${escapeHtml(item.lawAcronym)}</span>
+                </div>
+              </div>
+              <h3 class="provision-title" style="margin-bottom:6px;">${escapeHtml(item.title)}</h3>
+              <p class="provision-text">${formatRichText(item.text)}</p>
+            </div>
+            <div class="register-actions">
+              <button type="button" class="register-link-btn" data-open-law="${item.lawId}">
+                Steckbrief ${escapeHtml(item.lawAcronym)} &rarr;
+              </button>
+              <a class="external-source-link" href="${escapeHtml(item.lawUrl)}" target="_blank" rel="noopener noreferrer">
+                Originaltext &#8599;
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterProvisionsList(allProvisions) {
+      const query = state.registerQuery.trim().toLowerCase();
+      return allProvisions.filter((item) => {
+        const matchesLaw = state.registerLawFilter === "all" || item.lawId === state.registerLawFilter;
+        if (!matchesLaw) return false;
+        if (!query) return true;
+        const teacherExtra = state.teacherMode && item.tableRef ? ` ${item.tableRef}` : "";
+        const haystack = `${item.lawAcronym} ${item.lawShortName} ${item.ref} ${item.topic} ${item.title} ${stripMarkup(item.text)}${teacherExtra}`.toLowerCase();
+        return haystack.includes(query);
+      });
+    }
+
+    /* --- BEREICH 3: NORMEN-REGISTER (Gesetzesfilter & Suche) --- */
+    function renderRegister() {
+      const allProvisions = getAllProvisions();
+      const filtered = filterProvisionsList(allProvisions);
+
+      const filterPillsHtml = [
+        { id: "all", label: `Alle Rechtsquellen (${allProvisions.length})` },
+        ...LAWS.map((l) => ({ id: l.id, label: `${l.acronym} (${l.provisions.length})` }))
+      ].map((f) => `
+        <button
+          type="button"
+          class="filter-pill ${state.registerLawFilter === f.id ? "is-active" : ""}"
+          data-filter-law="${f.id}"
+        >
+          ${escapeHtml(f.label)}
+        </button>
+      `).join("");
+
+      const listHtml = renderRegisterCardsHtml(filtered);
+
+      appRoot.innerHTML = `
+        <section class="view-panel">
+          <div class="section-hero">
+            <div class="eyebrow">Normen-Register · Gesetzesfilter</div>
+            <h1>Paragrafen &amp; Artikel direkt nachschlagen</h1>
+            <p class="lead-text">
+              Filtere nach Rechtsquelle oder suche gezielt nach einem Paragrafen, Artikel oder Fachbegriff – etwa nach „Wasserbuch“, „Messnetz“, „§ 50“ oder „Art. 58“.
+            </p>
+          </div>
+
+          <div class="register-controls">
+            <div class="search-wrap">
+              <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="register-search-input"
+                class="search-input"
+                placeholder="Paragraf, Artikel oder Stichwort suchen (z. B. § 51, Art. 60, Rückhaltefläche) …"
+                value="${escapeHtml(state.registerQuery)}"
+                aria-label="Normen durchsuchen"
+              >
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="clear-search-btn ${state.registerQuery ? "is-visible" : ""}"
+                aria-label="Suche leeren"
+              >&times;</button>
+            </div>
+
+            <div class="filter-pills" role="group" aria-label="Nach Rechtsquelle filtern">
+              ${filterPillsHtml}
+            </div>
+          </div>
+
+          <div class="register-meta">
+            <span><strong>${filtered.length}</strong> von ${allProvisions.length} Schlüsselnormen angezeigt</span>
+            <span>Direktzugriff auf alle 5 Rechtsquellen</span>
+          </div>
+
+          <div class="register-list" id="register-list">
+            ${listHtml}
+          </div>
+        </section>
+      `;
+
+      const inputEl = document.getElementById("register-search-input");
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (inputEl) {
+        inputEl.addEventListener("input", (e) => {
+          state.registerQuery = e.target.value;
+          updateRegisterListOnly();
+        });
+      }
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          state.registerQuery = "";
+          if (inputEl) {
+            inputEl.value = "";
+            inputEl.focus();
+          }
+          updateRegisterListOnly();
+        });
+      }
+    }
+
+    function updateRegisterListOnly() {
+      const allProvisions = getAllProvisions();
+      const filtered = filterProvisionsList(allProvisions);
+
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (clearBtn) {
+        clearBtn.classList.toggle("is-visible", Boolean(state.registerQuery));
+      }
+
+      const metaSpan = appRoot.querySelector(".register-meta span:first-child");
+      if (metaSpan) {
+        metaSpan.innerHTML = `<strong>${filtered.length}</strong> von ${allProvisions.length} Schlüsselnormen angezeigt`;
+      }
+
+      const listContainer = document.getElementById("register-list");
+      if (!listContainer) return;
+
+      listContainer.innerHTML = renderRegisterCardsHtml(filtered);
+    }
+
+    /* =========================================================================
+       6. TAP-TO-EXPLAIN POPOVER LOGIC
+       ========================================================================= */
+    const popoverEl = document.getElementById("term-popover");
+    const popoverBackdrop = document.getElementById("popover-backdrop");
+    const popoverTitle = document.getElementById("popover-title");
+    const popoverShort = document.getElementById("popover-short");
+    const popoverDetail = document.getElementById("popover-detail");
+    const popoverCloseBtn = document.getElementById("popover-close");
+
+    function openPopover(termKey, anchorEl) {
+      const entry = GLOSSARY[termKey];
+      if (!entry) return;
+
+      popoverTitle.textContent = termKey;
+      popoverShort.textContent = entry.short;
+      popoverDetail.textContent = entry.detail;
+
+      popoverEl.classList.add("is-open");
+      popoverEl.setAttribute("aria-hidden", "false");
+      popoverBackdrop.classList.add("is-open");
+      popoverBackdrop.setAttribute("aria-hidden", "false");
+
+      // Position near clicked term on desktop, centered near bottom on compact viewports
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const popRect = popoverEl.getBoundingClientRect();
+
+      if (vw < 600 || !anchorEl) {
+        popoverEl.style.left = `${Math.max(16, (vw - popRect.width) / 2)}px`;
+        popoverEl.style.top = `${Math.max(16, vh - popRect.height - 24)}px`;
+      } else {
+        const rect = anchorEl.getBoundingClientRect();
+        let left = rect.left + rect.width / 2 - popRect.width / 2;
+        left = Math.max(16, Math.min(left, vw - popRect.width - 16));
+
+        let top = rect.bottom + 12;
+        if (top + popRect.height > vh - 16) {
+          top = rect.top - popRect.height - 12;
+        }
+        top = Math.max(16, Math.min(top, vh - popRect.height - 16));
+
+        popoverEl.style.left = `${left}px`;
+        popoverEl.style.top = `${top}px`;
+      }
+    }
+
+    function closePopover() {
+      popoverEl.classList.remove("is-open");
+      popoverEl.setAttribute("aria-hidden", "true");
+      popoverBackdrop.classList.remove("is-open");
+      popoverBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    popoverCloseBtn.addEventListener("click", closePopover);
+    popoverBackdrop.addEventListener("click", closePopover);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closePopover();
+        closeTeacherModal();
+      }
+    });
+    window.addEventListener("resize", closePopover);
+
+    /* =========================================================================
+       6b. LEHRKRAFT-MODUS (iOS-Modal · Mastercode 86)
+       ========================================================================= */
+    function syncTeacherUI() {
+      const active = state.teacherMode;
+      teacherModeBtn.classList.toggle("is-teacher-active", active);
+      teacherModeBtn.setAttribute("aria-pressed", active ? "true" : "false");
+      teacherModeBtn.setAttribute("aria-label", active ? "Lehrkraft-Modus beenden" : "Lehrkraft-Modus öffnen");
+      teacherBtnLabel.textContent = active ? "Lehrkraft aktiv" : "Lehrkraft";
+      teacherLockIcon.innerHTML = active
+        ? '<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.6-1.7"></path>'
+        : '<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>';
+      teacherBanner.classList.toggle("is-visible", active);
+    }
+
+    function openTeacherModal() {
+      closePopover();
+      teacherPinInput.value = "";
+      teacherPinError.textContent = "";
+      teacherModalBackdrop.classList.add("is-open");
+      teacherModalBackdrop.setAttribute("aria-hidden", "false");
+      setTimeout(() => teacherPinInput.focus(), 40);
+    }
+
+    function closeTeacherModal() {
+      teacherModalBackdrop.classList.remove("is-open");
+      teacherModalBackdrop.setAttribute("aria-hidden", "true");
+      teacherPinInput.value = "";
+      teacherPinError.textContent = "";
+    }
+
+    function setTeacherMode(enabled) {
+      state.teacherMode = Boolean(enabled);
+      syncTeacherUI();
+      render();
+    }
+
+    teacherModeBtn.addEventListener("click", () => {
+      if (state.teacherMode) {
+        setTeacherMode(false);
+      } else {
+        openTeacherModal();
+      }
+    });
+
+    teacherBannerExit.addEventListener("click", () => setTeacherMode(false));
+    teacherModalCancel.addEventListener("click", closeTeacherModal);
+    teacherModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === teacherModalBackdrop) closeTeacherModal();
+    });
+
+    teacherPinForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (teacherPinInput.value.trim() === TEACHER_PIN) {
+        closeTeacherModal();
+        setTeacherMode(true);
+      } else {
+        teacherPinError.textContent = "Falscher Mastercode – bitte erneut versuchen.";
+        teacherPinInput.select();
+      }
+    });
+
+    /* =========================================================================
+       7. GLOBAL EVENT DELEGATION
+       ========================================================================= */
+    brandHomeBtn.addEventListener("click", () => {
+      navigate({ view: "start", activeLawId: null });
+    });
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.nav;
+        if (target === "start") {
+          navigate({ view: "start", activeLawId: null });
+        } else if (target === "laws") {
+          navigate({ view: "laws", activeLawId: null });
+        } else if (target === "register") {
+          navigate({ view: "register" });
+        }
+      });
+    });
+
+    appRoot.addEventListener("click", (e) => {
+      // 1. Glossary term takes highest priority (does not trigger parent card!)
+      const termEl = e.target.closest(".glossary-term");
+      if (termEl) {
+        e.stopPropagation();
+        openPopover(termEl.dataset.term, termEl);
+        return;
+      }
+
+      // 2. External link inside card
+      if (e.target.closest("[data-stop-card]")) {
+        e.stopPropagation();
+        return;
+      }
+
+      // 3. Open Law Steckbrief
+      const lawTrigger = e.target.closest("[data-open-law]");
+      if (lawTrigger) {
+        navigate({ view: "law-detail", activeLawId: lawTrigger.dataset.openLaw });
+        return;
+      }
+
+      // 4. Jump to Register filtered by Law
+      const regLawTrigger = e.target.closest("[data-open-register-law]");
+      if (regLawTrigger) {
+        navigate({
+          view: "register",
+          registerLawFilter: regLawTrigger.dataset.openRegisterLaw,
+          registerQuery: ""
+        });
+        return;
+      }
+
+      // 5. Filter pill inside Register
+      const filterPill = e.target.closest("[data-filter-law]");
+      if (filterPill) {
+        state.registerLawFilter = filterPill.dataset.filterLaw;
+        renderRegister();
+        return;
+      }
+
+      // 6. Navigation portal & bridge buttons
+      const jumpTrigger = e.target.closest("[data-jump-nav]");
+      if (jumpTrigger) {
+        const dest = jumpTrigger.dataset.jumpNav;
+        if (dest === "start") navigate({ view: "start", activeLawId: null });
+        if (dest === "stufenbau") navigate({ view: "stufenbau", activeLawId: null });
+        if (dest === "laws") navigate({ view: "laws", activeLawId: null });
+        if (dest === "register") navigate({ view: "register" });
+      }
+    });
+
+    // Keyboard activation for clickable cards and glossary terms
+    appRoot.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const termEl = e.target.closest(".glossary-term");
+      if (termEl) {
+        e.preventDefault();
+        openPopover(termEl.dataset.term, termEl);
+        return;
+      }
+      const cardEl = e.target.closest("[data-open-law], [data-jump-nav]");
+      if (cardEl && e.target === cardEl) {
+        e.preventDefault();
+        cardEl.click();
+      }
+    });
+
+    // Initial render: Layer 1 (2 große rechteckige Einstiegsflächen)
+    syncNavigationUI();
+    syncTeacherUI();
+    render();
+  </script>
+</body>
+</html>
