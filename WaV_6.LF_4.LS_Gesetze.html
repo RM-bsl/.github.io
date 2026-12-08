@@ -239,50 +239,212 @@
     }
 
     .teacher-banner-inner {
-      background: #FFF9E0;
-      border: 1px solid #F0CC52;
-      border-radius: var(--radius-md);
-      padding: 10px 16px;
+      background: #FFFFFF;
+      border: 1px solid #E8CA58;
+      border-radius: var(--radius-lg);
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 4px 18px rgba(230, 185, 30, 0.12);
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
+    .teacher-banner-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      font-size: 13.5px;
+    }
+
+    .teacher-banner-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       color: #5C4300;
     }
 
     .teacher-banner-exit {
-      border: 1px solid #E2BA3B;
-      background: #FFFFFF;
-      color: #5C4300;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      min-height: 32px;
+      transition: background-color 0.16s ease;
+    }
+
+    .teacher-banner-exit:hover {
+      background: var(--bg-subtle);
+    }
+
+    .teacher-area-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .teacher-area-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-main);
+      color: var(--text-secondary);
       font-size: 12.5px;
       font-weight: 600;
       padding: 6px 12px;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      min-height: 32px;
+      min-height: 34px;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
     }
 
-    .teacher-banner-exit:hover {
-      background: #FFF3B8;
+    .teacher-area-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
     }
 
-    /* Teacher Mode Gentle Yellow Highlights */
-    .teacher-hl {
+    .teacher-area-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .teacher-area-btn.is-active[data-area="all"] {
+      background: #1D1D1F;
+      border-color: #1D1D1F;
+      color: #FFFFFF;
+    }
+
+    .teacher-area-btn.is-active[data-area="tf1"] {
       background: #FFF3B0;
+      border-color: #E0B524;
+      color: #5E4300;
+    }
+
+    .teacher-area-btn.is-active[data-area="tf2"] {
+      background: #D8F8E5;
+      border-color: #38B570;
+      color: #0B4D28;
+    }
+
+    .teacher-area-btn.is-active[data-area="tf3"] {
+      background: #DCF0FF;
+      border-color: #3B9AE8;
+      color: #09416E;
+    }
+
+    .teacher-area-btn.is-active[data-area="tf4"] {
+      background: #EFE4FF;
+      border-color: #A473E8;
+      color: #461E7A;
+    }
+
+    .teacher-hits-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .teacher-jump-chip {
+      border: 1px solid var(--border-light);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .teacher-jump-chip:hover {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+    }
+
+    /* Teacher Mode Area-Specific Pastel Highlights */
+    .teacher-hl {
       color: inherit;
-      padding: 1px 4px;
-      border-radius: 5px;
+      padding: 1px 5px;
+      border-radius: 6px;
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
     }
 
-    .provision-card.is-teacher-hit,
-    .register-item.is-teacher-hit {
+    .teacher-hl.is-tf1 { background: #FFF3B0; }
+    .teacher-hl.is-tf2 { background: #D8F8E5; }
+    .teacher-hl.is-tf3 { background: #DCF0FF; }
+    .teacher-hl.is-tf4 { background: #EFE4FF; }
+
+    .teacher-inline-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      padding: 1px 6px;
+      margin-right: 5px;
+      border-radius: 9999px;
+      vertical-align: 1px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .teacher-hl.is-tf1 .teacher-inline-tag { color: #6B4D00; border-color: #E0B524; }
+    .teacher-hl.is-tf2 .teacher-inline-tag { color: #0B4D28; border-color: #46B97A; }
+    .teacher-hl.is-tf3 .teacher-inline-tag { color: #09416E; border-color: #4EA9F0; }
+    .teacher-hl.is-tf4 .teacher-inline-tag { color: #461E7A; border-color: #A97AE8; }
+
+    .provision-card.is-teacher-hit.is-tf1,
+    .register-item.is-teacher-hit.is-tf1,
+    .law-rect-card.is-teacher-hit.is-tf1 {
       background: #FFFBEB;
-      border-color: #F0CA4D;
+      border-color: #ECC342;
       box-shadow: 0 4px 20px rgba(230, 185, 30, 0.14);
+    }
+
+    .provision-card.is-teacher-hit.is-tf2,
+    .register-item.is-teacher-hit.is-tf2,
+    .law-rect-card.is-teacher-hit.is-tf2 {
+      background: #F2FDF6;
+      border-color: #52C985;
+      box-shadow: 0 4px 20px rgba(40, 175, 100, 0.12);
+    }
+
+    .provision-card.is-teacher-hit.is-tf3,
+    .register-item.is-teacher-hit.is-tf3,
+    .law-rect-card.is-teacher-hit.is-tf3 {
+      background: #F2F9FF;
+      border-color: #56AFF2;
+      box-shadow: 0 4px 20px rgba(45, 145, 230, 0.12);
+    }
+
+    .provision-card.is-teacher-hit.is-tf4,
+    .register-item.is-teacher-hit.is-tf4,
+    .law-rect-card.is-teacher-hit.is-tf4 {
+      background: #F9F5FF;
+      border-color: #B486EE;
+      box-shadow: 0 4px 20px rgba(145, 90, 225, 0.12);
+    }
+
+    .law-rect-card.is-teacher-hit.is-multi {
+      background: #FFFDF2;
+      border-color: #E6BE3A;
     }
 
     .teacher-tf-badge {
@@ -297,6 +459,18 @@
       color: #6B4D00;
       border: 1px solid #EBC648;
       white-space: nowrap;
+    }
+
+    .teacher-tf-badge.is-tf1 { background: #FFF0AD; color: #5E4300; border-color: #E5BC35; }
+    .teacher-tf-badge.is-tf2 { background: #D8F8E5; color: #0B4D28; border-color: #46B97A; }
+    .teacher-tf-badge.is-tf3 { background: #DCF0FF; color: #09416E; border-color: #4EA9F0; }
+    .teacher-tf-badge.is-tf4 { background: #EFE4FF; color: #461E7A; border-color: #A97AE8; }
+
+    .teacher-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
     }
 
     /* iOS Teacher PIN Modal */
@@ -1840,10 +2014,23 @@
     </div>
   </header>
 
-  <div class="teacher-banner" id="teacher-banner" role="status" aria-live="polite">
+  <div class="teacher-banner" id="teacher-banner" role="region" aria-label="Lehrkraft-Steuerung">
     <div class="teacher-banner-inner">
-      <span><strong>Lehrkraft-Modus aktiv:</strong> Alle tabellenrelevanten Zeilen und Schlüsselnormen (TF 1–4) sind leicht gelb hervorgehoben.</span>
-      <button type="button" class="teacher-banner-exit" id="teacher-banner-exit">Modus beenden</button>
+      <div class="teacher-banner-top">
+        <div class="teacher-banner-status">
+          <strong>Lehrkraft-Modus aktiv</strong>
+          <span id="teacher-status-desc">Wähle einen Bereich aus, um gezielt dessen Lösungen in den Texten hervorzuheben.</span>
+        </div>
+        <button type="button" class="teacher-banner-exit" id="teacher-banner-exit">Modus beenden</button>
+      </div>
+      <div class="teacher-area-bar" id="teacher-area-bar" role="group" aria-label="Lösungen nach Themenfeld filtern">
+        <button type="button" class="teacher-area-btn is-active" data-area="all">Alle Bereiche (TF 1–4)</button>
+        <button type="button" class="teacher-area-btn" data-area="tf1"><span class="teacher-area-dot" style="background:#E5BC35;"></span>TF 1 · Wasserbilanz</button>
+        <button type="button" class="teacher-area-btn" data-area="tf2"><span class="teacher-area-dot" style="background:#38B570;"></span>TF 2 · Wasserdargebot</button>
+        <button type="button" class="teacher-area-btn" data-area="tf3"><span class="teacher-area-dot" style="background:#3B9AE8;"></span>TF 3 · Wasserentnahme</button>
+        <button type="button" class="teacher-area-btn" data-area="tf4"><span class="teacher-area-dot" style="background:#A473E8;"></span>TF 4 · WEI+</button>
+      </div>
+      <div class="teacher-hits-bar" id="teacher-hits-bar"></div>
     </div>
   </div>
 
@@ -2046,7 +2233,7 @@
           {
             kicker: "Wasserbilanz & Raumprinzip",
             title: "Bilanzdenken in natürlichen Flussgebietseinheiten",
-            text: "Rechtlich wird kein Gewässer isoliert an einem einzelnen Brunnen betrachtet, sondern im Verbund aus Niederschlag, Verdunstung, Versickerung, Abfluss und Nutzung. {{Deshalb verpflichtet die Richtlinie die Mitgliedstaaten, für jede [[Flussgebietseinheit]] eine systematische Bestandsaufnahme der Belastungen und des Wasserhaushalts zu erstellen.}}",
+            text: "Rechtlich wird kein Gewässer isoliert an einem einzelnen Brunnen betrachtet, sondern im Verbund aus Niederschlag, Verdunstung, Versickerung, Abfluss und Nutzung. {{tf1|Deshalb verpflichtet die Richtlinie die Mitgliedstaaten, für jede [[Flussgebietseinheit]] eine systematische Bestandsaufnahme der Belastungen und des Wasserhaushalts zu erstellen.}}",
             points: [
               "Planung orientiert sich an natürlichen Einzugsgebieten statt an politischen Grenzen.",
               "Wiederkehrende Überprüfung und Fortschreibung in europäischen Bewirtschaftungszyklen."
@@ -2055,7 +2242,7 @@
           {
             kicker: "Wasserdargebot & Begriffsrahmen",
             title: "Was rechtlich als „verfügbare Grundwasserressource“ gilt",
-            text: "Nicht jeder versickerte Tropfen darf entnommen werden. {{Die Richtlinie definiert europaweit einheitlich, dass von der langfristigen mittleren Neubildungsrate eines Grundwasserkörpers zunächst der ökologisch notwendige Abfluss für verbundene Fließgewässer abgezogen werden muss.}}",
+            text: "Nicht jeder versickerte Tropfen darf entnommen werden. {{tf2|Die Richtlinie definiert europaweit einheitlich, dass von der langfristigen mittleren Neubildungsrate eines Grundwasserkörpers zunächst der ökologisch notwendige Abfluss für verbundene Fließgewässer abgezogen werden muss.}}",
             points: [
               "Sichert den ökologischen Eigenbedarf von Flüssen, Quellen und Feuchtgebieten vor jeder Nutzung.",
               "Schafft den einheitlichen Begriffsmaßstab, auf dem nationale Grundwasserverordnungen aufbauen."
@@ -2064,7 +2251,7 @@
           {
             kicker: "Berichtspflicht & Wasserstress (WEI+)",
             title: "Regelmäßige Meldung nach Brüssel als Grundlage für Kennzahlen",
-            text: "{{Die Mitgliedstaaten übermitteln Bewirtschaftungspläne sowie Zustands- und Nutzungsdaten ihrer [[Flussgebietseinheit]]en turnusmäßig an die Europäische Kommission.}} Auf solchen europaweiten Datensätzen basieren auch Auswertungskennzahlen wie der [[WEI+]], der den regionalen Wasserstress sichtbar macht, selbst aber keinen gesetzlichen Grenzwert setzt.",
+            text: "{{tf4|Die Mitgliedstaaten übermitteln Bewirtschaftungspläne sowie Zustands- und Nutzungsdaten ihrer [[Flussgebietseinheit]]en turnusmäßig an die Europäische Kommission.}} Auf solchen europaweiten Datensätzen basieren auch Auswertungskennzahlen wie der [[WEI+]], der den regionalen Wasserstress sichtbar macht, selbst aber keinen gesetzlichen Grenzwert setzt.",
             points: [
               "Liefert vergleichbare europäische Informationen über Zustand und Beanspruchung der Ressourcen.",
               "Verbindet nationale Erhebungen und Register mit der europäischen Umweltberichterstattung."
@@ -2090,9 +2277,10 @@
           {
             ref: "Art. 2 Nr. 27 EU-WRRL",
             topic: "Wasserdargebot",
+            tableArea: "tf2",
             tableRef: "TF 2 · Nr. 1",
             title: "Begriffsbestimmung „verfügbare Grundwasserressource“",
-            text: "{{Definiert die verfügbare Grundwasserressource als langfristige mittlere Neubildungsrate abzüglich des ökologisch notwendigen Abflusses für angeschlossene Fließ- und Oberflächengewässer.}}"
+            text: "{{tf2|Definiert die verfügbare Grundwasserressource als langfristige mittlere Neubildungsrate abzüglich des ökologisch notwendigen Abflusses für angeschlossene Fließ- und Oberflächengewässer.}}"
           },
           {
             ref: "Art. 3 EU-WRRL",
@@ -2103,9 +2291,10 @@
           {
             ref: "Art. 5, Anh. II EU-WRRL",
             topic: "Wasserbilanz",
+            tableArea: "tf1",
             tableRef: "TF 1 · Nr. 1",
             title: "Bestandsaufnahme der Flussgebietseinheiten",
-            text: "{{Verpflichtet die Mitgliedstaaten, für jede [[Flussgebietseinheit]] eine systematische Bestandsaufnahme der Merkmale, menschlichen Belastungen und des Wasserhaushalts zu erstellen.}}"
+            text: "{{tf1|Verpflichtet die Mitgliedstaaten, für jede [[Flussgebietseinheit]] eine systematische Bestandsaufnahme der Merkmale, menschlichen Belastungen und des Wasserhaushalts zu erstellen.}}"
           },
           {
             ref: "Art. 8 & Art. 11 EU-WRRL",
@@ -2116,9 +2305,10 @@
           {
             ref: "Art. 15 EU-WRRL",
             topic: "Daten & WEI+",
+            tableArea: "tf4",
             tableRef: "TF 4 · Nr. 1",
             title: "Berichterstattung an die Europäische Kommission",
-            text: "{{Verpflichtet die Mitgliedstaaten, Bewirtschaftungspläne sowie Zustands- und Nutzungsdaten ihrer [[Flussgebietseinheit]]en regelmäßig an die Europäische Kommission zu melden.}}"
+            text: "{{tf4|Verpflichtet die Mitgliedstaaten, Bewirtschaftungspläne sowie Zustands- und Nutzungsdaten ihrer [[Flussgebietseinheit]]en regelmäßig an die Europäische Kommission zu melden.}}"
           }
         ],
         relatedLaws: ["whg", "grwv", "ustatg"]
@@ -2186,7 +2376,7 @@
           {
             kicker: "Wasserbilanz & Flächenschutz",
             title: "Gleichgewicht im Grundwasser und Schutz natürlicher Rückhalteflächen",
-            text: "{{Gewässer sind als Lebensgrundlage nachhaltig zu bewirtschaften – mit dem klaren Ziel, Grundwasserentnahme und Grundwasserneubildung dauerhaft in Balance zu halten.}} Weil versiegelte Böden Regen rasch in Kanäle ableiten und den Bodenspeicher leer lassen, {{schützt und fördert das Gesetz gezielt natürliche [[Rückhaltefläche]]n zur Versickerung.}}",
+            text: "{{tf1|Gewässer sind als Lebensgrundlage nachhaltig zu bewirtschaften – mit dem klaren Ziel, Grundwasserentnahme und Grundwasserneubildung dauerhaft in Balance zu halten.}} Weil versiegelte Böden Regen rasch in Kanäle ableiten und den Bodenspeicher leer lassen, {{tf1|schützt und fördert das Gesetz gezielt natürliche [[Rückhaltefläche]]n zur Versickerung.}}",
             points: [
               "Stärkt die natürliche Grundwasserneubildung in trockenen Jahren und dämpft zugleich Hochwasserspitzen.",
               "Verbindliche bundesweite Bewirtschaftungsprinzipien für den gesamten Wasserhaushalt."
@@ -2195,7 +2385,7 @@
           {
             kicker: "Wasserentnahme & Dürre-Steuerung",
             title: "Erlaubnisvorbehalt, Versagung und Widerruf bei Knappheit",
-            text: "Grundwasser gehört nicht zur freien Verfügung eines Grundstückseigentümers: {{Entnehmen und Zutagefördern unterliegen grundsätzlich dem [[Erlaubnisvorbehalt]]. Drohen schädliche, nicht ausgleichbare Gewässerveränderungen, muss die Behörde zwingend ablehnen. Bereits erteilte Erlaubnisse bleiben widerruflich und lassen sich bei Trockenheit nachträglich durch Auflagen begrenzen.}}",
+            text: "Grundwasser gehört nicht zur freien Verfügung eines Grundstückseigentümers: {{tf3|Entnehmen und Zutagefördern unterliegen grundsätzlich dem [[Erlaubnisvorbehalt]]. Drohen schädliche, nicht ausgleichbare Gewässerveränderungen, muss die Behörde zwingend ablehnen. Bereits erteilte Erlaubnisse bleiben widerruflich und lassen sich bei Trockenheit nachträglich durch Auflagen begrenzen.}}",
             points: [
               "Verhindert unkontrollierten Wettbewerb um denselben Grundwasserleiter bereits vor dem Brunnenbau.",
               "Wichtige Unterscheidung: Eine einfache Erlaubnis ist jederzeit widerruflich; eine Bewilligung bietet stärkeren Bestandsschutz, unterliegt aber strengeren Hürden."
@@ -2204,7 +2394,7 @@
           {
             kicker: "Wasserdargebot & Trinkwasserschutz",
             title: "Ortsnahe Daseinsvorsorge und Ausweisung von Wasserschutzgebieten",
-            text: "{{Die öffentliche Wasserversorgung gilt bundesrechtlich ausdrücklich als Aufgabe der [[Daseinsvorsorge]]. Der Bedarf soll vorrangig aus dem ortsnahen Wasserdargebot gedeckt werden}}, statt aufwendige Fernleitungen zu erzwingen. {{Zum vorsorgenden Schutz bestehender und künftiger Fassungen ermächtigt das Gesetz zur Festsetzung von [[Wasserschutzgebiet]]en per [[Rechtsverordnung]].}}",
+            text: "{{tf2|Die öffentliche Wasserversorgung gilt bundesrechtlich ausdrücklich als Aufgabe der [[Daseinsvorsorge]]. Der Bedarf soll vorrangig aus dem ortsnahen Wasserdargebot gedeckt werden}}, statt aufwendige Fernleitungen zu erzwingen. {{tf2|Zum vorsorgenden Schutz bestehender und künftiger Fassungen ermächtigt das Gesetz zur Festsetzung von [[Wasserschutzgebiet]]en per [[Rechtsverordnung]].}}",
             points: [
               "Verleiht der Trinkwasserversorgung im Nutzungskonflikt ein besonders hohes Gewicht.",
               "Schirmt Einzugsgebiete über abgestufte Schutzzonen langfristig vor Schadstoffen ab."
@@ -2213,7 +2403,7 @@
           {
             kicker: "Wasserbuch & Berichtswege",
             title: "Genehmigte Rechte im Überblick und behördlicher Datenaustausch",
-            text: "{{Um alle rechtlich zugelassenen Nutzungen transparent zu halten, schreibt das Bundesrecht die Führung von Wasserbüchern vor. Zudem ermächtigt es die Behörden, Wasserhaushaltsdaten zu beschaffen und für nationale sowie internationale Berichtspflichten weiterzugeben.}}",
+            text: "{{tf4|Um alle rechtlich zugelassenen Nutzungen transparent zu halten, schreibt das Bundesrecht die Führung von Wasserbüchern vor. Zudem ermächtigt es die Behörden, Wasserhaushaltsdaten zu beschaffen und für nationale sowie internationale Berichtspflichten weiterzugeben.}}",
             points: [
               "Das [[Wasserbuch]] dokumentiert genehmigte Entnahmerechte (die reale Jahresförderung kommt ergänzend aus der Betreiber-Eigenüberwachung).",
               "Trennlinie zu Bayern: Die Grundpflicht zum Wasserbuch steht im WHG, die konkrete digitale Führung vor Ort regelt das BayWG."
@@ -2230,37 +2420,42 @@
           {
             ref: "§ 6 Abs. 1 WHG",
             topic: "Wasserbilanz",
+            tableArea: "tf1",
             tableRef: "TF 1 · Nr. 2 & Nr. 5",
             title: "Grundsätze nachhaltiger Bewirtschaftung & Rückhalt",
-            text: "{{Fordert eine nachhaltige Gewässerbewirtschaftung im Ausgleich mit der natürlichen Leistungsfähigkeit – darunter nach Nr. 6 den Erhalt und Schutz natürlicher [[Rückhaltefläche]]n.}}"
+            text: "{{tf1|Fordert eine nachhaltige Gewässerbewirtschaftung im Ausgleich mit der natürlichen Leistungsfähigkeit – darunter nach Nr. 6 den Erhalt und Schutz natürlicher [[Rückhaltefläche]]n.}}"
           },
           {
             ref: "§§ 8, 9 Abs. 1 Nr. 5 WHG",
             topic: "Wasserentnahme",
+            tableArea: "tf3",
             tableRef: "TF 3 · Nr. 1",
             title: "Erlaubnis- und Bewilligungspflicht bei Grundwasserentnahme",
-            text: "{{Macht das Entnehmen, Zutagefördern, Zutageleiten und Ableiten von Grundwasser grundsätzlich von einer vorherigen behördlichen Erlaubnis oder Bewilligung abhängig.}}"
+            text: "{{tf3|Macht das Entnehmen, Zutagefördern, Zutageleiten und Ableiten von Grundwasser grundsätzlich von einer vorherigen behördlichen Erlaubnis oder Bewilligung abhängig.}}"
           },
           {
             ref: "§ 12 Abs. 1 WHG",
             topic: "Wasserentnahme",
+            tableArea: "tf3",
             tableRef: "TF 3 · Nr. 5",
             title: "Zwingende Versagung bei schädlichen Gewässerveränderungen",
-            text: "{{Versagt eine beantragte Erlaubnis oder Bewilligung zwingend, wenn durch die Nutzung schädliche, nicht durch Auflagen ausgleichbare Gewässerveränderungen zu erwarten sind.}}"
+            text: "{{tf3|Versagt eine beantragte Erlaubnis oder Bewilligung zwingend, wenn durch die Nutzung schädliche, nicht durch Auflagen ausgleichbare Gewässerveränderungen zu erwarten sind.}}"
           },
           {
             ref: "§ 13 Abs. 1 WHG",
             topic: "Wasserentnahme",
+            tableArea: "tf3",
             tableRef: "TF 3 · Nr. 2",
             title: "Inhalts-, Nebenbestimmungen und nachträgliche Auflagen",
-            text: "{{Ermöglicht es der Behörde, Genehmigungen mit Bedingungen zu verknüpfen und Fördermengen auch nachträglich durch Auflagen zu begrenzen.}}"
+            text: "{{tf3|Ermöglicht es der Behörde, Genehmigungen mit Bedingungen zu verknüpfen und Fördermengen auch nachträglich durch Auflagen zu begrenzen.}}"
           },
           {
             ref: "§ 18 Abs. 1 WHG",
             topic: "Wasserentnahme",
+            tableArea: "tf3",
             tableRef: "TF 3 · Nr. 2",
             title: "Widerruflichkeit wasserrechtlicher Erlaubnisse",
-            text: "{{Stellt klar, dass eine wasserrechtliche Erlaubnis grundsätzlich jederzeit widerruflich bleibt}} – im Unterschied zur enger geschützten Bewilligung."
+            text: "{{tf3|Stellt klar, dass eine wasserrechtliche Erlaubnis grundsätzlich jederzeit widerruflich bleibt}} – im Unterschied zur enger geschützten Bewilligung."
           },
           {
             ref: "§ 46 WHG",
@@ -2271,44 +2466,50 @@
           {
             ref: "§ 47 Abs. 1 Nr. 3 WHG",
             topic: "Wasserbilanz",
+            tableArea: "tf1",
             tableRef: "TF 1 · Nr. 2",
             title: "Bewirtschaftungsziel für das Grundwasser (Gleichgewicht)",
-            text: "{{Schreibt als Ziel einer nachhaltigen Grundwasserbewirtschaftung vor, das Gleichgewicht zwischen Grundwasserentnahme und Grundwasserneubildung dauerhaft zu wahren.}}"
+            text: "{{tf1|Schreibt als Ziel einer nachhaltigen Grundwasserbewirtschaftung vor, das Gleichgewicht zwischen Grundwasserentnahme und Grundwasserneubildung dauerhaft zu wahren.}}"
           },
           {
             ref: "§ 50 Abs. 1–2 WHG",
             topic: "Wasserdargebot",
+            tableArea: "tf2",
             tableRef: "TF 2 · Nr. 3",
             title: "Öffentliche Wasserversorgung als Daseinsvorsorge",
-            text: "{{Stuft die öffentliche Wasserversorgung als Aufgabe der [[Daseinsvorsorge]] ein und sieht vor, den Bedarf vorrangig aus dem ortsnahen Wasserdargebot zu decken.}}"
+            text: "{{tf2|Stuft die öffentliche Wasserversorgung als Aufgabe der [[Daseinsvorsorge]] ein und sieht vor, den Bedarf vorrangig aus dem ortsnahen Wasserdargebot zu decken.}}"
           },
           {
             ref: "§ 51 Abs. 1 WHG",
             topic: "Wasserdargebot",
+            tableArea: "tf2",
             tableRef: "TF 2 · Nr. 4",
             title: "Festsetzung von Wasserschutzgebieten",
-            text: "{{Ermächtigt die zuständigen Stellen, im Interesse der bestehenden oder künftigen öffentlichen Wasserversorgung [[Wasserschutzgebiet]]e durch [[Rechtsverordnung]] festzusetzen.}}"
+            text: "{{tf2|Ermächtigt die zuständigen Stellen, im Interesse der bestehenden oder künftigen öffentlichen Wasserversorgung [[Wasserschutzgebiet]]e durch [[Rechtsverordnung]] festzusetzen.}}"
           },
           {
             ref: "§ 77 WHG",
             topic: "Wasserbilanz",
+            tableArea: "tf1",
             tableRef: "TF 1 · Nr. 5",
             title: "Schutz und Wiederherstellung natürlicher Rückhalteflächen",
-            text: "{{Schützt und fördert natürliche [[Rückhaltefläche]]n, damit Niederschlagswasser in der Fläche verweilt und versickert, statt ungenutzt oberflächlich abzufließen.}}"
+            text: "{{tf1|Schützt und fördert natürliche [[Rückhaltefläche]]n, damit Niederschlagswasser in der Fläche verweilt und versickert, statt ungenutzt oberflächlich abzufließen.}}"
           },
           {
             ref: "§ 87 WHG",
             topic: "Daten & WEI+",
+            tableArea: "tf4",
             tableRef: "TF 4 · Nr. 4",
             title: "Führung amtlicher Wasserbücher",
-            text: "{{Schreibt die Führung von Wasserbüchern vor, die alle genehmigten Entnahmerechte, Bewilligungen, alte Rechte und Schutzgebiete als bilanziellen Überblick erfassen.}}"
+            text: "{{tf4|Schreibt die Führung von Wasserbüchern vor, die alle genehmigten Entnahmerechte, Bewilligungen, alte Rechte und Schutzgebiete als bilanziellen Überblick erfassen.}}"
           },
           {
             ref: "§ 88 WHG",
             topic: "Daten & WEI+",
+            tableArea: "tf4",
             tableRef: "TF 4 · Nr. 3",
             title: "Beschaffung und Weitergabe von Wasserhaushaltsdaten",
-            text: "{{Ermächtigt Behörden, relevante Daten zum Wasserhaushalt zu beschaffen und für nationale sowie internationale Berichtspflichten weiterzugeben.}}"
+            text: "{{tf4|Ermächtigt Behörden, relevante Daten zum Wasserhaushalt zu beschaffen und für nationale sowie internationale Berichtspflichten weiterzugeben.}}"
           }
         ],
         relatedLaws: ["eu-wrrl", "grwv", "baywg"]
@@ -2355,7 +2556,7 @@
           {
             kicker: "Wasserdargebot & Mengenbilanz",
             title: "Wann ist der mengenmäßige Zustand „gut“?",
-            text: "Die Verordnung übersetzt den abstrakten Ressourcenbegriff aus dem Europarecht in ein verbindliches Prüfkriterium: {{Ein Grundwasserkörper erreicht nur dann den „guten mengenmäßigen Zustand“, wenn die langfristige mittlere Entnahme das nutzbare [[Grundwasserdargebot]] nicht übersteigt.}}",
+            text: "Die Verordnung übersetzt den abstrakten Ressourcenbegriff aus dem Europarecht in ein verbindliches Prüfkriterium: {{tf2|Ein Grundwasserkörper erreicht nur dann den „guten mengenmäßigen Zustand“, wenn die langfristige mittlere Entnahme das nutzbare [[Grundwasserdargebot]] nicht übersteigt.}}",
             points: [
               "Klare Arbeitsteilung: Die EU-WRRL definiert den Begriff der Ressource – die GrwV regelt die konkrete Zustandseinstufung.",
               "Verhindert eine schleichende Übernutzung unterirdischer Wasserspeicher über mehrere Jahre."
@@ -2364,7 +2565,7 @@
           {
             kicker: "Ökologischer Stoppschalter",
             title: "Verbot schädlicher anthropogener Absenkungen",
-            text: "Selbst wenn rechnerisch noch Förderreserven bestünden, zieht die GrwV strenge ökologische Grenzen: {{Eine [[Anthropogene Absenkung|anthropogene Absenkung]] ist unzulässig, sobald sie verbundene Oberflächengewässer oder grundwasserabhängige Landökosysteme schädigt}} oder Salzwasser bzw. Schadstoffe einzieht.",
+            text: "Selbst wenn rechnerisch noch Förderreserven bestünden, zieht die GrwV strenge ökologische Grenzen: {{tf2|Eine [[Anthropogene Absenkung|anthropogene Absenkung]] ist unzulässig, sobald sie verbundene Oberflächengewässer oder grundwasserabhängige Landökosysteme schädigt}} oder Salzwasser bzw. Schadstoffe einzieht.",
             points: [
               "Schützt sensible Lebensräume wie Auwälder, Quellfluren, Feuchtgebiete und Niedermoore.",
               "Betrachtet Grundwasser nicht isoliert, sondern im ökologischen Verbund mit Flüssen und Seen."
@@ -2373,7 +2574,7 @@
           {
             kicker: "Messstandard vs. Messdienst",
             title: "Repräsentative Messnetze für langfristige Grundwasserstände",
-            text: "Ohne verlässliche Zeitreihen lässt sich kein Zustand seriös einstufen. {{Deshalb schreibt die Verordnung repräsentative Messnetze vor, die Grundwasserstände und ihre langfristigen zeitlichen Schwankungen systematisch erfassen.}}",
+            text: "Ohne verlässliche Zeitreihen lässt sich kein Zustand seriös einstufen. {{tf1|Deshalb schreibt die Verordnung repräsentative Messnetze vor, die Grundwasserstände und ihre langfristigen zeitlichen Schwankungen systematisch erfassen.}}",
             points: [
               "Legt bundeseinheitliche fachliche Anforderungen an Messstellen-Auswahl und Zeitreihen fest.",
               "Abgrenzung zum Landesrecht: Die GrwV definiert den Messstandard – das BayWG überträgt den praktischen gewässerkundlichen Dienst den bayerischen Fachbehörden."
@@ -2405,16 +2606,18 @@
           {
             ref: "§ 4 Abs. 2 Nr. 1 GrwV",
             topic: "Wasserdargebot",
+            tableArea: "tf2",
             tableRef: "TF 2 · Nr. 2",
             title: "Kriterium für den guten mengenmäßigen Zustand",
-            text: "{{Knüpft die Einstufung als guter mengenmäßiger Zustand daran, dass die langfristige mittlere Entnahme das nutzbare [[Grundwasserdargebot]] nicht übersteigt.}}"
+            text: "{{tf2|Knüpft die Einstufung als guter mengenmäßiger Zustand daran, dass die langfristige mittlere Entnahme das nutzbare [[Grundwasserdargebot]] nicht übersteigt.}}"
           },
           {
             ref: "§ 4 Abs. 2 Nr. 2 GrwV",
             topic: "Wasserdargebot",
+            tableArea: "tf2",
             tableRef: "TF 2 · Nr. 5",
             title: "Verbot schädlicher anthropogener Absenkungen",
-            text: "{{Untersagt [[Anthropogene Absenkung|anthropogene Absenkungen]] des Grundwasserspiegels, die angeschlossene Oberflächengewässer oder grundwasserabhängige Landökosysteme schädigen}} oder Salzwasser bzw. Schadstoffe einziehen."
+            text: "{{tf2|Untersagt [[Anthropogene Absenkung|anthropogene Absenkungen]] des Grundwasserspiegels, die angeschlossene Oberflächengewässer oder grundwasserabhängige Landökosysteme schädigen}} oder Salzwasser bzw. Schadstoffe einziehen."
           },
           {
             ref: "§§ 5, 7 GrwV",
@@ -2425,9 +2628,10 @@
           {
             ref: "§ 9 Abs. 1, Anl. 4 GrwV",
             topic: "Wasserbilanz",
+            tableArea: "tf1",
             tableRef: "TF 1 · Nr. 3",
             title: "Repräsentative Messnetze für Grundwasserstände",
-            text: "{{Schreibt repräsentative Messnetze vor, um Grundwasserstände und ihre langfristigen zeitlichen Schwankungen systematisch und vergleichbar zu erfassen.}}"
+            text: "{{tf1|Schreibt repräsentative Messnetze vor, um Grundwasserstände und ihre langfristigen zeitlichen Schwankungen systematisch und vergleichbar zu erfassen.}}"
           },
           {
             ref: "§§ 10, 13 GrwV",
@@ -2501,7 +2705,7 @@
           {
             kicker: "Vollzug & Zuständigkeit",
             title: "Genehmigungsbehörden vor Ort und digitales Wasserbuch",
-            text: "Während das Bundesrecht die Grundpflichten für Genehmigungen und Register vorgibt, organisiert Bayern den praktischen Vollzug: {{Das Gesetz legt die sachliche und örtliche Zuständigkeit der Kreisverwaltungsbehörden (Landratsämter, kreisfreie Städte) fest und regelt die konkrete elektronische Führung des [[Wasserbuch|Wasserbuchs]].}}",
+            text: "Während das Bundesrecht die Grundpflichten für Genehmigungen und Register vorgibt, organisiert Bayern den praktischen Vollzug: {{tf3|Das Gesetz legt die sachliche und örtliche Zuständigkeit der Kreisverwaltungsbehörden (Landratsämter, kreisfreie Städte) fest und regelt die konkrete elektronische Führung des [[Wasserbuch|Wasserbuchs]].}}",
             points: [
               "Klare Ansprechpartner vor Ort für Anträge, Bescheide und Änderungen.",
               "Trennlinie zum Bund: Das WHG schreibt Wasserbücher generell vor – das BayWG gestaltet ihre digitale Führung in Bayern aus."
@@ -2510,7 +2714,7 @@
           {
             kicker: "Landesverfahren & Kontrolle",
             title: "Beschränkte Erlaubnis und technische Gewässeraufsicht",
-            text: "{{Ergänzend zu den bundesrechtlichen Genehmigungsformen stellt Bayern das Instrument der [[Beschränkte Erlaubnis|beschränkten Erlaubnis]] als vereinfachtes, widerrufliches Verfahren bereit. Parallel regelt das Gesetz die laufende technische [[Gewässeraufsicht]] über bestehende Förderanlagen und Entnahmen.}}",
+            text: "{{tf3|Ergänzend zu den bundesrechtlichen Genehmigungsformen stellt Bayern das Instrument der [[Beschränkte Erlaubnis|beschränkten Erlaubnis]] als vereinfachtes, widerrufliches Verfahren bereit. Parallel regelt das Gesetz die laufende technische [[Gewässeraufsicht]] über bestehende Förderanlagen und Entnahmen.}}",
             points: [
               "Praxisnahe Verfahrensform im bayerischen Vollzug mit schneller Reaktionsmöglichkeit.",
               "Überwacht fortlaufend im Betrieb, ob Anlagen sicher arbeiten und Auflagen eingehalten werden."
@@ -2519,7 +2723,7 @@
           {
             kicker: "Wasserbilanz & Hydrologie",
             title: "Gewässerkundliches Messwesen der Landesfachbehörden",
-            text: "Um die reale Wasserlage im Freistaat jederzeit beurteilen zu können, {{überträgt das BayWG den staatlichen Fachbehörden (z. B. Wasserwirtschaftsämter und Landesamt für Umwelt) das gewässerkundliche Messwesen. Sie dokumentieren laufend Niederschläge, Abflüsse und Grundwasserstände.}}",
+            text: "Um die reale Wasserlage im Freistaat jederzeit beurteilen zu können, {{tf1|überträgt das BayWG den staatlichen Fachbehörden (z. B. Wasserwirtschaftsämter und Landesamt für Umwelt) das gewässerkundliche Messwesen. Sie dokumentieren laufend Niederschläge, Abflüsse und Grundwasserstände.}}",
             points: [
               "Liefert kontinuierliche hydrologische Messreihen für Dürre-, Niedrigwasser- und Hochwasserbeobachtung.",
               "Praktisches Gegenstück zur GrwV: Bayern weist die konkrete Messaufgabe den Fachbehörden zu."
@@ -2528,7 +2732,7 @@
           {
             kicker: "Betreiberpflichten & Datenbasis",
             title: "Eigenüberwachung realer Fördermengen (EÜV)",
-            text: "Ein genehmigtes Recht im Wasserbuch zeigt nur die zulässige Obergrenze – nicht die tatsächlich geförderte Wassermenge. {{Deshalb verpflichtet das Landesrecht (konkretisiert durch die bayerische Eigenüberwachungsverordnung – EÜV) Betreiber von Wassergewinnungsanlagen zur [[Eigenüberwachung]] sowie zur Meldung ihrer realen Fördermengen.}}",
+            text: "Ein genehmigtes Recht im Wasserbuch zeigt nur die zulässige Obergrenze – nicht die tatsächlich geförderte Wassermenge. {{tf4|Deshalb verpflichtet das Landesrecht (konkretisiert durch die bayerische Eigenüberwachungsverordnung – EÜV) Betreiber von Wassergewinnungsanlagen zur [[Eigenüberwachung]] sowie zur Meldung ihrer realen Fördermengen.}}",
             points: [
               "Schließt die Lücke zwischen Papier-Recht und realem Betrieb am Brunnen.",
               "Wichtige Praxisquelle für wasserwirtschaftliche Bilanzen und Indikatoren wie den [[WEI+]]."
@@ -2545,37 +2749,42 @@
           {
             ref: "Art. 15 BayWG",
             topic: "Wasserentnahme",
+            tableArea: "tf3",
             tableRef: "TF 3 · Nr. 4",
             title: "Beschränkte Erlaubnis",
-            text: "{{Regelt die [[Beschränkte Erlaubnis|beschränkte Erlaubnis]] als landesspezifisches, widerrufliches und vereinfachtes Genehmigungsverfahren in Bayern.}}"
+            text: "{{tf3|Regelt die [[Beschränkte Erlaubnis|beschränkte Erlaubnis]] als landesspezifisches, widerrufliches und vereinfachtes Genehmigungsverfahren in Bayern.}}"
           },
           {
             ref: "Art. 53 BayWG (zu § 87 WHG)",
             topic: "Wasserentnahme",
+            tableArea: "tf3",
             tableRef: "TF 3 · Nr. 3",
             title: "Konkrete digitale Führung des bayerischen Wasserbuchs",
-            text: "{{Konkretisiert die bayernweite Einrichtung und elektronische Führung des [[Wasserbuch|Wasserbuchs]] für Wasserrechte, Anlagen und Planbeilagen.}}"
+            text: "{{tf3|Konkretisiert die bayernweite Einrichtung und elektronische Führung des [[Wasserbuch|Wasserbuchs]] für Wasserrechte, Anlagen und Planbeilagen.}}"
           },
           {
             ref: "Art. 58 Abs. 1 BayWG",
             topic: "Wasserentnahme",
+            tableArea: "tf3",
             tableRef: "TF 3 · Nr. 4",
             title: "Technische Gewässeraufsicht über bestehende Anlagen",
-            text: "{{Regelt die laufende staatliche und technische [[Gewässeraufsicht]] über bestehende Förderanlagen}}, Einleitungen und die Einhaltung wasserrechtlicher Vorgaben."
+            text: "{{tf3|Regelt die laufende staatliche und technische [[Gewässeraufsicht]] über bestehende Förderanlagen}}, Einleitungen und die Einhaltung wasserrechtlicher Vorgaben."
           },
           {
             ref: "Art. 58 Abs. 2 BayWG",
             topic: "Wasserbilanz",
+            tableArea: "tf1",
             tableRef: "TF 1 · Nr. 4",
             title: "Gewässerkundliches Messwesen der Landesfachbehörden",
-            text: "{{Überträgt den bayerischen Fachbehörden das gewässerkundliche Messwesen, um Niederschläge, Abflüsse und Grundwasserstände systematisch zu dokumentieren.}}"
+            text: "{{tf1|Überträgt den bayerischen Fachbehörden das gewässerkundliche Messwesen, um Niederschläge, Abflüsse und Grundwasserstände systematisch zu dokumentieren.}}"
           },
           {
             ref: "Art. 60 BayWG / EÜV",
             topic: "Daten & WEI+",
+            tableArea: "tf4",
             tableRef: "TF 4 · Nr. 5",
             title: "Eigenüberwachung und Meldung realer Fördermengen",
-            text: "{{Verpflichtet Betreiber von Wassergewinnungsanlagen über landesrechtliche Vorgaben (insbesondere die bayerische Eigenüberwachungsverordnung) zur [[Eigenüberwachung]] sowie Meldung realer Fördermengen.}}"
+            text: "{{tf4|Verpflichtet Betreiber von Wassergewinnungsanlagen über landesrechtliche Vorgaben (insbesondere die bayerische Eigenüberwachungsverordnung) zur [[Eigenüberwachung]] sowie Meldung realer Fördermengen.}}"
           },
           {
             ref: "Art. 61 BayWG",
@@ -2586,9 +2795,10 @@
           {
             ref: "Art. 63 BayWG",
             topic: "Wasserentnahme",
+            tableArea: "tf3",
             tableRef: "TF 3 · Nr. 3",
             title: "Sachliche und örtliche Behördenzuständigkeit",
-            text: "{{Legt die sachlich und örtlich zuständigen bayerischen Behörden – im Regelfall die Kreisverwaltungsbehörden – für Entnahmegenehmigungen und den Vollzug fest.}}"
+            text: "{{tf3|Legt die sachlich und örtlich zuständigen bayerischen Behörden – im Regelfall die Kreisverwaltungsbehörden – für Entnahmegenehmigungen und den Vollzug fest.}}"
           }
         ],
         relatedLaws: ["whg", "grwv", "ustatg"]
@@ -2661,7 +2871,7 @@
           {
             kicker: "Öffentliche & nichtöffentliche Mengen",
             title: "Bundesweite amtliche Erfassung der Wassergewinnung",
-            text: "{{Das Gesetz ordnet turnusmäßige bundesweite Erhebungen bei Wasserversorgern und Eigengewinnern an. Erfasst wird, wie viel Grund-, Quell- und Oberflächenwasser sowohl in der öffentlichen Wasserversorgung als auch in der nichtöffentlichen Versorgung (z. B. Industrie, Gewerbe, Landwirtschaft) gewonnen wird.}}",
+            text: "{{tf4|Das Gesetz ordnet turnusmäßige bundesweite Erhebungen bei Wasserversorgern und Eigengewinnern an. Erfasst wird, wie viel Grund-, Quell- und Oberflächenwasser sowohl in der öffentlichen Wasserversorgung als auch in der nichtöffentlichen Versorgung (z. B. Industrie, Gewerbe, Landwirtschaft) gewonnen wird.}}",
             points: [
               "Unterscheidet sauber zwischen öffentlicher Trinkwasserversorgung und betrieblicher Eigengewinnung.",
               "Gesetzliche Auskunftspflicht sorgt für belastbare, bundesweit vergleichbare Datensätze."
@@ -2695,16 +2905,18 @@
           {
             ref: "§ 7 UStatG",
             topic: "Daten & WEI+",
+            tableArea: "tf4",
             tableRef: "TF 4 · Nr. 2",
             title: "Erhebung der öffentlichen Wasserversorgung",
-            text: "{{Ordnet bundesweite amtliche Erhebungen im Dreijahresrhythmus über gewonnene, bezogene und abgegebene Wassermengen in der öffentlichen Wasserversorgung an.}}"
+            text: "{{tf4|Ordnet bundesweite amtliche Erhebungen im Dreijahresrhythmus über gewonnene, bezogene und abgegebene Wassermengen in der öffentlichen Wasserversorgung an.}}"
           },
           {
             ref: "§ 8 UStatG",
             topic: "Daten & WEI+",
+            tableArea: "tf4",
             tableRef: "TF 4 · Nr. 2",
             title: "Erhebung der nichtöffentlichen Wasserversorgung",
-            text: "{{Erfasst bundesweit die gewonnenen und genutzten Wassermengen nichtöffentlicher Betriebe (z. B. Industrie, Gewerbe, Landwirtschaft)}} ab den gesetzlichen Schwellenwerten."
+            text: "{{tf4|Erfasst bundesweit die gewonnenen und genutzten Wassermengen nichtöffentlicher Betriebe (z. B. Industrie, Gewerbe, Landwirtschaft)}} ab den gesetzlichen Schwellenwerten."
           },
           {
             ref: "§ 14 UStatG",
@@ -2895,10 +3107,19 @@
       activeLawId: null,
       registerLawFilter: "all",
       registerQuery: "",
-      teacherMode: false
+      teacherMode: false,
+      teacherArea: "all"     // "all" | "tf1" | "tf2" | "tf3" | "tf4"
     };
 
     const TEACHER_PIN = "86";
+
+    const TEACHER_AREAS = {
+      all: { label: "Alle Bereiche (TF 1–4)", shortTag: "TF 1–4" },
+      tf1: { label: "TF 1 · Wasserbilanz", shortTag: "TF 1" },
+      tf2: { label: "TF 2 · Wasserdargebot", shortTag: "TF 2" },
+      tf3: { label: "TF 3 · Wasserentnahme", shortTag: "TF 3" },
+      tf4: { label: "TF 4 · Wassernutzungsindex (WEI+)", shortTag: "TF 4" }
+    };
 
     const appRoot = document.getElementById("app-root");
     const navButtons = Array.from(document.querySelectorAll(".nav-btn"));
@@ -2908,6 +3129,9 @@
     const teacherLockIcon = document.getElementById("teacher-lock-icon");
     const teacherBanner = document.getElementById("teacher-banner");
     const teacherBannerExit = document.getElementById("teacher-banner-exit");
+    const teacherStatusDesc = document.getElementById("teacher-status-desc");
+    const teacherAreaBar = document.getElementById("teacher-area-bar");
+    const teacherHitsBar = document.getElementById("teacher-hits-bar");
     const teacherModalBackdrop = document.getElementById("teacher-modal-backdrop");
     const teacherPinForm = document.getElementById("teacher-pin-form");
     const teacherPinInput = document.getElementById("teacher-pin-input");
@@ -2924,14 +3148,23 @@
 
     function stripMarkup(raw) {
       return String(raw)
-        .replace(/\{\{|\}\}/g, "")
+        .replace(/\{\{(?:tf[1-4]\|)?([\s\S]*?)\}\}/g, "$1")
         .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, k, l) => (l || k).trim());
+    }
+
+    function isProvisionHit(p) {
+      if (!state.teacherMode || !p || !p.tableArea) return false;
+      return state.teacherArea === "all" || state.teacherArea === p.tableArea;
+    }
+
+    function getLawActiveHits(law) {
+      return law.provisions.filter((p) => isProvisionHit(p));
     }
 
     /**
      * Wandelt [[Begriff]] oder [[Glossar-Key|Anzeigetext]] in interaktive
      * Tap-to-Explain-Buttons um, typografiert Paragrafen mit geschütztem Leerzeichen
-     * und hebt im aktiven Lehrkraft-Modus {{...}}-Passagen leicht gelb hervor.
+     * und hebt im aktiven Lehrkraft-Modus {{tfX|...}}-Passagen je nach gewähltem Bereich hervor.
      */
     function formatRichText(raw) {
       const safe = escapeHtml(raw)
@@ -2946,8 +3179,11 @@
         return `<span class="glossary-term" role="button" tabindex="0" data-term="${escapeHtml(cleanKey)}">${display}</span>`;
       });
 
-      return withTerms.replace(/\{\{([\s\S]*?)\}\}/g, (_, inner) => {
-        return state.teacherMode ? `<mark class="teacher-hl">${inner}</mark>` : inner;
+      return withTerms.replace(/\{\{(tf[1-4])\|([\s\S]*?)\}\}/g, (_, area, inner) => {
+        if (!state.teacherMode) return inner;
+        if (state.teacherArea !== "all" && state.teacherArea !== area) return inner;
+        const tag = TEACHER_AREAS[area] ? TEACHER_AREAS[area].shortTag : area.toUpperCase();
+        return `<mark class="teacher-hl is-${area}"><span class="teacher-inline-tag">${tag}</span>${inner}</mark>`;
       });
     }
 
@@ -3204,9 +3440,23 @@
         </button>
       `).join("");
 
-      const cardsHtml = LAWS.map((law) => `
+      const cardsHtml = LAWS.map((law) => {
+        const activeHits = state.teacherMode ? getLawActiveHits(law) : [];
+        const uniqueAreas = [...new Set(activeHits.map((h) => h.tableArea))];
+        const hitClass = activeHits.length
+          ? (uniqueAreas.length === 1 ? `is-teacher-hit is-${uniqueAreas[0]}` : "is-teacher-hit is-multi")
+          : "";
+        const teacherBadgesHtml = activeHits.length
+          ? `<div class="teacher-card-badges">${uniqueAreas.map((area) => {
+              const count = activeHits.filter((h) => h.tableArea === area).length;
+              const tag = TEACHER_AREAS[area] ? TEACHER_AREAS[area].shortTag : area.toUpperCase();
+              return `<span class="teacher-tf-badge is-${area}">${tag} · ${count} ${count === 1 ? "Norm" : "Normen"}</span>`;
+            }).join("")}</div>`
+          : "";
+
+        return `
         <article
-          class="law-rect-card ${law.featured ? "is-featured" : ""}"
+          class="law-rect-card ${law.featured ? "is-featured" : ""} ${hitClass}"
           style="--card-accent:${law.accent}; --card-accent-soft:${law.accentSoft};"
           role="button"
           tabindex="0"
@@ -3224,6 +3474,7 @@
             <div class="tag-row">
               ${law.tags.map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("")}
             </div>
+            ${teacherBadgesHtml}
           </div>
           <div class="law-card-footer">
             <span class="open-profile-cta">
@@ -3241,7 +3492,8 @@
             </a>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
 
       appRoot.innerHTML = `
         <section class="view-panel">
@@ -3316,13 +3568,13 @@
       `).join("");
 
       const provisionsHtml = law.provisions.map((p) => {
-        const isHit = Boolean(state.teacherMode && p.tableRef);
+        const isHit = isProvisionHit(p);
         return `
-        <article class="provision-card ${isHit ? "is-teacher-hit" : ""}" style="--card-accent:${law.accent}; --card-accent-soft:${law.accentSoft};">
+        <article class="provision-card ${isHit ? `is-teacher-hit is-${p.tableArea}` : ""}" style="--card-accent:${law.accent}; --card-accent-soft:${law.accentSoft};">
           <div class="provision-top">
             <span class="para-pill">${formatRichText(p.ref)}</span>
             ${isHit
-              ? `<span class="teacher-tf-badge">AB · ${escapeHtml(p.tableRef)}</span>`
+              ? `<span class="teacher-tf-badge is-${p.tableArea}">AB · ${escapeHtml(p.tableRef)}</span>`
               : `<span class="provision-topic-tag">${escapeHtml(p.topic)}</span>`
             }
           </div>
@@ -3408,14 +3660,14 @@
         `;
       }
       return filtered.map((item) => {
-        const isHit = Boolean(state.teacherMode && item.tableRef);
+        const isHit = isProvisionHit(item);
         return `
-          <article class="register-item ${isHit ? "is-teacher-hit" : ""}" style="--card-accent:${item.accent}; --card-accent-soft:${item.accentSoft};">
+          <article class="register-item ${isHit ? `is-teacher-hit is-${item.tableArea}` : ""}" style="--card-accent:${item.accent}; --card-accent-soft:${item.accentSoft};">
             <div>
               <div class="register-item-head" style="margin-bottom:8px;">
                 <span class="para-pill">${formatRichText(item.ref)}</span>
                 <div style="display:flex; align-items:center; gap:8px;">
-                  ${isHit ? `<span class="teacher-tf-badge">AB · ${escapeHtml(item.tableRef)}</span>` : ""}
+                  ${isHit ? `<span class="teacher-tf-badge is-${item.tableArea}">AB · ${escapeHtml(item.tableRef)}</span>` : ""}
                   <span class="register-law-tag">${escapeHtml(item.lawAcronym)}</span>
                 </div>
               </div>
@@ -3632,7 +3884,48 @@
         ? '<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.6-1.7"></path>'
         : '<rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>';
       teacherBanner.classList.toggle("is-visible", active);
+
+      const areaMeta = TEACHER_AREAS[state.teacherArea] || TEACHER_AREAS.all;
+      teacherStatusDesc.textContent = state.teacherArea === "all"
+        ? "· Alle vier Themenfelder (TF 1–4) sind farbig in den Texten markiert."
+        : `· Nur Lösungen für ${areaMeta.label} sind in den Texten markiert.`;
+
+      teacherAreaBar.querySelectorAll(".teacher-area-btn").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.area === state.teacherArea);
+      });
+
+      if (!active) {
+        teacherHitsBar.innerHTML = "";
+        return;
+      }
+
+      const lawSummary = LAWS
+        .map((law) => ({ law, hits: getLawActiveHits(law) }))
+        .filter((entry) => entry.hits.length > 0);
+
+      teacherHitsBar.innerHTML = `
+        <span>Markierte Textstellen für <strong>${escapeHtml(areaMeta.label)}</strong> in:</span>
+        ${lawSummary.map(({ law, hits }) => `
+          <button type="button" class="teacher-jump-chip" data-teacher-jump-law="${law.id}">
+            ${escapeHtml(law.acronym)} (${hits.length}) &rarr;
+          </button>
+        `).join("")}
+      `;
     }
+
+    teacherAreaBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".teacher-area-btn");
+      if (!btn) return;
+      state.teacherArea = btn.dataset.area;
+      syncTeacherUI();
+      render();
+    });
+
+    teacherHitsBar.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-teacher-jump-law]");
+      if (!chip) return;
+      navigate({ view: "law-detail", activeLawId: chip.dataset.teacherJumpLaw });
+    });
 
     function openTeacherModal() {
       closePopover();
