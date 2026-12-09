@@ -1,0 +1,3826 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sichere Untertagedeponien – Video &amp; Mind-Map-Sortierspiel</title>
+  <style>
+    :root {
+      /* Matte, moderne Apple-iOS-Systemfarben (WCAG AA/AAA) */
+      --ios-bg-grouped: #F4F5F7;
+      --ios-card-bg: #FFFFFF;
+      --ios-glass-bg: rgba(255, 255, 255, 0.88);
+      --ios-text-primary: #1F242B;
+      --ios-text-secondary: #545B66;
+      --ios-text-tertiary: #6E7580;
+
+      --ios-blue: #3B6E9C;
+      --ios-blue-hover: #315D85;
+      --ios-blue-text: #2B547A;
+      --ios-blue-tint: rgba(59, 110, 156, 0.11);
+
+      --ios-green: #3B8263;
+      --ios-green-hover: #306D52;
+      --ios-green-text: #275B43;
+      --ios-green-tint: rgba(59, 130, 99, 0.12);
+
+      --ios-ochre: #C67D3B;
+      --ios-ochre-text: #8A501D;
+      --ios-ochre-tint: rgba(198, 125, 59, 0.13);
+
+      --ios-plum: #7C6299;
+      --ios-plum-text: #5B4476;
+      --ios-plum-tint: rgba(124, 98, 153, 0.12);
+
+      --ios-red: #B8504B;
+      --ios-red-text: #943B37;
+      --ios-red-bg: #F8ECEB;
+
+      --ios-separator: rgba(31, 36, 43, 0.10);
+      --ios-separator-strong: rgba(31, 36, 43, 0.16);
+
+      /* Mattes Selbsteinschaetzungs-Farbschema (WCAG >= 7:1) */
+      --conf-sure-bg: #EAF3EE;
+      --conf-sure-border: #4F8F71;
+      --conf-sure-text: #275B43;
+
+      --conf-unsure-bg: #F9F4E2;
+      --conf-unsure-border: #C4A24E;
+      --conf-unsure-text: #66511A;
+
+      --conf-clueless-bg: #F7ECE4;
+      --conf-clueless-border: #C67B4E;
+      --conf-clueless-text: #7D421F;
+
+      --slot-locked-bg: #E1EFE7;
+      --slot-locked-border: #3B8263;
+
+      /* Radien, Schatten & Typografie */
+      --ios-radius-xl: 22px;
+      --ios-radius-lg: 16px;
+      --ios-radius-md: 12px;
+      --ios-radius-sm: 8px;
+      --ios-radius-pill: 9999px;
+      --ios-shadow-card: 0 4px 24px rgba(31, 36, 43, 0.045), 0 1px 2px rgba(31, 36, 43, 0.03);
+      --ios-shadow-stack: 0 12px 32px rgba(31, 36, 43, 0.09), 0 2px 6px rgba(31, 36, 43, 0.04);
+      --ios-shadow-float: 0 16px 38px rgba(59, 110, 156, 0.20);
+      --ios-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+
+      /* Einheitliche Zielfeldhoehe (per JS normalisiert) */
+      --slot-h: 76px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scrollbar-gutter: stable;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--ios-font);
+      background: var(--ios-bg-grouped);
+      color: var(--ios-text-primary);
+      line-height: 1.5;
+      min-height: 100dvh;
+      overscroll-behavior: contain;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .num, .counter-pill, .timer-digits {
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--ios-blue);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ======================== FX CANVAS ======================== */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    /* ======================== HEADER ======================== */
+    .ios-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--ios-glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--ios-separator);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--ios-blue), #2E587D);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(59, 110, 156, 0.22);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ios-blue-text);
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ios-text-primary);
+      line-height: 1.25;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: inline-flex;
+      background: rgba(31, 36, 43, 0.07);
+      padding: 3px;
+      border-radius: var(--ios-radius-pill);
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--ios-text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--ios-radius-pill);
+      min-height: 32px;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .segmented button.is-active {
+      background: var(--ios-card-bg);
+      color: var(--ios-text-primary);
+      box-shadow: 0 1px 4px rgba(31, 36, 43, 0.10);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--ios-separator-strong);
+      background: var(--ios-card-bg);
+      color: var(--ios-text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      min-height: 36px;
+      border-radius: var(--ios-radius-pill);
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .pill-btn:hover:not(:disabled) {
+      background: #F8F9FB;
+      border-color: rgba(31, 36, 43, 0.24);
+    }
+
+    .pill-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .pill-btn.is-active {
+      background: var(--ios-blue-tint);
+      border-color: var(--ios-blue);
+      color: var(--ios-blue-text);
+    }
+
+    .pill-btn.teacher-active {
+      background: var(--ios-green-tint);
+      border-color: var(--ios-green);
+      color: var(--ios-green-text);
+    }
+
+    /* Stepper / Roter Faden */
+    .step-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--ios-separator);
+    }
+
+    .step-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ios-text-tertiary);
+      margin-right: 4px;
+    }
+
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--ios-separator-strong);
+      background: var(--ios-card-bg);
+      color: var(--ios-text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      min-height: 34px;
+      border-radius: var(--ios-radius-pill);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .step-chip .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(31, 36, 43, 0.08);
+      color: var(--ios-text-secondary);
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .step-chip.is-current {
+      background: var(--ios-blue);
+      border-color: var(--ios-blue);
+      color: #FFFFFF;
+    }
+
+    .step-chip.is-current .step-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .step-chip.is-done {
+      background: var(--ios-green-tint);
+      border-color: rgba(59, 130, 99, 0.42);
+      color: var(--ios-green-text);
+    }
+
+    .step-chip.is-done .step-num {
+      background: var(--ios-green);
+      color: #FFFFFF;
+    }
+
+    .step-chip:disabled {
+      opacity: 0.56;
+      cursor: not-allowed;
+    }
+
+    .step-arrow {
+      color: var(--ios-text-tertiary);
+      font-size: 14px;
+      user-select: none;
+    }
+
+    /* ======================== MAIN CONTAINER ======================== */
+    .app-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 20px 44px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.is-visible {
+      display: block;
+      animation: viewFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======================== GLOSSARY TERMS ======================== */
+    .glossary-term {
+      display: inline;
+      background: rgba(59, 110, 156, 0.11);
+      color: var(--ios-blue-text);
+      border-bottom: 1.5px dotted rgba(59, 110, 156, 0.55);
+      border-radius: 5px;
+      padding: 0 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .glossary-term:hover {
+      background: rgba(59, 110, 156, 0.20);
+    }
+
+    .conf-sure .glossary-term,
+    .conf-unsure .glossary-term,
+    .conf-clueless .glossary-term,
+    .is-locked .glossary-term {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ios-blue-text);
+      border-bottom-color: rgba(43, 84, 122, 0.55);
+    }
+
+    /* ======================== STEP 1: VIDEO STAGE ======================== */
+    .video-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .ios-card {
+      background: var(--ios-card-bg);
+      border-radius: var(--ios-radius-xl);
+      border: 1px solid var(--ios-separator);
+      box-shadow: var(--ios-shadow-card);
+      padding: 22px;
+    }
+
+    .stage-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ios-blue-text);
+      background: var(--ios-blue-tint);
+      padding: 4px 11px;
+      border-radius: var(--ios-radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .stage-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+    }
+
+    .stage-lead {
+      margin: 0 0 18px;
+      color: var(--ios-text-secondary);
+      font-size: 15px;
+    }
+
+    /* 16:9 Responsive Video Frame */
+    .video-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--ios-radius-lg);
+      overflow: hidden;
+      background: #1C232B;
+      border: 1px solid var(--ios-separator-strong);
+      box-shadow: 0 10px 28px rgba(31, 36, 43, 0.12);
+    }
+
+    .video-shell iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-gate-cover {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #F4F5F7;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(59, 110, 156, 0.35), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(59, 130, 99, 0.25), transparent 55%),
+        linear-gradient(155deg, #212A34 0%, #171D24 100%);
+    }
+
+    .video-play-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      background: rgba(59, 110, 156, 0.92);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+    }
+
+    .video-gate-cover:hover .video-play-circle {
+      transform: scale(1.06);
+      background: #477DAE;
+    }
+
+    .video-cover-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .video-cover-note {
+      margin: 0 0 18px;
+      max-width: 480px;
+      font-size: 13.5px;
+      color: rgba(244, 245, 247, 0.82);
+      line-height: 1.45;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      background: var(--ios-blue);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 650;
+      padding: 12px 22px;
+      min-height: 46px;
+      border-radius: var(--ios-radius-pill);
+      box-shadow: 0 6px 18px rgba(59, 110, 156, 0.22);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--ios-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-success {
+      background: var(--ios-green);
+      box-shadow: 0 6px 18px rgba(59, 130, 99, 0.22);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--ios-green-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--ios-separator-strong);
+      background: var(--ios-card-bg);
+      color: var(--ios-text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: var(--ios-radius-pill);
+      transition: background 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #F6F7F9;
+      border-color: rgba(31, 36, 43, 0.26);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .video-meta-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ios-text-secondary);
+    }
+
+    .video-fallback-link {
+      color: var(--ios-blue-text);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(59, 110, 156, 0.35);
+    }
+
+    .video-fallback-link:hover {
+      border-bottom-color: var(--ios-blue-text);
+    }
+
+    /* Right column on Step 1: Watch focus & unlock box */
+    .focus-card-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ios-text-primary);
+    }
+
+    .watch-points {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .watch-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-bg-grouped);
+      font-size: 14px;
+      color: var(--ios-text-primary);
+    }
+
+    .watch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .watch-dot.geo { background: var(--ios-blue); }
+    .watch-dot.exp { background: var(--ios-ochre); }
+    .watch-dot.pol { background: var(--ios-green); }
+
+    .unlock-panel {
+      border-top: 1px solid var(--ios-separator);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ios-text-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--ios-radius-pill);
+      background: rgba(31, 36, 43, 0.09);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--ios-radius-pill);
+      background: linear-gradient(90deg, var(--ios-blue), var(--ios-green));
+      transition: width 0.35s ease;
+    }
+
+    .confirm-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: var(--ios-radius-md);
+      border: 1px solid var(--ios-separator-strong);
+      background: #FAFBFD;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ios-text-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .confirm-check.is-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .confirm-check input {
+      width: 19px;
+      height: 19px;
+      margin-top: 1px;
+      accent-color: var(--ios-green);
+      flex-shrink: 0;
+    }
+
+    .unlock-hint {
+      font-size: 12.5px;
+      color: var(--ios-text-tertiary);
+      margin: 0;
+    }
+
+    /* ======================== STEP 2: SORTIERSPIEL ======================== */
+    .game-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .game-heading {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .game-sub {
+      margin: 3px 0 0;
+      font-size: 14px;
+      color: var(--ios-text-secondary);
+    }
+
+    .game-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Main Game Layout: Mind-Map Stage + Deck Dock */
+    .game-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Central Mind-Map Board */
+    .mindmap-board {
+      position: relative;
+      background: var(--ios-card-bg);
+      border-radius: var(--ios-radius-xl);
+      border: 1px solid var(--ios-separator);
+      box-shadow: var(--ios-shadow-card);
+      padding: 22px;
+      overflow: hidden;
+    }
+
+    .board-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .board-badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ios-text-secondary);
+      background: var(--ios-bg-grouped);
+      padding: 5px 11px;
+      border-radius: var(--ios-radius-pill);
+    }
+
+    /* SVG Mind-Map Connector Layer (behind nodes) */
+    .mindmap-canvas-wrap {
+      position: relative;
+    }
+
+    .mindmap-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .mindmap-svg-layer .connector-path {
+      fill: none;
+      stroke: rgba(198, 125, 59, 0.55);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    .mindmap-svg-layer .connector-pulse {
+      fill: none;
+      stroke: var(--ios-blue);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      opacity: 0;
+    }
+
+    .mindmap-svg-layer .connector-pulse.is-firing {
+      animation: energyPulse 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes energyPulse {
+      0%   { stroke-dashoffset: var(--path-len, 300); opacity: 0.95; }
+      75%  { opacity: 0.9; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    /* Mind-Map Hub (Center Template Node) */
+    .mindmap-hub-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .mindmap-hub {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      padding: 18px 24px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 25%, #FFFFFF, #F5F2EB 75%, #ECE6DA 100%);
+      border: 2px solid rgba(198, 125, 59, 0.38);
+      box-shadow: 0 8px 24px rgba(31, 36, 43, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .mindmap-hub.hub-pulse {
+      animation: hubAnchorPulse 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes hubAnchorPulse {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.035); box-shadow: 0 0 0 6px rgba(59, 110, 156, 0.14), 0 10px 26px rgba(31, 36, 43, 0.08); }
+      100% { transform: scale(1); }
+    }
+
+    .mindmap-hub-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ios-ochre-text);
+      margin-bottom: 4px;
+    }
+
+    .mindmap-hub-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--ios-text-primary);
+    }
+
+    /* 3 Mind-Map Branches */
+    .branches-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .branch-col {
+      background: #F9FAFB;
+      border-radius: var(--ios-radius-lg);
+      border: 1px solid var(--ios-separator);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .branch-col[data-branch="geo"] { border-top: 4px solid var(--ios-blue); }
+    .branch-col[data-branch="experts"] { border-top: 4px solid var(--ios-ochre); }
+    .branch-col[data-branch="policy"] { border-top: 4px solid var(--ios-green); }
+
+    .branch-head {
+      background: var(--ios-card-bg);
+      border: 1.5px solid var(--ios-separator-strong);
+      border-radius: var(--ios-radius-md);
+      padding: 11px 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(31, 36, 43, 0.035);
+    }
+
+    .branch-col[data-branch="geo"] .branch-head { border-color: rgba(59, 110, 156, 0.35); }
+    .branch-col[data-branch="experts"] .branch-head { border-color: rgba(198, 125, 59, 0.40); }
+    .branch-col[data-branch="policy"] .branch-head { border-color: rgba(59, 130, 99, 0.35); }
+
+    .branch-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.28;
+      color: var(--ios-text-primary);
+    }
+
+    .branch-count {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 650;
+      padding: 2px 9px;
+      border-radius: var(--ios-radius-pill);
+      color: var(--ios-text-secondary);
+      background: var(--ios-bg-grouped);
+    }
+
+    .slots-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ======================== DROP SLOTS (EXAKT GLEICH GROSS) ======================== */
+    .drop-slot {
+      position: relative;
+      width: 100%;
+      height: var(--slot-h);
+      min-height: var(--slot-h);
+      border-radius: var(--ios-radius-md);
+      border: 2px dashed rgba(31, 36, 43, 0.18);
+      background: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      text-align: center;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease,
+                  background 0.22s ease;
+      will-change: transform;
+    }
+
+    .drop-slot.is-empty {
+      cursor: pointer;
+    }
+
+    .drop-slot.is-empty:hover {
+      border-color: var(--ios-blue);
+      background: rgba(59, 110, 156, 0.05);
+    }
+
+    .slot-placeholder {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ios-text-tertiary);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drop-slot.is-filled {
+      border-style: solid;
+      border-color: rgba(59, 110, 156, 0.35);
+      background: var(--ios-card-bg);
+      box-shadow: 0 3px 10px rgba(31, 36, 43, 0.05);
+      cursor: grab;
+    }
+
+    .drop-slot.is-filled:active {
+      cursor: grabbing;
+    }
+
+    .drop-slot.is-magnet {
+      transform: scale(1.035);
+      border-style: solid;
+      border-color: var(--ios-blue);
+      background: rgba(59, 110, 156, 0.08);
+      box-shadow: 0 0 0 4px var(--ios-blue-tint), 0 10px 24px rgba(59, 110, 156, 0.16);
+      z-index: 4;
+    }
+
+    .drop-slot.just-landed {
+      animation: slotSpringLand 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drop-slot.just-landed::after {
+      content: "";
+      position: absolute;
+      inset: -20% -60%;
+      background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.80) 50%, transparent 65%);
+      transform: translateX(-120%) skewX(-18deg);
+      animation: specularSheen 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes slotSpringLand {
+      0%   { transform: scale(1.08); }
+      38%  { transform: scale(0.95); }
+      72%  { transform: scale(1.022); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes specularSheen {
+      0%   { transform: translateX(-115%) skewX(-18deg); opacity: 0.95; }
+      100% { transform: translateX(135%) skewX(-18deg); opacity: 0; }
+    }
+
+    .slot-card-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .slot-card-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ios-text-primary);
+    }
+
+    .conf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 2px 8px;
+      border-radius: var(--ios-radius-pill);
+      line-height: 1.2;
+    }
+
+    /* Confidence & Locked Styles */
+    .conf-sure {
+      background: var(--conf-sure-bg) !important;
+      border-color: var(--conf-sure-border) !important;
+    }
+    .conf-sure .conf-badge {
+      background: rgba(59, 130, 99, 0.16);
+      color: var(--conf-sure-text);
+    }
+
+    .conf-unsure {
+      background: var(--conf-unsure-bg) !important;
+      border-color: var(--conf-unsure-border) !important;
+    }
+    .conf-unsure .conf-badge {
+      background: rgba(196, 162, 78, 0.22);
+      color: var(--conf-unsure-text);
+    }
+
+    .conf-clueless {
+      background: var(--conf-clueless-bg) !important;
+      border-color: var(--conf-clueless-border) !important;
+    }
+    .conf-clueless .conf-badge {
+      background: rgba(198, 123, 78, 0.20);
+      color: var(--conf-clueless-text);
+    }
+
+    .drop-slot.is-locked {
+      background: var(--slot-locked-bg) !important;
+      border: 2px solid var(--slot-locked-border) !important;
+      cursor: default !important;
+    }
+    .drop-slot.is-locked .conf-badge {
+      background: var(--ios-green);
+      color: #FFFFFF;
+    }
+
+    .drop-slot.review-unrated {
+      border-style: dashed !important;
+      border-color: var(--ios-blue) !important;
+      box-shadow: 0 0 0 3px var(--ios-blue-tint);
+      cursor: pointer !important;
+    }
+
+    .drop-slot.review-rated {
+      cursor: pointer !important;
+    }
+
+    .drop-slot.review-pop {
+      animation: reviewPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes reviewPop {
+      0%   { transform: scale(0.96); }
+      55%  { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .drop-slot.is-wrong-flash {
+      background: var(--ios-red-bg) !important;
+      border-color: var(--ios-red) !important;
+      box-shadow: 0 0 0 4px rgba(184, 80, 75, 0.18) !important;
+    }
+
+    .drop-slot.is-solved-view {
+      background: var(--slot-locked-bg) !important;
+      border: 2px solid var(--ios-green) !important;
+      cursor: default !important;
+    }
+
+    /* ======================== DECK / REVIEW DOCK (RIGHT COLUMN) ======================== */
+    .deck-panel {
+      position: sticky;
+      top: 124px;
+      background: var(--ios-card-bg);
+      border-radius: var(--ios-radius-xl);
+      border: 1px solid var(--ios-separator);
+      box-shadow: var(--ios-shadow-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .deck-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .deck-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--ios-text-primary);
+    }
+
+    .counter-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-blue-tint);
+      color: var(--ios-blue-text);
+    }
+
+    .profi-note {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 11px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-plum-tint);
+      color: var(--ios-plum-text);
+      line-height: 1.35;
+    }
+
+    .profi-note.is-visible {
+      display: block;
+    }
+
+    /* Card Stack Visual */
+    .deck-stage {
+      position: relative;
+      min-height: 126px;
+      display: grid;
+      place-items: center;
+      padding: 8px 4px 14px;
+    }
+
+    .stack-shadow-card {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 12px;
+      height: 102px;
+      border-radius: var(--ios-radius-lg);
+      background: #EDF0F4;
+      border: 1px solid var(--ios-separator);
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .stack-shadow-card.layer-2 {
+      transform: translateY(10px) scale(0.94);
+      opacity: 0.72;
+      z-index: 1;
+    }
+
+    .stack-shadow-card.layer-1 {
+      transform: translateY(5px) scale(0.97);
+      opacity: 0.90;
+      background: #F5F7FA;
+      z-index: 2;
+    }
+
+    .top-card {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      min-height: 102px;
+      padding: 16px 16px;
+      border-radius: var(--ios-radius-lg);
+      background: var(--ios-card-bg);
+      border: 2px solid var(--ios-blue);
+      box-shadow: var(--ios-shadow-stack);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      will-change: transform;
+    }
+
+    .top-card:active {
+      cursor: grabbing;
+    }
+
+    .top-card.deck-reveal {
+      animation: deckReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .top-card.shuffle-under {
+      animation: shuffleUnder 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes deckReveal {
+      0%   { transform: translateY(14px) scale(0.93) perspective(800px) rotateX(8deg); opacity: 0.55; }
+      65%  { transform: translateY(-2px) scale(1.015) perspective(800px) rotateX(-1deg); opacity: 1; }
+      100% { transform: translateY(0) scale(1) perspective(800px) rotateX(0deg); opacity: 1; }
+    }
+
+    @keyframes shuffleUnder {
+      0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+      45%  { transform: translate3d(52%, 8px, 0) rotate(8deg) scale(0.96); opacity: 0.92; }
+      100% { transform: translate3d(0, 16px, -30px) rotate(-2deg) scale(0.88); opacity: 0; }
+    }
+
+    .top-card-text {
+      font-size: 15px;
+      font-weight: 650;
+      line-height: 1.35;
+      color: var(--ios-text-primary);
+    }
+
+    .top-card-tip {
+      font-size: 11.5px;
+      color: var(--ios-text-tertiary);
+    }
+
+    .deck-empty-state {
+      width: 100%;
+      padding: 18px 14px;
+      border-radius: var(--ios-radius-lg);
+      background: var(--ios-green-tint);
+      border: 1px solid rgba(59, 130, 99, 0.30);
+      color: var(--ios-green-text);
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 650;
+    }
+
+    .deck-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .deck-actions button {
+      width: 100%;
+    }
+
+    .deck-status-text {
+      margin: 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ios-text-secondary);
+    }
+
+    /* ======================== CONFIDENCE REVIEW DOCK (IN PLACE OF DECK) ======================== */
+    .confidence-dock {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .confidence-dock.is-visible {
+      display: flex;
+    }
+
+    .confidence-lead {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ios-text-secondary);
+      line-height: 1.45;
+    }
+
+    .brush-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .brush-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 14px;
+      min-height: 46px;
+      border-radius: var(--ios-radius-md);
+      border: 2px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .brush-btn:active {
+      transform: scale(0.98);
+    }
+
+    .brush-btn[data-level="sure"] {
+      background: var(--conf-sure-bg);
+      color: var(--conf-sure-text);
+      border-color: rgba(79, 143, 113, 0.45);
+    }
+
+    .brush-btn[data-level="unsure"] {
+      background: var(--conf-unsure-bg);
+      color: var(--conf-unsure-text);
+      border-color: rgba(196, 162, 78, 0.50);
+    }
+
+    .brush-btn[data-level="clueless"] {
+      background: var(--conf-clueless-bg);
+      color: var(--conf-clueless-text);
+      border-color: rgba(198, 123, 78, 0.50);
+    }
+
+    .brush-btn.is-selected {
+      box-shadow: 0 0 0 3px rgba(31, 36, 43, 0.14);
+      transform: scale(1.015);
+    }
+
+    .brush-btn.is-selected[data-level="sure"] { border-color: var(--conf-sure-border); }
+    .brush-btn.is-selected[data-level="unsure"] { border-color: var(--conf-unsure-border); }
+    .brush-btn.is-selected[data-level="clueless"] { border-color: var(--conf-clueless-border); }
+
+    .brush-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .brush-btn[data-level="sure"] .brush-dot { background: var(--conf-sure-border); }
+    .brush-btn[data-level="unsure"] .brush-dot { background: var(--conf-unsure-border); }
+    .brush-btn[data-level="clueless"] .brush-dot { background: var(--conf-clueless-border); }
+
+    .brush-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brush-active-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--ios-radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+      opacity: 0;
+    }
+
+    .brush-btn.is-selected .brush-active-pill {
+      opacity: 1;
+    }
+
+    /* ======================== DRAG GHOST & FLIGHT CARD ======================== */
+    .floating-card {
+      position: fixed;
+      z-index: 850;
+      pointer-events: none;
+      border-radius: var(--ios-radius-lg);
+      background: var(--ios-card-bg);
+      border: 2px solid var(--ios-blue);
+      box-shadow: var(--ios-shadow-float);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ios-text-primary);
+      will-change: transform;
+    }
+
+    /* ======================== MERKSATZ / TRANSFER CARD (AFTER WIN) ======================== */
+    .merksatz-card {
+      display: none;
+      margin-top: 20px;
+      background: var(--ios-card-bg);
+      border-radius: var(--ios-radius-xl);
+      border: 1px solid rgba(59, 130, 99, 0.32);
+      box-shadow: var(--ios-shadow-card);
+      overflow: hidden;
+    }
+
+    .merksatz-card.is-visible {
+      display: block;
+      animation: viewFadeIn 0.35s ease;
+    }
+
+    .merksatz-toggle {
+      width: 100%;
+      border: 0;
+      background: var(--ios-green-tint);
+      color: var(--ios-green-text);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 750;
+      text-align: left;
+    }
+
+    .merksatz-body {
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .merksatz-body.is-collapsed {
+      display: none;
+    }
+
+    .merksatz-item {
+      padding: 12px 14px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-bg-grouped);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .merksatz-item strong {
+      color: var(--ios-text-primary);
+    }
+
+    .ab-transfer-box {
+      padding: 13px 15px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-blue-tint);
+      color: var(--ios-blue-text);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    /* ======================== MODALS (APPLE HIG) ======================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(23, 28, 35, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+      animation: modalBgIn 0.2s ease;
+    }
+
+    @keyframes modalBgIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .modal-window {
+      width: 100%;
+      max-width: 470px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--ios-card-bg);
+      border-radius: var(--ios-radius-xl);
+      border: 1px solid var(--ios-separator);
+      box-shadow: 0 24px 60px rgba(15, 20, 28, 0.24);
+      padding: 22px;
+      animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-window.modal-wide {
+      max-width: 820px;
+    }
+
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-kicker {
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ios-blue-text);
+      margin-bottom: 3px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(31, 36, 43, 0.08);
+      color: var(--ios-text-secondary);
+      font-size: 20px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: rgba(31, 36, 43, 0.14);
+      color: var(--ios-text-primary);
+    }
+
+    .error-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: var(--ios-radius-lg);
+      background: var(--ios-red-bg);
+      color: var(--ios-red-text);
+      border: 1.5px solid rgba(184, 80, 75, 0.35);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 6px 0 12px;
+    }
+
+    .locked-info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-green-tint);
+      color: var(--ios-green-text);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .success-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: var(--ios-radius-pill);
+      background: var(--ios-green-tint);
+      color: var(--ios-green-text);
+      font-size: 15px;
+      font-weight: 750;
+      margin-bottom: 12px;
+    }
+
+    .modal-center {
+      text-align: center;
+    }
+
+    .modal-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .glossary-example {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--ios-radius-md);
+      background: var(--ios-bg-grouped);
+      font-size: 14px;
+    }
+
+    .glossary-example-label {
+      font-size: 11px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ios-text-tertiary);
+      margin-bottom: 4px;
+    }
+
+    /* Teacher Modal Input */
+    .code-input {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-align: center;
+      border-radius: var(--ios-radius-md);
+      border: 1.5px solid var(--ios-separator-strong);
+      background: var(--ios-bg-grouped);
+      color: var(--ios-text-primary);
+      margin: 10px 0 6px;
+    }
+
+    .code-error {
+      min-height: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ios-red-text);
+      margin: 0;
+    }
+
+    .solution-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .solution-col {
+      background: var(--ios-bg-grouped);
+      border-radius: var(--ios-radius-md);
+      padding: 12px;
+    }
+
+    .solution-col h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--ios-text-primary);
+    }
+
+    .solution-col ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Zoom Overlay */
+    .zoom-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .zoom-viewport {
+      overflow: auto;
+      max-height: 64dvh;
+      border-radius: var(--ios-radius-lg);
+      border: 1px solid var(--ios-separator);
+      background: var(--ios-bg-grouped);
+      padding: 14px;
+    }
+
+    .zoom-canvas-inner {
+      transform-origin: top left;
+      transition: transform 0.2s ease;
+    }
+
+    /* Hidden measurement box for exact slot sizing */
+    #slot-measurer {
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ======================== RESPONSIVE (TABLET & SMARTPHONE) ======================== */
+    @media (max-width: 1080px) {
+      .game-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .deck-panel {
+        position: sticky;
+        top: auto;
+        bottom: 10px;
+        z-index: 120;
+        box-shadow: 0 -4px 28px rgba(31, 36, 43, 0.12), 0 8px 24px rgba(31, 36, 43, 0.08);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .ios-header {
+        position: relative;
+        top: auto;
+      }
+
+      .video-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .branches-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .solution-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-main {
+        padding: 14px 12px 28px;
+      }
+
+      .ios-card, .mindmap-board {
+        padding: 16px 14px;
+        border-radius: 18px;
+      }
+
+      .stage-title {
+        font-size: 20px;
+      }
+
+      .mindmap-hub {
+        border-radius: 18px;
+        padding: 14px 16px;
+      }
+
+      .mindmap-hub-title {
+        font-size: 15.5px;
+      }
+
+      .deck-panel {
+        padding: 14px;
+        border-radius: 18px;
+        bottom: 8px;
+      }
+
+      .deck-stage {
+        min-height: 98px;
+        padding: 4px 2px 10px;
+      }
+
+      .top-card {
+        min-height: 84px;
+        padding: 12px 14px;
+      }
+
+      .stack-shadow-card {
+        height: 84px;
+      }
+
+      .brush-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .brush-btn {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 9px 6px;
+        font-size: 12px;
+        gap: 5px;
+      }
+
+      .brush-left {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .brush-active-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div id="slot-measurer" aria-hidden="true"></div>
+
+  <!-- ======================== HEADER ======================== -->
+  <header class="ios-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3.2"></circle>
+              <path d="M12 3v5.5"></path>
+              <path d="M19.8 16.5L15 13.7"></path>
+              <path d="M4.2 16.5L9 13.7"></path>
+              <circle cx="12" cy="3" r="1.5" fill="currentColor"></circle>
+              <circle cx="20" cy="17" r="1.5" fill="currentColor"></circle>
+              <circle cx="4" cy="17" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-kicker">Lernmodul · Video &amp; Sortierspiel</div>
+            <h1 class="brand-title">Sichere Untertagedeponien</h1>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="segmented" role="group" aria-label="Schwierigkeitsmodus">
+            <button type="button" id="mode-standard" class="is-active" aria-pressed="true">Standard</button>
+            <button type="button" id="mode-profi" aria-pressed="false">Profi (+2)</button>
+          </div>
+
+          <button type="button" id="sound-toggle" class="pill-btn" aria-pressed="false" title="Dezente Klangeffekte umschalten">
+            <span id="sound-icon" aria-hidden="true">🔇</span>
+            <span id="sound-label">Ton aus</span>
+          </button>
+
+          <button type="button" id="teacher-btn" class="pill-btn" title="Lehrkraft-Modus öffnen">
+            <span aria-hidden="true">🔒</span>
+            <span id="teacher-btn-label">Lehrkraft</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="step-bar" aria-label="Ablauf">
+        <span class="step-label">Ablauf:</span>
+        <button type="button" id="step-btn-video" class="step-chip is-current">
+          <span class="step-num" id="step-num-1">1</span>
+          <span>Video ansehen</span>
+        </button>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <button type="button" id="step-btn-game" class="step-chip" disabled>
+          <span class="step-num" id="step-num-2">2</span>
+          <span id="step-game-text">Mind-Map sortieren (gesperrt)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================== MAIN ======================== -->
+  <main class="app-main">
+
+    <!-- ===== SCHRITT 1: VIDEO-PHASE ===== -->
+    <section id="view-video" class="view-section is-visible" aria-labelledby="video-heading">
+      <div class="video-grid">
+        <div class="ios-card">
+          <div class="stage-kicker">Schritt 1 · Zuerst ansehen</div>
+          <h2 id="video-heading" class="stage-title">Ist unser Giftmüll unter der Erde wirklich sicher?</h2>
+          <p class="stage-lead">
+            Schau dir zuerst die NANO-Dokumentation über
+            <span class="glossary-term" data-term="Untertagedeponie" tabindex="0" role="button">Untertagedeponien</span>
+            aufmerksam an. Danach vervollständigst du im Sortierspiel die Mind-Map zu sicheren Lösungen für nachfolgende Generationen.
+          </p>
+
+          <div class="video-shell" id="video-shell">
+            <div class="video-gate-cover" id="video-gate-cover">
+              <button type="button" id="start-video-btn" class="video-play-circle" aria-label="YouTube-Video laden und starten">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v14l11-7-11-7z"></path>
+                </svg>
+              </button>
+              <h3 class="video-cover-title">NANO Doku: Ist unser Giftmüll hier wirklich sicher?</h3>
+              <p class="video-cover-note">
+                Datenschutz-Hinweis: Das eingebettete YouTube-Video wird erst nach deinem Klick im erweiterten Datenschutzmodus geladen. Auf deinem Gerät wird nichts lokal gespeichert.
+              </p>
+              <button type="button" id="start-video-btn-text" class="btn-primary">
+                Video laden &amp; ansehen
+              </button>
+            </div>
+          </div>
+
+          <div class="video-meta-row">
+            <span id="video-status-badge">Status: Video noch nicht gestartet</span>
+            <a class="video-fallback-link" href="https://www.youtube.com/watch?v=tx2RYW-j8EA" target="_blank" rel="noopener noreferrer">
+              Falls der Schulfilter blockiert: Video direkt öffnen ↗
+            </a>
+          </div>
+        </div>
+
+        <aside class="ios-card">
+          <h3 class="focus-card-title">Darauf achtest du beim Anschauen</h3>
+          <ul class="watch-points">
+            <li>
+              <span class="watch-dot geo" aria-hidden="true"></span>
+              <span>Welche Bedingungen müssen Gestein, Technik und laufender Betrieb erfüllen?</span>
+            </li>
+            <li>
+              <span class="watch-dot exp" aria-hidden="true"></span>
+              <span>Welche Aufgaben übernehmen unabhängige Fachleute und neue Ideen?</span>
+            </li>
+            <li>
+              <span class="watch-dot pol" aria-hidden="true"></span>
+              <span>Welche klaren Regeln und Entscheidungen braucht es aus der Politik?</span>
+            </li>
+          </ul>
+
+          <div class="unlock-panel">
+            <div class="progress-head">
+              <span id="watch-label">Aktive Anschauzeit</span>
+              <span class="timer-digits" id="watch-timer-text">0:00 / 3:00 Min</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="watch-progressbar">
+              <div class="progress-fill" id="watch-progress-fill"></div>
+            </div>
+
+            <label class="confirm-check is-disabled" id="watch-confirm-wrap">
+              <input type="checkbox" id="watch-confirm-check" disabled>
+              <span>Ich habe das Video aufmerksam angesehen und bin bereit für das Mind-Map-Sortierspiel.</span>
+            </label>
+
+            <button type="button" id="proceed-to-game-btn" class="btn-primary btn-success" disabled>
+              Weiter zum Sortierspiel →
+            </button>
+
+            <p class="unlock-hint" id="unlock-hint">
+              Starte links das Video. Die Zeit läuft nur weiter, solange dieses Fenster geöffnet ist. Lehrkräfte können das Spiel über „Lehrkraft“ direkt freischalten.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== SCHRITT 2: MIND-MAP-SORTIERSPIEL ===== -->
+    <section id="view-game" class="view-section" aria-labelledby="game-heading">
+      <div class="game-topbar">
+        <div>
+          <h2 id="game-heading" class="game-heading">Aufgabe 1: Stelle die Mind-Map fertig</h2>
+          <p class="game-sub">
+            Ordne die oberste Karte per Ziehen oder Antippen eines freien Feldes zu. Blau markierte Fachwörter kannst du antippen.
+          </p>
+        </div>
+        <div class="game-topbar-actions">
+          <button type="button" id="back-to-video-btn" class="pill-btn">
+            <span aria-hidden="true">▶</span>
+            <span>Video ansehen</span>
+          </button>
+          <button type="button" id="zoom-open-btn" class="pill-btn">
+            <span aria-hidden="true">🔍</span>
+            <span>Mind-Map vergrößern</span>
+          </button>
+          <button type="button" id="teacher-solutions-btn" class="pill-btn teacher-active" style="display: none;">
+            <span>Musterlösung</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <!-- ZENTRALE MIND-MAP-VORLAGE -->
+        <div class="mindmap-board" id="mindmap-board">
+          <div class="board-header-row">
+            <span class="board-badge" id="board-status-badge">Mind-Map · 0 / 11 Felder belegt</span>
+            <span class="board-badge" id="attempt-badge">Versuch 1</span>
+          </div>
+
+          <div class="mindmap-canvas-wrap" id="mindmap-canvas-wrap">
+            <svg class="mindmap-svg-layer" id="mindmap-svg" aria-hidden="true"></svg>
+
+            <div class="mindmap-hub-row">
+              <div class="mindmap-hub" id="mindmap-hub">
+                <div class="mindmap-hub-kicker">Zentrales Thema</div>
+                <h3 class="mindmap-hub-title">
+                  Sichere <span class="glossary-term" data-term="Untertagedeponie" tabindex="0" role="button">Untertagedeponien</span> für nachfolgende Generationen
+                </h3>
+              </div>
+            </div>
+
+            <div class="branches-grid" id="branches-grid">
+              <!-- Branch 1: Voraussetzungen -->
+              <section class="branch-col" data-branch="geo" aria-label="Voraussetzungen an Geologie, Technik und Betrieb">
+                <div class="branch-head" id="branch-head-geo">
+                  <h4 class="branch-title">Voraussetzungen an Geologie, Technik &amp; Betrieb</h4>
+                  <span class="branch-count num" id="count-geo">0 / 5</span>
+                </div>
+                <div class="slots-list" id="slots-geo"></div>
+              </section>
+
+              <!-- Branch 2: Rolle der Experten -->
+              <section class="branch-col" data-branch="experts" aria-label="Rolle der Experten">
+                <div class="branch-head" id="branch-head-experts">
+                  <h4 class="branch-title">Rolle der Experten</h4>
+                  <span class="branch-count num" id="count-experts">0 / 2</span>
+                </div>
+                <div class="slots-list" id="slots-experts"></div>
+              </section>
+
+              <!-- Branch 3: Politische Massnahmen -->
+              <section class="branch-col" data-branch="policy" aria-label="Politische Maßnahmen">
+                <div class="branch-head" id="branch-head-policy">
+                  <h4 class="branch-title">Politische Maßnahmen</h4>
+                  <span class="branch-count num" id="count-policy">0 / 4</span>
+                </div>
+                <div class="slots-list" id="slots-policy"></div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- KARTENSTAPEL / SELBSTEINSCHAETZUNGS-DOCK -->
+        <aside class="deck-panel" id="deck-panel" aria-label="Kartenstapel und Steuerung">
+          <!-- NORMALER SPIELMODUS -->
+          <div id="deck-playing-view">
+            <div class="deck-header">
+              <h3 class="deck-title">Kartenstapel</h3>
+              <span class="counter-pill" id="deck-counter">11 Karten</span>
+            </div>
+
+            <div class="profi-note" id="profi-note">
+              Profi-Modus aktiv: 2 unpassende Karten bleiben am Ende bewusst auf dem Stapel übrig.
+            </div>
+
+            <div class="deck-stage" id="deck-stage">
+              <div class="stack-shadow-card layer-2" id="shadow-2"></div>
+              <div class="stack-shadow-card layer-1" id="shadow-1"></div>
+              <div id="top-card-mount" style="width: 100%; position: relative; z-index: 3;"></div>
+            </div>
+
+            <div class="deck-actions">
+              <button type="button" id="skip-card-btn" class="btn-secondary">
+                Nach ganz unten legen ↻
+              </button>
+              <button type="button" id="check-btn" class="btn-primary" disabled aria-disabled="true">
+                Überprüfen
+              </button>
+              <button type="button" id="replay-btn" class="btn-secondary" style="display: none;">
+                Nochmal spielen
+              </button>
+            </div>
+            <p class="deck-status-text" id="deck-status-text">Noch 11 freie Felder</p>
+          </div>
+
+          <!-- SELBSTEINSCHAETZUNGS-DOCK (DIREKT IN DER GRAFIK) -->
+          <div id="confidence-dock" class="confidence-dock" aria-label="Selbsteinschätzung">
+            <div class="deck-header">
+              <h3 class="deck-title">Selbsteinschätzung</h3>
+              <span class="counter-pill" id="review-counter">0 offen</span>
+            </div>
+            <p class="confidence-lead">
+              Wähle unten eine Stufe und tippe dann deine Karten direkt in der Mind-Map an. Fixierte grüne Karten bleiben stehen.
+            </p>
+            <div class="brush-list" role="radiogroup" aria-label="Sicherheitsstufe wählen">
+              <button type="button" class="brush-btn is-selected" data-level="sure" aria-checked="true" role="radio">
+                <span class="brush-left"><span class="brush-dot"></span><span>bin sicher</span></span>
+                <span class="brush-active-pill">Aktiv</span>
+              </button>
+              <button type="button" class="brush-btn" data-level="unsure" aria-checked="false" role="radio">
+                <span class="brush-left"><span class="brush-dot"></span><span>bin unsicher</span></span>
+                <span class="brush-active-pill">Aktiv</span>
+              </button>
+              <button type="button" class="brush-btn" data-level="clueless" aria-checked="false" role="radio">
+                <span class="brush-left"><span class="brush-dot"></span><span>keine Ahnung</span></span>
+                <span class="brush-active-pill">Aktiv</span>
+              </button>
+            </div>
+            <button type="button" id="start-next-attempt-btn" class="btn-primary" disabled>
+              Neuen Versuch starten →
+            </button>
+            <p class="deck-status-text" id="review-status-text">Schätze alle offenen Karten in der Mind-Map ein.</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- MERKSATZ & ARBEITSBLATT-TRANSFER (NUR NACH 0 FEHLERN) -->
+      <section class="merksatz-card" id="merksatz-card" aria-labelledby="merksatz-heading">
+        <button type="button" class="merksatz-toggle" id="merksatz-toggle" aria-expanded="true">
+          <span id="merksatz-heading">✓ Merksatz &amp; Übertrag ins Heft / Arbeitsblatt</span>
+          <span id="merksatz-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="merksatz-body" id="merksatz-body">
+          <div class="merksatz-item">
+            <strong>1. Geologie, Technik &amp; Betrieb bilden das Schutzschild:</strong>
+            Dichte <span class="glossary-term" data-term="Salzlagerstätten" tabindex="0" role="button">Salzlagerstätten</span>, eine wasserundurchlässige <span class="glossary-term" data-term="Tonschicht" tabindex="0" role="button">Tonschicht</span>, sichere Standorte, dauerhafte <span class="glossary-term" data-term="Rückholbarkeit" tabindex="0" role="button">Rückholbarkeit</span> und lückenlose Kontrolle halten Giftmüll zuverlässig von Wasser und Umwelt fern.
+          </div>
+          <div class="merksatz-item">
+            <strong>2. Experten prüfen neutral und denken weiter:</strong>
+            Unabhängige Fachleute bewerten geologische Risiken ohne eigenen Vorteil und nutzen Chancen durch <span class="glossary-term" data-term="Innovation" tabindex="0" role="button">Innovation</span>.
+          </div>
+          <div class="merksatz-item">
+            <strong>3. Klare politische Regeln schützen künftige Generationen:</strong>
+            Verbindliche Gesetze, ein striktes <span class="glossary-term" data-term="Verursacherprinzip" tabindex="0" role="button">Verursacherprinzip</span>, offene <span class="glossary-term" data-term="Transparenz" tabindex="0" role="button">Transparenz</span> und der Ausschluss von <span class="glossary-term" data-term="Interessenkonflikte" tabindex="0" role="button">Interessenkonflikten</span> stellen Sicherheit über kurzfristigen Gewinn.
+          </div>
+          <div class="ab-transfer-box">
+            Arbeitsblatt-Übertrag: Übernimm deine geprüfte Mind-Map jetzt sauber in Aufgabe 1 auf deinem Arbeitsblatt.
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- ======================== MODAL: FEHLER-RUECKMELDUNG ======================== -->
+  <div class="modal-backdrop" id="error-modal" role="dialog" aria-modal="true" aria-labelledby="error-modal-title">
+    <div class="modal-window modal-center">
+      <div class="modal-kicker">Überprüfung</div>
+      <h3 id="error-modal-title" class="modal-title">Noch nicht ganz richtig</h3>
+      <div class="error-hero-badge num" id="error-count-badge">3 Fehler</div>
+      <div id="newly-locked-wrap" style="display: none;">
+        <span class="locked-info-pill" id="newly-locked-pill">✓ 2 sichere Karten fest fixiert</span>
+      </div>
+      <p id="error-modal-text" style="margin: 0; color: var(--ios-text-secondary); font-size: 14.5px;">
+        Schätze jetzt direkt in der Mind-Map ein, bei welchen offenen Karten du sicher oder noch unsicher bist. Nur grün markierte und richtige Karten bleiben danach fest stehen.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="go-confidence-btn" class="btn-primary">
+          Zuordnung selbst einschätzen →
+        </button>
+        <button type="button" id="peek-wrong-btn" class="btn-secondary" style="display: none;">
+          Falsche Felder kurz zeigen (3 Sek.)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL: ERFOLG & JUBEL ======================== -->
+  <div class="modal-backdrop" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
+    <div class="modal-window modal-center">
+      <div class="success-hero-badge" id="success-attempt-pill">Gelöst im 1. Versuch</div>
+      <h3 id="success-modal-title" class="modal-title">Perfekt zugeordnet!</h3>
+      <p id="success-modal-text" style="margin: 10px 0 0; color: var(--ios-text-secondary); font-size: 15px;">
+        Alle 11 Felder der Mind-Map sind richtig. Schau dir deine fertige Übersicht in Ruhe an und öffne darunter den Merksatz für dein Arbeitsblatt.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="view-selection-btn" class="btn-primary btn-success">
+          Meine Auswahl ansehen
+        </button>
+        <button type="button" id="success-replay-btn" class="btn-secondary">
+          Nochmal spielen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL: FACHWORT-ERKLAERUNG ======================== -->
+  <div class="modal-backdrop" id="glossary-modal" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
+    <div class="modal-window">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">Fachwort</div>
+          <h3 id="glossary-modal-title" class="modal-title">Begriff</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="glossary-modal" aria-label="Schließen">×</button>
+      </div>
+      <p id="glossary-modal-desc" style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--ios-text-primary);"></p>
+      <div class="glossary-example" id="glossary-example-box">
+        <div class="glossary-example-label">Einfaches Beispiel</div>
+        <div id="glossary-modal-example"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL: LEHRKRAFT-CODE (86) ======================== -->
+  <div class="modal-backdrop" id="teacher-code-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-code-title">
+    <div class="modal-window modal-center">
+      <div class="modal-head" style="text-align: left;">
+        <div>
+          <div class="modal-kicker">Lehrkraft-Zugang</div>
+          <h3 id="teacher-code-title" class="modal-title">Mastercode eingeben</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="teacher-code-modal" aria-label="Schließen">×</button>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: var(--ios-text-secondary); text-align: left;">
+        Im Lehrkraft-Modus kannst du ohne Wartezeit direkt ins Sortierspiel wechseln und am Smartboard die Musterlösung einblenden.
+      </p>
+      <input type="password" id="teacher-code-input" class="code-input" inputmode="numeric" autocomplete="off" placeholder="Code">
+      <p class="code-error" id="teacher-code-error" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" id="teacher-code-submit" class="btn-primary">Freischalten</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL: LEHRKRAFT-MUSTERLOESUNG ======================== -->
+  <div class="modal-backdrop" id="teacher-solution-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-sol-title">
+    <div class="modal-window modal-wide">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">Lehrkraft-Modus aktiv</div>
+          <h3 id="teacher-sol-title" class="modal-title">Musterlösung · Mind-Map Untertagedeponien</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="teacher-solution-modal" aria-label="Schließen">×</button>
+      </div>
+
+      <div class="solution-grid">
+        <div class="solution-col">
+          <h4>Voraussetzungen an Geologie, Technik &amp; Betrieb (5)</h4>
+          <ul>
+            <li>Sichere Standorte</li>
+            <li>Dichte Salzlagerstätten</li>
+            <li>Dauerhafte Rückholbarkeit</li>
+            <li>Lückenlose Kontrolle</li>
+            <li>Wasserundurchlässige Tonschicht</li>
+          </ul>
+        </div>
+        <div class="solution-col">
+          <h4>Rolle der Experten (2)</h4>
+          <ul>
+            <li>Geologische Risiken unabhängig bewerten</li>
+            <li>Zukunftschancen durch Innovation nutzen</li>
+          </ul>
+        </div>
+        <div class="solution-col">
+          <h4>Politische Maßnahmen (4)</h4>
+          <ul>
+            <li>Verbindliche gesetzliche Standards festlegen</li>
+            <li>Verursacherprinzip strikt durchsetzen</li>
+            <li>Transparenz schaffen</li>
+            <li>Interessenkonflikte ausschließen (Beteiligungen)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="glossary-example" style="margin-top: 14px;">
+        <div class="glossary-example-label">Ablenker im Profi-Modus (gehören in kein Feld)</div>
+        <div>
+          • Abfälle ungesichert in beliebigen Stollen einlagern<br>
+          • Verantwortung und Kosten allein auf spätere Generationen verschieben
+        </div>
+      </div>
+
+      <div class="modal-actions" style="flex-direction: row; flex-wrap: wrap;">
+        <button type="button" id="teacher-autofill-btn" class="btn-primary btn-success" style="flex: 1;">
+          Musterlösung für Smartboard ausfüllen
+        </button>
+        <button type="button" id="teacher-exit-btn" class="btn-secondary">
+          Lehrkraft-Modus beenden
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL: MIND-MAP-LUPE (ZOOM) ======================== -->
+  <div class="modal-backdrop" id="zoom-modal" role="dialog" aria-modal="true" aria-labelledby="zoom-modal-title">
+    <div class="modal-window modal-wide">
+      <div class="modal-head">
+        <div>
+          <div class="modal-kicker">Übersicht &amp; Lupe</div>
+          <h3 id="zoom-modal-title" class="modal-title">Mind-Map-Vorlage (aktueller Stand)</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="zoom-modal" aria-label="Schließen">×</button>
+      </div>
+
+      <div class="zoom-toolbar">
+        <button type="button" class="pill-btn is-active" data-zoom="1">100 %</button>
+        <button type="button" class="pill-btn" data-zoom="1.35">135 %</button>
+        <button type="button" class="pill-btn" data-zoom="1.75">175 %</button>
+      </div>
+
+      <div class="zoom-viewport">
+        <div class="zoom-canvas-inner" id="zoom-canvas-inner"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ======================== DATENMODELLE (REIN IM RAM) ======================== */
+      const YOUTUBE_EMBED_URL = 'https://www.youtube-nocookie.com/embed/tx2RYW-j8EA?si=UUwfB6Vj5FPG8k3-&rel=0';
+      const REQUIRED_WATCH_SECONDS = 180; // 3 Minuten aktive Sichtbarkeit vor Freigabe
+
+      const GLOSSARY = {
+        'Untertagedeponie': {
+          title: 'Untertagedeponie',
+          desc: 'Eine Untertagedeponie ist ein tief liegendes Lager unter der Erdoberfläche, oft in einem alten Bergwerk. Dort werden besonders giftige Abfälle dauerhaft von Mensch, Luft und Grundwasser abgeschirmt.',
+          example: 'Giftige Filterstäube aus Müllverbrennungsanlagen werden in Fässern mehrere hundert Meter tief unter der Erde gelagert.'
+        },
+        'Salzlagerstätten': {
+          title: 'Salzlagerstätten',
+          desc: 'Salzlagerstätten sind mächtige, vor Millionen Jahren entstandene Schichten aus Steinsalz tief im Untergrund. Steinsalz ist von Natur aus sehr dicht und schließt feine Risse durch Druck oft von selbst wieder.',
+          example: 'Wie ein trockener Schutzmantel hält festes Steinsalz Wasser fern – solange kein Wasser von außen eindringt.'
+        },
+        'Tonschicht': {
+          title: 'Tonschicht',
+          desc: 'Eine Tonschicht besteht aus extrem feinen Mineralteilchen, die eng aneinanderliegen. Sie wirkt wie eine natürliche Sperre, weil sie Wasser kaum durchlässt.',
+          example: 'Regnet es stark auf lehmigen oder tonigen Boden, bleiben Pfützen lange stehen, weil das Wasser kaum versickert.'
+        },
+        'Rückholbarkeit': {
+          title: 'Rückholbarkeit',
+          desc: 'Rückholbarkeit bedeutet, dass eingelagerte Abfallbehälter bei Bedarf auch nach Jahren wieder sicher aus dem Bergwerk geborgen werden können. So lassen sich Fehler korrigieren oder Stoffe später neu verwerten.',
+          example: 'Fässer werden geordnet in dokumentierten Kammern gelagert, statt sie unwiderruflich zuzubetonieren.'
+        },
+        'Verursacherprinzip': {
+          title: 'Verursacherprinzip',
+          desc: 'Wer gefährliche Abfälle oder Umweltschäden erzeugt, muss auch die Kosten für deren sichere Entsorgung und mögliche Folgeschäden tragen. Die Allgemeinheit soll nicht für Schäden einzelner Betriebe zahlen.',
+          example: 'Eine Fabrik bezahlt die sichere Entsorgung ihrer giftigen Produktionsreste selbst, statt die Kosten auf Steuerzahler abzuwälzen.'
+        },
+        'Transparenz': {
+          title: 'Transparenz',
+          desc: 'Transparenz heißt, dass Abläufe, Messwerte und Entscheidungen offen und nachvollziehbar offengelegt werden. So können Bürger und unabhängige Stellen prüfen, ob alles sauber läuft.',
+          example: 'Sicherheitsberichte und Kontrollmessungen einer Anlage werden öffentlich zugänglich gemacht statt geheim gehalten.'
+        },
+        'Interessenkonflikte': {
+          title: 'Interessenkonflikte',
+          desc: 'Ein Interessenkonflikt entsteht, wenn jemand eine Entscheidung treffen oder prüfen soll, davon aber selbst finanzielle oder persönliche Vorteile hat. Das gefährdet ein neutrales Urteil.',
+          example: 'Besitzt ein Prüfer gleichzeitig Anteile an der Firma, die er kontrollieren soll, ist seine Bewertung nicht mehr unabhängig.'
+        },
+        'Innovation': {
+          title: 'Innovation',
+          desc: 'Innovation bedeutet, ein Problem durch neue Ideen, verbesserte Technik oder klügere Verfahren nachhaltiger zu lösen als bisher.',
+          example: 'Moderne Recycling-Verfahren gewinnen wertvolle Rohstoffe aus Industrieabfällen zurück, statt sie dauerhaft zu vergraben.'
+        }
+      };
+
+      const BRANCHES = [
+        { id: 'geo', title: 'Voraussetzungen an Geologie, Technik & Betrieb', slotCount: 5, color: '#3B6E9C' },
+        { id: 'experts', title: 'Rolle der Experten', slotCount: 2, color: '#C67D3B' },
+        { id: 'policy', title: 'Politische Maßnahmen', slotCount: 4, color: '#3B8263' }
+      ];
+
+      const BASE_CARDS = [
+        { id: 'c-geo-1', category: 'geo', text: 'Sichere Standorte', html: 'Sichere Standorte' },
+        { id: 'c-geo-2', category: 'geo', text: 'Dichte Salzlagerstätten', html: 'Dichte <span class="glossary-term" data-term="Salzlagerstätten" tabindex="0" role="button">Salzlagerstätten</span>' },
+        { id: 'c-geo-3', category: 'geo', text: 'Dauerhafte Rückholbarkeit', html: 'Dauerhafte <span class="glossary-term" data-term="Rückholbarkeit" tabindex="0" role="button">Rückholbarkeit</span>' },
+        { id: 'c-geo-4', category: 'geo', text: 'Lückenlose Kontrolle', html: 'Lückenlose Kontrolle' },
+        { id: 'c-geo-5', category: 'geo', text: 'Wasserundurchlässige Tonschicht', html: 'Wasserundurchlässige <span class="glossary-term" data-term="Tonschicht" tabindex="0" role="button">Tonschicht</span>' },
+
+        { id: 'c-exp-1', category: 'experts', text: 'Geologische Risiken unabhängig bewerten', html: 'Geologische Risiken unabhängig bewerten' },
+        { id: 'c-exp-2', category: 'experts', text: 'Zukunftschancen durch Innovation nutzen', html: 'Zukunftschancen durch <span class="glossary-term" data-term="Innovation" tabindex="0" role="button">Innovation</span> nutzen' },
+
+        { id: 'c-pol-1', category: 'policy', text: 'Verbindliche gesetzliche Standards festlegen', html: 'Verbindliche gesetzliche Standards festlegen' },
+        { id: 'c-pol-2', category: 'policy', text: 'Verursacherprinzip strikt durchsetzen', html: '<span class="glossary-term" data-term="Verursacherprinzip" tabindex="0" role="button">Verursacherprinzip</span> strikt durchsetzen' },
+        { id: 'c-pol-3', category: 'policy', text: 'Transparenz schaffen', html: '<span class="glossary-term" data-term="Transparenz" tabindex="0" role="button">Transparenz</span> schaffen' },
+        { id: 'c-pol-4', category: 'policy', text: 'Interessenkonflikte ausschließen (Beteiligungen)', html: '<span class="glossary-term" data-term="Interessenkonflikte" tabindex="0" role="button">Interessenkonflikte</span> ausschließen (Beteiligungen)' }
+      ];
+
+      const DISTRACTOR_CARDS = [
+        { id: 'c-dist-1', category: null, text: 'Abfälle ungesichert in beliebigen Stollen einlagern', html: 'Abfälle ungesichert in beliebigen Stollen einlagern' },
+        { id: 'c-dist-2', category: null, text: 'Verantwortung und Kosten allein auf spätere Generationen verschieben', html: 'Verantwortung und Kosten allein auf spätere Generationen verschieben' }
+      ];
+
+      const SLOTS = [];
+      BRANCHES.forEach(branch => {
+        for (let i = 1; i <= branch.slotCount; i++) {
+          SLOTS.push({ id: `${branch.id}-${i}`, branchId: branch.id, index: i });
+        }
+      });
+
+      const ALL_CARDS_MAP = {};
+      [...BASE_CARDS, ...DISTRACTOR_CARDS].forEach(c => { ALL_CARDS_MAP[c.id] = c; });
+
+      /* ======================== FLUECHTIGER RAM-ZUSTAND ======================== */
+      const state = {
+        activeStep: 'video',         // 'video' | 'game'
+        videoLoaded: false,
+        watchedSeconds: 0,
+        videoConfirmed: false,
+        videoUnlocked: false,
+
+        mode: 'standard',            // 'standard' | 'profi'
+        phase: 'playing',            // 'playing' | 'error-modal' | 'confidence-review' | 'review-success'
+        attempts: 1,
+        failedAttempts: 0,
+
+        deck: [],
+        placements: {},              // slotId -> cardId | null
+        cardConfidence: {},          // cardId -> 'sure' | 'unsure' | 'clueless' | null
+        lockedSlots: {},             // slotId -> cardId
+        activeBrush: 'sure',         // 'sure' | 'unsure' | 'clueless'
+
+        soundEnabled: false,
+        teacherMode: false,
+        isAnimatingFlight: false,
+        zoomScale: 1
+      };
+
+      /* ======================== WEB AUDIO API (100 % OFFLINE, STUMM BY DEFAULT) ======================== */
+      let audioCtx = null;
+      function playTone(type) {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+
+          if (type === 'land') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(420, now);
+            osc.frequency.exponentialRampToValueAtTime(640, now + 0.08);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.12);
+          } else if (type === 'skip') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.09);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.11);
+          } else if (type === 'error') {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(290, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.18);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          } else if (type === 'win') {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + i * 0.085);
+              gain.gain.setValueAtTime(0.001, now + i * 0.085);
+              gain.gain.linearRampToValueAtTime(0.08, now + i * 0.085 + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + 0.32);
+              osc.connect(gain).connect(audioCtx.destination);
+              osc.start(now + i * 0.085);
+              osc.stop(now + i * 0.085 + 0.34);
+            });
+          }
+        } catch (_) {}
+      }
+
+      /* ======================== 60-FPS RETINA FX-ENGINE ======================== */
+      function createFxEngine(canvas) {
+        const ctx = canvas.getContext('2d');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let particles = [];
+        let rings = [];
+        let rafId = null;
+        let lastTs = 0;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+          canvas.width = Math.round(window.innerWidth * dpr);
+          canvas.height = Math.round(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        function wake() {
+          if (reduced || rafId || document.hidden) return;
+          lastTs = performance.now();
+          rafId = requestAnimationFrame(loop);
+        }
+
+        function emitTrail(x, y, color = '#3B6E9C') {
+          if (reduced) return;
+          particles.push({
+            x, y,
+            vx: (Math.random() - 0.5) * 16,
+            vy: (Math.random() - 0.5) * 16,
+            r: 2.8 + Math.random() * 2.2,
+            life: 0, maxLife: 0.28,
+            color, shape: 'dot', drag: 0.92, g: 0
+          });
+          wake();
+        }
+
+        function emitPlacementBurst(rect, branchId) {
+          if (reduced) return;
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const branchColors = {
+            geo:     ['#3B6E9C', '#4A8B94', '#6E9BB8', '#3B8263'],
+            experts: ['#C67D3B', '#C9A654', '#3B6E9C', '#7C6299'],
+            policy:  ['#3B8263', '#4A8B94', '#3B6E9C', '#C9A654']
+          };
+          const colors = branchColors[branchId] || branchColors.geo;
+          const baseR = Math.max(rect.width, rect.height) * 0.40;
+
+          rings.push({ x: cx, y: cy, r: baseR * 0.62, maxR: baseR * 1.45, life: 0, maxLife: 0.42, color: colors[0], lw: 3 });
+          rings.push({ x: cx, y: cy, r: baseR * 0.48, maxR: baseR * 1.70, life: 0, maxLife: 0.56, color: colors[1], lw: 1.5 });
+
+          for (let i = 0; i < 22; i++) {
+            const ang = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.30;
+            const spd = 105 + Math.random() * 195;
+            particles.push({
+              x: cx + Math.cos(ang) * (rect.width * 0.26),
+              y: cy + Math.sin(ang) * (rect.height * 0.24),
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 20,
+              r: 2.5 + Math.random() * 3.0,
+              life: 0,
+              maxLife: 0.46 + Math.random() * 0.24,
+              color: colors[i % colors.length],
+              shape: i % 3 === 0 ? 'diamond' : (i % 2 === 0 ? 'spark' : 'dot'),
+              drag: 0.91,
+              g: 170
+            });
+          }
+          wake();
+        }
+
+        function emitCelebration() {
+          if (reduced) return;
+          const colors = ['#3B6E9C', '#3B8263', '#C67D3B', '#7C6299', '#C9A654', '#4A8B94'];
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          const origins = [
+            { x: w * 0.25, y: h * 0.38 },
+            { x: w * 0.50, y: h * 0.30 },
+            { x: w * 0.75, y: h * 0.38 }
+          ];
+          origins.forEach(orig => {
+            for (let i = 0; i < 36; i++) {
+              const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
+              const spd = 220 + Math.random() * 360;
+              particles.push({
+                x: orig.x,
+                y: orig.y,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd - 80,
+                r: 3.5 + Math.random() * 4.5,
+                life: 0,
+                maxLife: 1.35 + Math.random() * 0.75,
+                color: colors[i % colors.length],
+                shape: i % 2 === 0 ? 'confetti' : 'diamond',
+                drag: 0.975,
+                g: 420,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 9
+              });
+            }
+          });
+          wake();
+        }
+
+        function loop(ts) {
+          if (document.hidden) {
+            rafId = null;
+            return;
+          }
+          const dt = Math.min((ts - lastTs) / 1000, 0.05);
+          lastTs = ts;
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          rings = rings.filter(rg => {
+            rg.life += dt;
+            const p = rg.life / rg.maxLife;
+            if (p >= 1) return false;
+            const ease = 1 - Math.pow(1 - p, 3);
+            ctx.save();
+            ctx.globalAlpha = (1 - p) * 0.65;
+            ctx.strokeStyle = rg.color;
+            ctx.lineWidth = rg.lw * (1 - p * 0.6);
+            ctx.beginPath();
+            ctx.arc(rg.x, rg.y, rg.r + (rg.maxR - rg.r) * ease, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+            return true;
+          });
+
+          particles = particles.filter(pt => {
+            pt.life += dt;
+            const p = pt.life / pt.maxLife;
+            if (p >= 1) return false;
+            pt.vx *= Math.pow(pt.drag, dt * 60);
+            pt.vy = pt.vy * Math.pow(pt.drag, dt * 60) + pt.g * dt;
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            if (pt.rot !== undefined) pt.rot += pt.vrot * dt;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, 1 - p * p);
+            ctx.fillStyle = pt.color;
+            ctx.strokeStyle = pt.color;
+
+            if (pt.shape === 'spark') {
+              ctx.lineWidth = 2.2;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(pt.x, pt.y);
+              ctx.lineTo(pt.x - pt.vx * 0.032, pt.y - pt.vy * 0.032);
+              ctx.stroke();
+            } else if (pt.shape === 'confetti') {
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(pt.rot || 0);
+              ctx.fillRect(-pt.r, -pt.r * 0.55, pt.r * 2, pt.r * 1.1);
+            } else if (pt.shape === 'diamond') {
+              ctx.translate(pt.x, pt.y);
+              ctx.rotate(Math.PI / 4 + p * 1.5);
+              const s = pt.r * (1 - p * 0.4);
+              ctx.fillRect(-s, -s, s * 2, s * 2);
+            } else {
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, pt.r * (1 - p * 0.45), 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+            return true;
+          });
+
+          if (particles.length || rings.length) {
+            rafId = requestAnimationFrame(loop);
+          } else {
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            rafId = null;
+          }
+        }
+
+        return { emitTrail, emitPlacementBurst, emitCelebration };
+      }
+
+      const fx = createFxEngine(document.getElementById('fx-canvas'));
+
+      /* ======================== DOM REFERENZEN ======================== */
+      const el = {
+        viewVideo: document.getElementById('view-video'),
+        viewGame: document.getElementById('view-game'),
+        stepBtnVideo: document.getElementById('step-btn-video'),
+        stepBtnGame: document.getElementById('step-btn-game'),
+        stepNum1: document.getElementById('step-num-1'),
+        stepNum2: document.getElementById('step-num-2'),
+        stepGameText: document.getElementById('step-game-text'),
+
+        modeStandard: document.getElementById('mode-standard'),
+        modeProfi: document.getElementById('mode-profi'),
+        soundToggle: document.getElementById('sound-toggle'),
+        soundIcon: document.getElementById('sound-icon'),
+        soundLabel: document.getElementById('sound-label'),
+        teacherBtn: document.getElementById('teacher-btn'),
+        teacherBtnLabel: document.getElementById('teacher-btn-label'),
+        teacherSolutionsBtn: document.getElementById('teacher-solutions-btn'),
+
+        videoShell: document.getElementById('video-shell'),
+        videoGateCover: document.getElementById('video-gate-cover'),
+        startVideoBtn: document.getElementById('start-video-btn'),
+        startVideoBtnText: document.getElementById('start-video-btn-text'),
+        videoStatusBadge: document.getElementById('video-status-badge'),
+        watchTimerText: document.getElementById('watch-timer-text'),
+        watchProgressBar: document.getElementById('watch-progressbar'),
+        watchProgressFill: document.getElementById('watch-progress-fill'),
+        watchConfirmWrap: document.getElementById('watch-confirm-wrap'),
+        watchConfirmCheck: document.getElementById('watch-confirm-check'),
+        proceedToGameBtn: document.getElementById('proceed-to-game-btn'),
+        unlockHint: document.getElementById('unlock-hint'),
+
+        backToVideoBtn: document.getElementById('back-to-video-btn'),
+        zoomOpenBtn: document.getElementById('zoom-open-btn'),
+        boardStatusBadge: document.getElementById('board-status-badge'),
+        attemptBadge: document.getElementById('attempt-badge'),
+        mindmapWrap: document.getElementById('mindmap-canvas-wrap'),
+        mindmapSvg: document.getElementById('mindmap-svg'),
+        mindmapHub: document.getElementById('mindmap-hub'),
+
+        slotsGeo: document.getElementById('slots-geo'),
+        slotsExperts: document.getElementById('slots-experts'),
+        slotsPolicy: document.getElementById('slots-policy'),
+        countGeo: document.getElementById('count-geo'),
+        countExperts: document.getElementById('count-experts'),
+        countPolicy: document.getElementById('count-policy'),
+
+        deckPlayingView: document.getElementById('deck-playing-view'),
+        deckCounter: document.getElementById('deck-counter'),
+        profiNote: document.getElementById('profi-note'),
+        topCardMount: document.getElementById('top-card-mount'),
+        shadow1: document.getElementById('shadow-1'),
+        shadow2: document.getElementById('shadow-2'),
+        skipCardBtn: document.getElementById('skip-card-btn'),
+        checkBtn: document.getElementById('check-btn'),
+        replayBtn: document.getElementById('replay-btn'),
+        deckStatusText: document.getElementById('deck-status-text'),
+
+        confidenceDock: document.getElementById('confidence-dock'),
+        reviewCounter: document.getElementById('review-counter'),
+        reviewStatusText: document.getElementById('review-status-text'),
+        startNextAttemptBtn: document.getElementById('start-next-attempt-btn'),
+
+        merksatzCard: document.getElementById('merksatz-card'),
+        merksatzToggle: document.getElementById('merksatz-toggle'),
+        merksatzBody: document.getElementById('merksatz-body'),
+        merksatzChevron: document.getElementById('merksatz-chevron'),
+
+        errorModal: document.getElementById('error-modal'),
+        errorCountBadge: document.getElementById('error-count-badge'),
+        newlyLockedWrap: document.getElementById('newly-locked-wrap'),
+        newlyLockedPill: document.getElementById('newly-locked-pill'),
+        errorModalText: document.getElementById('error-modal-text'),
+        goConfidenceBtn: document.getElementById('go-confidence-btn'),
+        peekWrongBtn: document.getElementById('peek-wrong-btn'),
+
+        successModal: document.getElementById('success-modal'),
+        successAttemptPill: document.getElementById('success-attempt-pill'),
+        viewSelectionBtn: document.getElementById('view-selection-btn'),
+        successReplayBtn: document.getElementById('success-replay-btn'),
+
+        glossaryModal: document.getElementById('glossary-modal'),
+        glossaryTitle: document.getElementById('glossary-modal-title'),
+        glossaryDesc: document.getElementById('glossary-modal-desc'),
+        glossaryExampleBox: document.getElementById('glossary-example-box'),
+        glossaryExample: document.getElementById('glossary-modal-example'),
+
+        teacherCodeModal: document.getElementById('teacher-code-modal'),
+        teacherCodeInput: document.getElementById('teacher-code-input'),
+        teacherCodeError: document.getElementById('teacher-code-error'),
+        teacherCodeSubmit: document.getElementById('teacher-code-submit'),
+
+        teacherSolutionModal: document.getElementById('teacher-solution-modal'),
+        teacherAutofillBtn: document.getElementById('teacher-autofill-btn'),
+        teacherExitBtn: document.getElementById('teacher-exit-btn'),
+
+        zoomModal: document.getElementById('zoom-modal'),
+        zoomCanvasInner: document.getElementById('zoom-canvas-inner'),
+        measurer: document.getElementById('slot-measurer')
+      };
+
+      /* ======================== HILFSFUNKTIONEN ======================== */
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${m}:${String(s).padStart(2, '0')}`;
+      }
+
+      function getConfidenceLabel(level) {
+        if (level === 'sure') return 'bin sicher';
+        if (level === 'unsure') return 'bin unsicher';
+        if (level === 'clueless') return 'keine Ahnung';
+        return '';
+      }
+
+      function isSlotCorrect(slotId, cardId) {
+        if (!cardId) return false;
+        const slot = SLOTS.find(s => s.id === slotId);
+        const card = ALL_CARDS_MAP[cardId];
+        if (!slot || !card) return false;
+        return card.category === slot.branchId;
+      }
+
+      function openModal(modalEl) {
+        modalEl.classList.add('is-open');
+      }
+
+      function closeModal(modalEl) {
+        modalEl.classList.remove('is-open');
+      }
+
+      /* ======================== SCHRITT 1: VIDEO-GATE LOGIK ======================== */
+      let watchInterval = null;
+
+      function loadYouTubeVideo() {
+        if (state.videoLoaded) return;
+        state.videoLoaded = true;
+        const iframe = document.createElement('iframe');
+        iframe.width = '560';
+        iframe.height = '315';
+        iframe.src = YOUTUBE_EMBED_URL;
+        iframe.title = 'YouTube video player';
+        iframe.setAttribute('frameborder', '0');
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.setAttribute('allowfullscreen', '');
+        el.videoGateCover.remove();
+        el.videoShell.appendChild(iframe);
+        el.videoStatusBadge.textContent = 'Status: Video geladen – schau es dir aufmerksam an';
+        startWatchTimer();
+        updateVideoGateUI();
+      }
+
+      function startWatchTimer() {
+        if (watchInterval) return;
+        watchInterval = window.setInterval(() => {
+          if (!state.videoLoaded || state.activeStep !== 'video' || document.hidden) return;
+          if (state.watchedSeconds < REQUIRED_WATCH_SECONDS) {
+            state.watchedSeconds++;
+            updateVideoGateUI();
+          }
+        }, 1000);
+      }
+
+      function updateVideoGateUI() {
+        const pct = Math.min(100, Math.round((state.watchedSeconds / REQUIRED_WATCH_SECONDS) * 100));
+        el.watchProgressFill.style.width = `${state.teacherMode ? 100 : pct}%`;
+        el.watchProgressBar.setAttribute('aria-valuenow', String(state.teacherMode ? 100 : pct));
+
+        if (state.teacherMode) {
+          el.watchTimerText.textContent = 'Lehrkraft-Direktzugang aktiv';
+        } else {
+          el.watchTimerText.textContent = `${formatTime(state.watchedSeconds)} / ${formatTime(REQUIRED_WATCH_SECONDS)} Min`;
+        }
+
+        const timeReady = state.watchedSeconds >= REQUIRED_WATCH_SECONDS || state.teacherMode;
+        el.watchConfirmCheck.disabled = !timeReady;
+        el.watchConfirmWrap.classList.toggle('is-disabled', !timeReady);
+
+        const canUnlock = state.teacherMode || (timeReady && state.videoConfirmed);
+        state.videoUnlocked = canUnlock;
+        el.proceedToGameBtn.disabled = !canUnlock;
+
+        if (state.teacherMode) {
+          el.unlockHint.textContent = 'Lehrkraft-Modus aktiv: Du kannst jederzeit direkt ins Sortierspiel wechseln.';
+        } else if (!state.videoLoaded) {
+          el.unlockHint.textContent = 'Starte links das Video. Die Zeit läuft nur weiter, solange dieses Fenster geöffnet ist.';
+        } else if (!timeReady) {
+          const rest = REQUIRED_WATCH_SECONDS - state.watchedSeconds;
+          el.unlockHint.textContent = `Noch ${formatTime(rest)} Min aktive Anschauzeit bis zur Freigabe des Sortierspiels.`;
+        } else if (!state.videoConfirmed) {
+          el.unlockHint.textContent = 'Super! Setze jetzt das Häkchen oben und starte das Sortierspiel.';
+        } else {
+          el.unlockHint.textContent = 'Alles bereit! Starte jetzt das Mind-Map-Sortierspiel.';
+        }
+
+        updateStepperUI();
+      }
+
+      function updateStepperUI() {
+        const unlocked = state.videoUnlocked || state.teacherMode;
+        el.stepBtnGame.disabled = !unlocked;
+        el.stepGameText.textContent = unlocked ? 'Mind-Map sortieren' : 'Mind-Map sortieren (gesperrt)';
+
+        if (state.activeStep === 'video') {
+          el.stepBtnVideo.classList.add('is-current');
+          el.stepBtnVideo.classList.remove('is-done');
+          el.stepNum1.textContent = '1';
+          el.stepBtnGame.classList.remove('is-current', 'is-done');
+          el.stepNum2.textContent = '2';
+        } else {
+          el.stepBtnVideo.classList.remove('is-current');
+          el.stepBtnVideo.classList.add('is-done');
+          el.stepNum1.textContent = '✓';
+          el.stepBtnGame.classList.add('is-current');
+          el.stepBtnGame.classList.toggle('is-done', state.phase === 'review-success');
+          el.stepNum2.textContent = state.phase === 'review-success' ? '✓' : '2';
+        }
+      }
+
+      function switchStep(step) {
+        if (step === 'game' && !state.videoUnlocked && !state.teacherMode) return;
+        state.activeStep = step;
+        el.viewVideo.classList.toggle('is-visible', step === 'video');
+        el.viewGame.classList.toggle('is-visible', step === 'game');
+        updateStepperUI();
+        if (step === 'game') {
+          requestAnimationFrame(() => {
+            normalizeSlotSizes();
+            drawMindmapConnectors();
+          });
+        }
+      }
+
+      /* ======================== SCHRITT 2: SPIEL-INITIALISIERUNG ======================== */
+      function initGame(resetAll = true) {
+        if (resetAll) {
+          state.phase = 'playing';
+          state.attempts = 1;
+          state.failedAttempts = 0;
+          state.cardConfidence = {};
+          state.lockedSlots = {};
+          state.placements = {};
+          SLOTS.forEach(s => { state.placements[s.id] = null; });
+          const cards = state.mode === 'profi'
+            ? [...BASE_CARDS, ...DISTRACTOR_CARDS]
+            : [...BASE_CARDS];
+          state.deck = shuffle(cards.map(c => c.id));
+          el.merksatzCard.classList.remove('is-visible');
+        }
+        renderGame();
+        requestAnimationFrame(() => {
+          normalizeSlotSizes();
+          drawMindmapConnectors();
+        });
+      }
+
+      /* ======================== EXAKT GLEICH GROSSE ZIELFELDER ======================== */
+      function normalizeSlotSizes() {
+        const sampleSlot = document.querySelector('.drop-slot');
+        if (!sampleSlot) return;
+        const slotWidth = sampleSlot.getBoundingClientRect().width;
+        if (slotWidth < 80) return;
+
+        el.measurer.style.width = `${Math.floor(slotWidth)}px`;
+        let maxH = 72;
+        const cardsToMeasure = [...BASE_CARDS, ...DISTRACTOR_CARDS];
+
+        cardsToMeasure.forEach(card => {
+          el.measurer.innerHTML = `
+            <div style="padding:10px 12px;border:2px solid transparent;text-align:center;">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                <div style="font-size:13.5px;font-weight:600;line-height:1.3;">${card.html}</div>
+                <span style="font-size:10.5px;font-weight:700;padding:2px 8px;line-height:1.2;">bin unsicher</span>
+              </div>
+            </div>`;
+          const h = Math.ceil(el.measurer.getBoundingClientRect().height);
+          if (h > maxH) maxH = h;
+        });
+
+        el.measurer.innerHTML = '';
+        document.documentElement.style.setProperty('--slot-h', `${Math.max(maxH + 6, 74)}px`);
+      }
+
+      /* ======================== SVG MIND-MAP PFEILE ======================== */
+      function drawMindmapConnectors() {
+        const wrap = el.mindmapWrap;
+        const svg = el.mindmapSvg;
+        if (!wrap || !svg) return;
+        const wrapRect = wrap.getBoundingClientRect();
+        if (wrapRect.width === 0 || window.innerWidth <= 960) {
+          svg.innerHTML = '';
+          return;
+        }
+
+        const hubRect = el.mindmapHub.getBoundingClientRect();
+        const hubCx = hubRect.left + hubRect.width / 2 - wrapRect.left;
+        const hubBottom = hubRect.bottom - wrapRect.top;
+
+        svg.setAttribute('viewBox', `0 0 ${wrapRect.width} ${wrapRect.height}`);
+        let markup = `
+          <defs>
+            <marker id="mm-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="rgba(198, 125, 59, 0.72)"></path>
+            </marker>
+          </defs>`;
+
+        BRANCHES.forEach(branch => {
+          const head = document.getElementById(`branch-head-${branch.id}`);
+          if (!head) return;
+          const r = head.getBoundingClientRect();
+          const tx = r.left + r.width / 2 - wrapRect.left;
+          const ty = r.top - wrapRect.top - 4;
+          const midY = hubBottom + (ty - hubBottom) * 0.52;
+          const d = `M ${hubCx.toFixed(1)} ${hubBottom.toFixed(1)} C ${hubCx.toFixed(1)} ${midY.toFixed(1)}, ${tx.toFixed(1)} ${midY.toFixed(1)}, ${tx.toFixed(1)} ${ty.toFixed(1)}`;
+          markup += `<path class="connector-path" d="${d}" marker-end="url(#mm-arrow)"></path>`;
+          markup += `<path class="connector-pulse" id="pulse-${branch.id}" d="${d}" style="stroke:${branch.color};"></path>`;
+        });
+
+        svg.innerHTML = markup;
+      }
+
+      function fireBranchEnergy(branchId) {
+        const pulse = document.getElementById(`pulse-${branchId}`);
+        if (pulse && typeof pulse.getTotalLength === 'function') {
+          const len = Math.ceil(pulse.getTotalLength());
+          pulse.style.setProperty('--path-len', len);
+          pulse.style.strokeDasharray = `${len}`;
+          pulse.classList.remove('is-firing');
+          void pulse.offsetWidth;
+          pulse.classList.add('is-firing');
+        }
+        el.mindmapHub.classList.remove('hub-pulse');
+        void el.mindmapHub.offsetWidth;
+        el.mindmapHub.classList.add('hub-pulse');
+      }
+
+      /* ======================== RENDERING ======================== */
+      function renderGame(justLandedSlotId = null, animateDeckReveal = false) {
+        const containerByBranch = {
+          geo: el.slotsGeo,
+          experts: el.slotsExperts,
+          policy: el.slotsPolicy
+        };
+
+        BRANCHES.forEach(b => { containerByBranch[b.id].innerHTML = ''; });
+
+        let filledCount = 0;
+        const counts = { geo: 0, experts: 0, policy: 0 };
+
+        SLOTS.forEach(slot => {
+          const cardId = state.placements[slot.id];
+          const isLocked = Boolean(state.lockedSlots[slot.id]);
+          const card = cardId ? ALL_CARDS_MAP[cardId] : null;
+          if (card) {
+            filledCount++;
+            counts[slot.branchId]++;
+          }
+
+          const slotEl = document.createElement('div');
+          slotEl.className = 'drop-slot';
+          slotEl.dataset.slotId = slot.id;
+          slotEl.dataset.branchId = slot.branchId;
+
+          if (!card) {
+            slotEl.classList.add('is-empty');
+            slotEl.innerHTML = `<span class="slot-placeholder">+ Feld ${slot.index}</span>`;
+          } else {
+            slotEl.classList.add('is-filled');
+            const conf = state.cardConfidence[card.id];
+
+            if (state.phase === 'review-success') {
+              slotEl.classList.add('is-solved-view');
+            } else if (isLocked) {
+              slotEl.classList.add('is-locked');
+            } else if (conf) {
+              slotEl.classList.add(`conf-${conf}`);
+            }
+
+            if (state.phase === 'confidence-review' && !isLocked) {
+              slotEl.classList.add(conf ? 'review-rated' : 'review-unrated');
+            }
+
+            if (justLandedSlotId === slot.id) {
+              slotEl.classList.add('just-landed');
+            }
+
+            let badgeHtml = '';
+            if (state.phase === 'review-success') {
+              badgeHtml = `<span class="conf-badge" style="background:var(--ios-green);color:#fff;">✓ Richtig</span>`;
+            } else if (isLocked) {
+              badgeHtml = `<span class="conf-badge">✓ Fixiert</span>`;
+            } else if (conf) {
+              badgeHtml = `<span class="conf-badge">${getConfidenceLabel(conf)}</span>`;
+            } else if (state.phase === 'confidence-review') {
+              badgeHtml = `<span class="conf-badge" style="background:var(--ios-blue-tint);color:var(--ios-blue-text);">Antippen zum Bewerten</span>`;
+            }
+
+            slotEl.innerHTML = `
+              <div class="slot-card-inner">
+                <div class="slot-card-text">${card.html}</div>
+                ${badgeHtml}
+              </div>`;
+          }
+
+          bindSlotInteractions(slotEl, slot);
+          containerByBranch[slot.branchId].appendChild(slotEl);
+        });
+
+        el.countGeo.textContent = `${counts.geo} / 5`;
+        el.countExperts.textContent = `${counts.experts} / 2`;
+        el.countPolicy.textContent = `${counts.policy} / 4`;
+
+        el.boardStatusBadge.textContent = `Mind-Map · ${filledCount} / ${SLOTS.length} Felder belegt`;
+        el.attemptBadge.textContent = `Versuch ${state.attempts}`;
+
+        renderDeckOrReviewDock(filledCount, animateDeckReveal);
+        updateStepperUI();
+      }
+
+      function renderDeckOrReviewDock(filledCount, animateDeckReveal) {
+        const isReview = state.phase === 'confidence-review';
+        el.deckPlayingView.style.display = isReview ? 'none' : 'block';
+        el.confidenceDock.classList.toggle('is-visible', isReview);
+
+        if (isReview) {
+          const openSlots = SLOTS.filter(s => !state.lockedSlots[s.id]);
+          const unratedCount = openSlots.filter(s => !state.cardConfidence[state.placements[s.id]]).length;
+          el.reviewCounter.textContent = unratedCount === 0 ? 'Alle bewertet' : `${unratedCount} offen`;
+          el.startNextAttemptBtn.disabled = unratedCount > 0;
+          el.reviewStatusText.textContent = unratedCount === 0
+            ? 'Alle offenen Karten eingeschätzt – starte jetzt deinen nächsten Versuch.'
+            : `Noch ${unratedCount} ${unratedCount === 1 ? 'Karte' : 'Karten'} direkt in der Mind-Map antippen.`;
+          return;
+        }
+
+        el.profiNote.classList.toggle('is-visible', state.mode === 'profi');
+
+        const remaining = state.deck.length;
+        el.deckCounter.textContent = `${remaining} ${remaining === 1 ? 'Karte' : 'Karten'}`;
+        el.shadow1.style.opacity = remaining >= 2 ? '0.9' : '0';
+        el.shadow2.style.opacity = remaining >= 3 ? '0.72' : '0';
+
+        el.topCardMount.innerHTML = '';
+
+        if (state.phase === 'review-success') {
+          el.topCardMount.innerHTML = `<div class="deck-empty-state">✓ Mind-Map vollständig &amp; fehlerfrei gelöst!</div>`;
+          el.skipCardBtn.style.display = 'none';
+          el.checkBtn.style.display = 'none';
+          el.replayBtn.style.display = 'inline-flex';
+          el.deckStatusText.textContent = `Gelöst im ${state.attempts}. Versuch`;
+          return;
+        }
+
+        el.skipCardBtn.style.display = 'inline-flex';
+        el.checkBtn.style.display = 'inline-flex';
+        el.replayBtn.style.display = 'none';
+
+        if (remaining > 0) {
+          const topCard = ALL_CARDS_MAP[state.deck[0]];
+          const conf = state.cardConfidence[topCard.id];
+          const cardEl = document.createElement('div');
+          cardEl.className = 'top-card';
+          if (conf) cardEl.classList.add(`conf-${conf}`);
+          if (animateDeckReveal) cardEl.classList.add('deck-reveal');
+          cardEl.id = 'active-top-card';
+
+          const badge = conf ? `<span class="conf-badge">${getConfidenceLabel(conf)}</span>` : '';
+          cardEl.innerHTML = `
+            <div class="top-card-text">${topCard.html}</div>
+            ${badge}
+            <div class="top-card-tip">Ziehen oder freies Feld antippen</div>`;
+
+          bindTopCardDrag(cardEl, topCard.id);
+          el.topCardMount.appendChild(cardEl);
+        } else {
+          el.topCardMount.innerHTML = `<div class="deck-empty-state">Alle Karten verteilt – jetzt überprüfen!</div>`;
+        }
+
+        const freeSlots = SLOTS.length - filledCount;
+        el.skipCardBtn.disabled = remaining <= 1;
+        const canCheck = freeSlots === 0 && (state.mode === 'profi' || remaining === 0);
+        el.checkBtn.disabled = !canCheck;
+        el.checkBtn.setAttribute('aria-disabled', String(!canCheck));
+        el.checkBtn.textContent = canCheck ? 'Jetzt überprüfen' : 'Überprüfen';
+
+        if (freeSlots > 0) {
+          el.deckStatusText.textContent = `Noch ${freeSlots} ${freeSlots === 1 ? 'freies Feld' : 'freie Felder'}`;
+        } else if (state.mode === 'profi' && remaining > 0) {
+          el.deckStatusText.textContent = `Alle Felder belegt (${remaining} Ablenker auf dem Stapel)`;
+        } else {
+          el.deckStatusText.textContent = 'Alle Felder belegt – bereit zum Überprüfen!';
+        }
+      }
+
+      /* ======================== INTERAKTIONEN: DRAG, PARABEL-FLUG, REVIEW ======================== */
+      function bindSlotInteractions(slotEl, slot) {
+        // 1) Selbsteinschaetzungs-Modus: direkt in der Grafik antippen
+        if (state.phase === 'confidence-review') {
+          if (state.lockedSlots[slot.id]) return;
+          slotEl.addEventListener('click', (e) => {
+            if (e.target.closest('.glossary-term')) return;
+            const cardId = state.placements[slot.id];
+            if (!cardId) return;
+            const cur = state.cardConfidence[cardId];
+            if (cur === state.activeBrush) {
+              const order = ['sure', 'unsure', 'clueless'];
+              state.cardConfidence[cardId] = order[(order.indexOf(cur) + 1) % order.length];
+            } else {
+              state.cardConfidence[cardId] = state.activeBrush;
+            }
+            playTone('land');
+            renderGame();
+            const updatedSlot = document.querySelector(`.drop-slot[data-slot-id="${slot.id}"]`);
+            if (updatedSlot) updatedSlot.classList.add('review-pop');
+          });
+          return;
+        }
+
+        if (state.phase !== 'playing' || state.lockedSlots[slot.id]) return;
+
+        // 2) Leeres Feld antippen -> Parabel-Bogenflug der obersten Karte
+        if (!state.placements[slot.id]) {
+          slotEl.addEventListener('click', () => {
+            if (state.isAnimatingFlight || state.deck.length === 0) return;
+            placeTopCardWithArc(slot.id);
+          });
+          return;
+        }
+
+        // 3) Belegtes (nicht fixiertes) Feld: Antippen -> zurueck auf Stapel, Ziehen -> Umsetzen
+        let startX = 0, startY = 0, dragging = false, ghost = null, hoveredSlot = null, lastX = 0;
+        let startedOnGlossary = null;
+
+        slotEl.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          if (state.isAnimatingFlight || state.phase !== 'playing' || state.lockedSlots[slot.id]) return;
+          startedOnGlossary = e.target.closest('.glossary-term');
+          startX = lastX = e.clientX;
+          startY = e.clientY;
+          dragging = false;
+          slotEl.setPointerCapture(e.pointerId);
+        });
+
+        slotEl.addEventListener('pointermove', (e) => {
+          if (!slotEl.hasPointerCapture(e.pointerId)) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (!dragging && Math.hypot(dx, dy) >= 6) {
+            dragging = true;
+            startedOnGlossary = null;
+            const cardId = state.placements[slot.id];
+            ghost = createFloatingGhost(cardId, slotEl.getBoundingClientRect());
+            slotEl.style.opacity = '0.32';
+          }
+          if (dragging && ghost) {
+            const vx = e.clientX - lastX;
+            lastX = e.clientX;
+            moveFloatingGhost(ghost, e.clientX, e.clientY, vx);
+            hoveredSlot = updateMagnetHover(e.clientX, e.clientY, slot.id);
+          }
+        });
+
+        slotEl.addEventListener('pointerup', (e) => {
+          if (!slotEl.hasPointerCapture(e.pointerId)) return;
+          slotEl.releasePointerCapture(e.pointerId);
+
+          if (!dragging) {
+            if (startedOnGlossary) {
+              openGlossary(startedOnGlossary.dataset.term);
+              return;
+            }
+            // Antippen: Karte zurueck oben auf den Stapel legen
+            const cardId = state.placements[slot.id];
+            if (cardId) {
+              state.placements[slot.id] = null;
+              state.deck.unshift(cardId);
+              playTone('skip');
+              renderGame(null, true);
+            }
+            return;
+          }
+
+          cleanupDragVisuals(ghost, slotEl);
+          const sourceCardId = state.placements[slot.id];
+          if (hoveredSlot && hoveredSlot.dataset.slotId !== slot.id && !state.lockedSlots[hoveredSlot.dataset.slotId]) {
+            const targetId = hoveredSlot.dataset.slotId;
+            const targetCardId = state.placements[targetId];
+            state.placements[targetId] = sourceCardId;
+            state.placements[slot.id] = targetCardId || null;
+            playTone('land');
+            renderGame(targetId, false);
+            const targetDom = document.querySelector(`.drop-slot[data-slot-id="${targetId}"]`);
+            if (targetDom) {
+              fx.emitPlacementBurst(targetDom.getBoundingClientRect(), targetDom.dataset.branchId);
+              fireBranchEnergy(targetDom.dataset.branchId);
+            }
+          } else {
+            renderGame();
+          }
+          dragging = false;
+          ghost = null;
+          hoveredSlot = null;
+        });
+
+        slotEl.addEventListener('pointercancel', () => {
+          cleanupDragVisuals(ghost, slotEl);
+          dragging = false;
+          ghost = null;
+          hoveredSlot = null;
+        });
+      }
+
+      function bindTopCardDrag(cardEl, cardId) {
+        let startX = 0, startY = 0, lastX = 0, dragging = false, ghost = null, hoveredSlot = null;
+        let startedOnGlossary = null;
+
+        cardEl.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          if (state.isAnimatingFlight || state.phase !== 'playing') return;
+          startedOnGlossary = e.target.closest('.glossary-term');
+          startX = lastX = e.clientX;
+          startY = e.clientY;
+          dragging = false;
+          cardEl.setPointerCapture(e.pointerId);
+        });
+
+        cardEl.addEventListener('pointermove', (e) => {
+          if (!cardEl.hasPointerCapture(e.pointerId)) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (!dragging && Math.hypot(dx, dy) >= 6) {
+            dragging = true;
+            startedOnGlossary = null;
+            ghost = createFloatingGhost(cardId, cardEl.getBoundingClientRect());
+            cardEl.style.opacity = '0.25';
+          }
+          if (dragging && ghost) {
+            const vx = e.clientX - lastX;
+            lastX = e.clientX;
+            moveFloatingGhost(ghost, e.clientX, e.clientY, vx);
+            hoveredSlot = updateMagnetHover(e.clientX, e.clientY, null);
+          }
+        });
+
+        cardEl.addEventListener('pointerup', (e) => {
+          if (!cardEl.hasPointerCapture(e.pointerId)) return;
+          cardEl.releasePointerCapture(e.pointerId);
+
+          if (!dragging) {
+            if (startedOnGlossary) {
+              openGlossary(startedOnGlossary.dataset.term);
+            }
+            return;
+          }
+
+          cleanupDragVisuals(ghost, cardEl);
+          if (hoveredSlot && !state.lockedSlots[hoveredSlot.dataset.slotId]) {
+            const targetId = hoveredSlot.dataset.slotId;
+            const prevCard = state.placements[targetId];
+            state.deck.shift();
+            state.placements[targetId] = cardId;
+            if (prevCard) state.deck.push(prevCard);
+            playTone('land');
+            renderGame(targetId, true);
+            const targetDom = document.querySelector(`.drop-slot[data-slot-id="${targetId}"]`);
+            if (targetDom) {
+              fx.emitPlacementBurst(targetDom.getBoundingClientRect(), targetDom.dataset.branchId);
+              fireBranchEnergy(targetDom.dataset.branchId);
+            }
+          } else {
+            cardEl.style.opacity = '1';
+          }
+          dragging = false;
+          ghost = null;
+          hoveredSlot = null;
+        });
+
+        cardEl.addEventListener('pointercancel', () => {
+          cleanupDragVisuals(ghost, cardEl);
+          dragging = false;
+          ghost = null;
+          hoveredSlot = null;
+        });
+      }
+
+      function createFloatingGhost(cardId, rect) {
+        const card = ALL_CARDS_MAP[cardId];
+        const conf = state.cardConfidence[cardId];
+        const ghost = document.createElement('div');
+        ghost.className = 'floating-card';
+        if (conf) ghost.classList.add(`conf-${conf}`);
+        ghost.style.width = `${Math.min(Math.max(rect.width, 210), 290)}px`;
+        ghost.style.left = '0';
+        ghost.style.top = '0';
+        ghost.innerHTML = `<div>${card.html}</div>${conf ? `<span class="conf-badge">${getConfidenceLabel(conf)}</span>` : ''}`;
+        document.body.appendChild(ghost);
+        return ghost;
+      }
+
+      function moveFloatingGhost(ghost, x, y, vx) {
+        const tilt = Math.max(-14, Math.min(14, vx * 0.72));
+        const w = ghost.offsetWidth;
+        const h = ghost.offsetHeight;
+        ghost.style.transform = `translate3d(${x - w / 2}px, ${y - h / 2}px, 0) perspective(900px) rotateY(${tilt}deg) rotateZ(${tilt * 0.3}deg) scale(1.05)`;
+        fx.emitTrail(x, y, '#3B6E9C');
+      }
+
+      function updateMagnetHover(x, y, ignoreSlotId) {
+        document.querySelectorAll('.drop-slot.is-magnet').forEach(s => s.classList.remove('is-magnet'));
+        const elems = document.elementsFromPoint(x, y);
+        const slotEl = elems.find(n => n.classList && n.classList.contains('drop-slot'));
+        if (!slotEl) return null;
+        if (slotEl.dataset.slotId === ignoreSlotId) return null;
+        if (state.lockedSlots[slotEl.dataset.slotId]) return null;
+        slotEl.classList.add('is-magnet');
+        return slotEl;
+      }
+
+      function cleanupDragVisuals(ghost, sourceEl) {
+        if (ghost && ghost.parentNode) ghost.remove();
+        if (sourceEl) sourceEl.style.opacity = '1';
+        document.querySelectorAll('.drop-slot.is-magnet').forEach(s => s.classList.remove('is-magnet'));
+      }
+
+      /* 3D-Parabel-Bogenflug beim Antippen eines freien Zielfeldes */
+      function placeTopCardWithArc(targetSlotId) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const cardId = state.deck[0];
+        const sourceEl = document.getElementById('active-top-card');
+        const targetEl = document.querySelector(`.drop-slot[data-slot-id="${targetSlotId}"]`);
+
+        if (reduced || !sourceEl || !targetEl) {
+          state.deck.shift();
+          state.placements[targetSlotId] = cardId;
+          playTone('land');
+          renderGame(targetSlotId, true);
+          return;
+        }
+
+        state.isAnimatingFlight = true;
+        const sr = sourceEl.getBoundingClientRect();
+        const tr = targetEl.getBoundingClientRect();
+        const ghost = createFloatingGhost(cardId, sr);
+        sourceEl.style.opacity = '0';
+
+        const sx = sr.left + sr.width / 2;
+        const sy = sr.top + sr.height / 2;
+        const tx = tr.left + tr.width / 2;
+        const ty = tr.top + tr.height / 2;
+        const cx = (sx + tx) / 2;
+        const cy = Math.min(sy, ty) - Math.min(82, Math.max(46, Math.hypot(tx - sx, ty - sy) * 0.16));
+
+        const duration = 330;
+        const startTs = performance.now();
+
+        function step(now) {
+          const p = Math.min(1, (now - startTs) / duration);
+          const ease = 1 - Math.pow(1 - p, 3);
+          const inv = 1 - ease;
+          const x = inv * inv * sx + 2 * inv * ease * cx + ease * ease * tx;
+          const y = inv * inv * sy + 2 * inv * ease * cy + ease * ease * ty;
+          const scale = 1 + Math.sin(p * Math.PI) * 0.12;
+          const rot = (tx >= sx ? 1 : -1) * Math.sin(p * Math.PI) * 7;
+
+          ghost.style.transform = `translate3d(${x - ghost.offsetWidth / 2}px, ${y - ghost.offsetHeight / 2}px, 0) scale(${scale}) rotate(${rot}deg)`;
+          if (p < 0.92) fx.emitTrail(x, y, '#3B6E9C');
+
+          if (p < 1) {
+            requestAnimationFrame(step);
+          } else {
+            ghost.remove();
+            state.isAnimatingFlight = false;
+            state.deck.shift();
+            state.placements[targetSlotId] = cardId;
+            playTone('land');
+            renderGame(targetSlotId, true);
+            const landed = document.querySelector(`.drop-slot[data-slot-id="${targetSlotId}"]`);
+            if (landed) {
+              fx.emitPlacementBurst(landed.getBoundingClientRect(), landed.dataset.branchId);
+              fireBranchEnergy(landed.dataset.branchId);
+            }
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      /* ======================== UEBERPRUEFUNG, FIXIERUNG & SELBSTEINSCHAETZUNG ======================== */
+      function checkSolution() {
+        let errorCount = 0;
+        const wrongSlotIds = [];
+
+        SLOTS.forEach(slot => {
+          const cardId = state.placements[slot.id];
+          if (!isSlotCorrect(slot.id, cardId)) {
+            errorCount++;
+            wrongSlotIds.push(slot.id);
+          }
+        });
+
+        // Fall A: 0 Fehler -> Jubel & Merksatz!
+        if (errorCount === 0) {
+          state.phase = 'review-success';
+          renderGame();
+          el.merksatzCard.classList.add('is-visible');
+          el.successAttemptPill.textContent = state.attempts === 1
+            ? 'Gelöst im 1. Versuch'
+            : `Stark durchgehalten – gelöst im ${state.attempts}. Versuch`;
+          playTone('win');
+          fx.emitCelebration();
+          openModal(el.successModal);
+          return;
+        }
+
+        // Fall B: >= 1 Fehler -> Fixierungs-Pruefung (gruen + richtig = dauerhaft fixiert!)
+        state.failedAttempts++;
+        let newlyLockedCount = 0;
+
+        SLOTS.forEach(slot => {
+          if (state.lockedSlots[slot.id]) return;
+          const cardId = state.placements[slot.id];
+          if (cardId && state.cardConfidence[cardId] === 'sure' && isSlotCorrect(slot.id, cardId)) {
+            state.lockedSlots[slot.id] = cardId;
+            newlyLockedCount++;
+          }
+        });
+
+        state.phase = 'error-modal';
+        renderGame();
+        playTone('error');
+
+        el.errorCountBadge.textContent = errorCount === 1 ? '1 Fehler' : `${errorCount} Fehler`;
+        if (newlyLockedCount > 0) {
+          el.newlyLockedWrap.style.display = 'block';
+          el.newlyLockedPill.textContent = newlyLockedCount === 1
+            ? '✓ 1 sichere Karte fest fixiert – bleibt dauerhaft stehen!'
+            : `✓ ${newlyLockedCount} sichere Karten fest fixiert – bleiben dauerhaft stehen!`;
+        } else {
+          el.newlyLockedWrap.style.display = 'none';
+        }
+
+        el.peekWrongBtn.style.display = state.failedAttempts >= 3 ? 'inline-flex' : 'none';
+        el.peekWrongBtn.dataset.wrongIds = JSON.stringify(wrongSlotIds);
+        openModal(el.errorModal);
+      }
+
+      function enterConfidenceReview() {
+        closeModal(el.errorModal);
+        // Setze bisherige Bewertungen fuer noch offene Karten zurueck, damit der Schueler sie bewusst neu einschaetzt
+        SLOTS.forEach(slot => {
+          if (!state.lockedSlots[slot.id]) {
+            const cardId = state.placements[slot.id];
+            if (cardId) state.cardConfidence[cardId] = null;
+          }
+        });
+        state.phase = 'confidence-review';
+        state.activeBrush = 'sure';
+        updateBrushButtons();
+        renderGame();
+      }
+
+      function startNextAttemptFromReview() {
+        const remainingCards = [];
+        SLOTS.forEach(slot => {
+          if (!state.lockedSlots[slot.id]) {
+            const cardId = state.placements[slot.id];
+            if (cardId) remainingCards.push(cardId);
+            state.placements[slot.id] = null;
+          }
+        });
+        // Auch evtl. im Profi-Modus uebrig gebliebene Stapelkarten wieder dazumischen
+        state.deck.forEach(cid => {
+          if (!remainingCards.includes(cid)) remainingCards.push(cid);
+        });
+
+        state.deck = shuffle(remainingCards);
+        state.attempts++;
+        state.phase = 'playing';
+        renderGame(null, true);
+      }
+
+      function updateBrushButtons() {
+        document.querySelectorAll('.brush-btn').forEach(btn => {
+          const active = btn.dataset.level === state.activeBrush;
+          btn.classList.toggle('is-selected', active);
+          btn.setAttribute('aria-checked', String(active));
+        });
+      }
+
+      /* ======================== FACHWORT-MODAL ======================== */
+      function openGlossary(termKey) {
+        const entry = GLOSSARY[termKey];
+        if (!entry) return;
+        el.glossaryTitle.textContent = entry.title;
+        el.glossaryDesc.textContent = entry.desc;
+        if (entry.example) {
+          el.glossaryExampleBox.style.display = 'block';
+          el.glossaryExample.textContent = entry.example;
+        } else {
+          el.glossaryExampleBox.style.display = 'none';
+        }
+        openModal(el.glossaryModal);
+      }
+
+      /* ======================== LUPE / ZOOM-ANSICHT ======================== */
+      function openZoomOverlay() {
+        state.zoomScale = 1;
+        updateZoomButtons();
+        // Baut eine kompakte, saubere Mind-Map-Ansicht des aktuellen Schuelerstandes (kein Spoiler)
+        let html = `
+          <div style="min-width:680px;padding:12px;">
+            <div style="text-align:center;margin-bottom:18px;">
+              <div style="display:inline-block;padding:14px 24px;border-radius:999px;background:#F5F2EB;border:2px solid rgba(198,125,59,0.45);font-weight:800;font-size:16px;">
+                Sichere Untertagedeponien für nachfolgende Generationen
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;">`;
+
+        BRANCHES.forEach(b => {
+          html += `<div style="background:#fff;border-radius:14px;border:1px solid rgba(31,36,43,0.12);border-top:4px solid ${b.color};padding:12px;">
+            <div style="font-weight:750;font-size:13.5px;text-align:center;margin-bottom:10px;">${b.title}</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">`;
+          SLOTS.filter(s => s.branchId === b.id).forEach(s => {
+            const cid = state.placements[s.id];
+            const card = cid ? ALL_CARDS_MAP[cid] : null;
+            html += `<div style="padding:9px 10px;border-radius:10px;border:${card ? '1.5px solid rgba(59,110,156,0.35)' : '1.5px dashed rgba(31,36,43,0.20)'};background:${state.lockedSlots[s.id] ? '#E1EFE7' : '#F9FAFB'};font-size:13px;text-align:center;font-weight:${card ? '600' : '500'};color:${card ? '#1F242B' : '#6E7580'};">
+              ${card ? card.text : `Freies Feld ${s.index}`}
+            </div>`;
+          });
+          html += `</div></div>`;
+        });
+        html += `</div></div>`;
+        el.zoomCanvasInner.innerHTML = html;
+        el.zoomCanvasInner.style.transform = 'scale(1)';
+        openModal(el.zoomModal);
+      }
+
+      function updateZoomButtons() {
+        document.querySelectorAll('[data-zoom]').forEach(btn => {
+          btn.classList.toggle('is-active', Number(btn.dataset.zoom) === state.zoomScale);
+        });
+      }
+
+      /* ======================== EVENT LISTENER ======================== */
+      el.startVideoBtn.addEventListener('click', loadYouTubeVideo);
+      el.startVideoBtnText.addEventListener('click', loadYouTubeVideo);
+
+      el.watchConfirmCheck.addEventListener('change', () => {
+        state.videoConfirmed = el.watchConfirmCheck.checked;
+        updateVideoGateUI();
+      });
+
+      el.proceedToGameBtn.addEventListener('click', () => switchStep('game'));
+      el.stepBtnVideo.addEventListener('click', () => switchStep('video'));
+      el.stepBtnGame.addEventListener('click', () => switchStep('game'));
+      el.backToVideoBtn.addEventListener('click', () => switchStep('video'));
+
+      // Standard / Profi Modus
+      function setMode(newMode) {
+        if (state.mode === newMode) return;
+        state.mode = newMode;
+        el.modeStandard.classList.toggle('is-active', newMode === 'standard');
+        el.modeStandard.setAttribute('aria-pressed', String(newMode === 'standard'));
+        el.modeProfi.classList.toggle('is-active', newMode === 'profi');
+        el.modeProfi.setAttribute('aria-pressed', String(newMode === 'profi'));
+        initGame(true);
+      }
+      el.modeStandard.addEventListener('click', () => setMode('standard'));
+      el.modeProfi.addEventListener('click', () => setMode('profi'));
+
+      // Ton-Schalter (standardmaessig aus)
+      el.soundToggle.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        el.soundToggle.classList.toggle('is-active', state.soundEnabled);
+        el.soundToggle.setAttribute('aria-pressed', String(state.soundEnabled));
+        el.soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+        el.soundLabel.textContent = state.soundEnabled ? 'Ton an' : 'Ton aus';
+        if (state.soundEnabled) playTone('land');
+      });
+
+      // Nach ganz unten legen (3D-Shuffle-Under)
+      el.skipCardBtn.addEventListener('click', () => {
+        if (state.deck.length <= 1 || state.isAnimatingFlight) return;
+        const cardEl = document.getElementById('active-top-card');
+        playTone('skip');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (cardEl && !reduced) {
+          state.isAnimatingFlight = true;
+          cardEl.classList.add('shuffle-under');
+          setTimeout(() => {
+            state.deck.push(state.deck.shift());
+            state.isAnimatingFlight = false;
+            renderGame(null, true);
+          }, 300);
+        } else {
+          state.deck.push(state.deck.shift());
+          renderGame(null, true);
+        }
+      });
+
+      el.checkBtn.addEventListener('click', checkSolution);
+      el.replayBtn.addEventListener('click', () => initGame(true));
+
+      el.goConfidenceBtn.addEventListener('click', enterConfidenceReview);
+      el.startNextAttemptBtn.addEventListener('click', startNextAttemptFromReview);
+
+      // 3-Sekunden-Blick ab dem 3. Fehlversuch
+      el.peekWrongBtn.addEventListener('click', () => {
+        const wrongIds = JSON.parse(el.peekWrongBtn.dataset.wrongIds || '[]');
+        closeModal(el.errorModal);
+        wrongIds.forEach(id => {
+          const dom = document.querySelector(`.drop-slot[data-slot-id="${id}"]`);
+          if (dom) dom.classList.add('is-wrong-flash');
+        });
+        setTimeout(() => {
+          document.querySelectorAll('.drop-slot.is-wrong-flash').forEach(d => d.classList.remove('is-wrong-flash'));
+          enterConfidenceReview();
+        }, 3000);
+      });
+
+      document.querySelectorAll('.brush-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeBrush = btn.dataset.level;
+          updateBrushButtons();
+        });
+      });
+
+      // Erfolgs-Modal Buttons
+      el.viewSelectionBtn.addEventListener('click', () => closeModal(el.successModal));
+      el.successReplayBtn.addEventListener('click', () => {
+        closeModal(el.successModal);
+        initGame(true);
+      });
+
+      // Merksatz auf-/zuklappen
+      el.merksatzToggle.addEventListener('click', () => {
+        const collapsed = el.merksatzBody.classList.toggle('is-collapsed');
+        el.merksatzToggle.setAttribute('aria-expanded', String(!collapsed));
+        el.merksatzChevron.textContent = collapsed ? '▸' : '▾';
+      });
+
+      // Fachwoerter im Fliesstext / Hub / Merksatz (Karten behandeln es konfliktfrei im Pointer-Handler)
+      document.addEventListener('click', (e) => {
+        const termEl = e.target.closest('.glossary-term');
+        if (!termEl) return;
+        if (termEl.closest('.top-card') || (termEl.closest('.drop-slot') && state.phase === 'playing')) return;
+        e.stopPropagation();
+        openGlossary(termEl.dataset.term);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          [el.glossaryModal, el.teacherCodeModal, el.teacherSolutionModal, el.zoomModal].forEach(closeModal);
+        }
+        if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.classList.contains('glossary-term')) {
+          e.preventDefault();
+          openGlossary(document.activeElement.dataset.term);
+        }
+      });
+
+      // Modals schliessen per X oder Backdrop-Klick
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const modal = document.getElementById(btn.dataset.closeModal);
+          if (modal) closeModal(modal);
+        });
+      });
+
+      [el.glossaryModal, el.teacherCodeModal, el.teacherSolutionModal, el.zoomModal].forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal(modal);
+        });
+      });
+
+      // Lupe / Zoom
+      el.zoomOpenBtn.addEventListener('click', openZoomOverlay);
+      document.querySelectorAll('[data-zoom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.zoomScale = Number(btn.dataset.zoom);
+          el.zoomCanvasInner.style.transform = `scale(${state.zoomScale})`;
+          updateZoomButtons();
+        });
+      });
+
+      // Lehrkraft-Modus (Mastercode 86)
+      el.teacherBtn.addEventListener('click', () => {
+        if (state.teacherMode) {
+          openModal(el.teacherSolutionModal);
+          return;
+        }
+        el.teacherCodeInput.value = '';
+        el.teacherCodeError.textContent = '';
+        openModal(el.teacherCodeModal);
+        setTimeout(() => el.teacherCodeInput.focus(), 60);
+      });
+
+      el.teacherSolutionsBtn.addEventListener('click', () => openModal(el.teacherSolutionModal));
+
+      function tryTeacherLogin() {
+        if (el.teacherCodeInput.value.trim() === '86') {
+          state.teacherMode = true;
+          closeModal(el.teacherCodeModal);
+          el.teacherBtn.classList.add('teacher-active');
+          el.teacherBtnLabel.textContent = 'Lehrkraft aktiv';
+          el.teacherSolutionsBtn.style.display = 'inline-flex';
+          updateVideoGateUI();
+          openModal(el.teacherSolutionModal);
+        } else {
+          el.teacherCodeError.textContent = 'Code nicht korrekt. Bitte erneut versuchen.';
+          el.teacherCodeInput.select();
+        }
+      }
+
+      el.teacherCodeSubmit.addEventListener('click', tryTeacherLogin);
+      el.teacherCodeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') tryTeacherLogin();
+      });
+
+      el.teacherExitBtn.addEventListener('click', () => {
+        state.teacherMode = false;
+        closeModal(el.teacherSolutionModal);
+        el.teacherBtn.classList.remove('teacher-active');
+        el.teacherBtnLabel.textContent = 'Lehrkraft';
+        el.teacherSolutionsBtn.style.display = 'none';
+        updateVideoGateUI();
+      });
+
+      el.teacherAutofillBtn.addEventListener('click', () => {
+        closeModal(el.teacherSolutionModal);
+        switchStep('game');
+        const byCat = {
+          geo: BASE_CARDS.filter(c => c.category === 'geo').map(c => c.id),
+          experts: BASE_CARDS.filter(c => c.category === 'experts').map(c => c.id),
+          policy: BASE_CARDS.filter(c => c.category === 'policy').map(c => c.id)
+        };
+        const idx = { geo: 0, experts: 0, policy: 0 };
+        SLOTS.forEach(s => {
+          state.placements[s.id] = byCat[s.branchId][idx[s.branchId]++];
+        });
+        state.deck = state.mode === 'profi' ? DISTRACTOR_CARDS.map(c => c.id) : [];
+        state.phase = 'playing';
+        renderGame();
+      });
+
+      // Responsive Resize & Layout-Stabilitaet (inkl. ResizeObserver fuer iFrames/Split-Screen)
+      let resizeTimer = null;
+      function scheduleLayoutSync() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (state.activeStep === 'game') {
+            normalizeSlotSizes();
+            drawMindmapConnectors();
+          }
+        }, 70);
+      }
+      window.addEventListener('resize', scheduleLayoutSync);
+      if (typeof ResizeObserver !== 'undefined') {
+        const boardObserver = new ResizeObserver(scheduleLayoutSync);
+        boardObserver.observe(document.getElementById('mindmap-board'));
+      }
+
+      /* ======================== START ======================== */
+      initGame(true);
+      updateVideoGateUI();
+    })();
+  </script>
+</body>
+</html>
