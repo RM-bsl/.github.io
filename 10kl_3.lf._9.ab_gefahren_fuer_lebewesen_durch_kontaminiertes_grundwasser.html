@@ -324,6 +324,236 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* ==================== LAYER 0: START & ANLEITUNG (2 GROSSE RECHTECKE) ==================== */
+    .layer0-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .layer0-rect {
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--separator);
+      box-shadow: var(--shadow-card);
+      padding: 26px 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .layer0-rect-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .layer0-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .layer0-badge.is-guide {
+      background: var(--accent-mensch-tint);
+      color: var(--accent-mensch-dark);
+    }
+
+    .layer0-badge.is-portal {
+      background: var(--accent-pflanzen-tint);
+      color: var(--accent-pflanzen-dark);
+    }
+
+    .layer0-meta-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .layer0-title {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .guide-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-grouped);
+      border: 1px solid rgba(31, 36, 43, 0.06);
+    }
+
+    .guide-emoji {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--separator);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .guide-item-text {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .guide-item-text strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .guide-privacy-note {
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: var(--status-warn-bg);
+      border: 1px solid rgba(201, 166, 84, 0.35);
+      font-size: 0.82rem;
+      color: var(--status-warn-text);
+      line-height: 1.45;
+    }
+
+    .layer0-portal-card {
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .layer0-portal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(59, 130, 99, 0.38);
+    }
+
+    .layer0-portal-card:focus-visible {
+      outline: 3px solid var(--accent-pflanzen);
+      outline-offset: 2px;
+    }
+
+    .portal-preview-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .portal-preview-tile {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--separator);
+      background: var(--bg-subtle);
+    }
+
+    .portal-preview-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .layer0-portal-card:hover .portal-preview-tile img {
+      transform: scale(1.04);
+    }
+
+    .portal-preview-caption {
+      position: absolute;
+      left: 7px;
+      bottom: 7px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .portal-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .portal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .portal-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-grouped);
+      color: var(--text-primary);
+      border: 1px solid var(--separator);
+    }
+
+    .portal-cta {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--accent-pflanzen);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.16s ease;
+    }
+
+    .layer0-portal-card:hover .portal-cta {
+      background: var(--accent-pflanzen-dark);
+    }
+
+    .layer1-back-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 14px;
+    }
+
     /* ==================== LAYER 1: ÜBERSICHT (3 RECHTECKIGE BEREICHE) ==================== */
     .hero-block {
       text-align: center;
@@ -1603,9 +1833,10 @@
         top: auto;
       }
 
+      .layer0-grid,
       .areas-grid {
         grid-template-columns: 1fr;
-        max-width: 560px;
+        max-width: 580px;
         margin: 0 auto;
       }
 
@@ -1653,7 +1884,7 @@
   <header class="ios-header">
     <div class="header-inner">
       <div class="header-row-top">
-        <button type="button" class="brand-btn" id="btnHomeBrand" aria-label="Zurück zur Übersicht (1. Layer)">
+        <button type="button" class="brand-btn" id="btnHomeBrand" aria-label="Zurück zur Anleitung (0. Layer)">
           <div class="app-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
@@ -1663,7 +1894,7 @@
           <div class="brand-meta">
             <span class="brand-kicker" id="headerKicker">10. KLASSE · LF3 · 9. AB · MVA-RÜCKSTÄNDE</span>
             <span class="brand-title">Kontaminiertes Grundwasser</span>
-            <span class="brand-sub" id="headerSub">1. Layer · Wähle frei zwischen Mensch, Tier und Pflanzen</span>
+            <span class="brand-sub" id="headerSub">0. Layer · Anleitung &amp; Einstieg</span>
           </div>
         </button>
 
@@ -1692,7 +1923,9 @@
 
       <nav class="breadcrumb-bar" aria-label="Orientierung">
         <span class="breadcrumb-label">Wegweiser:</span>
-        <button type="button" class="crumb-chip is-active" id="crumbOverview">1. Layer · Übersicht</button>
+        <button type="button" class="crumb-chip is-active" id="crumbLayer0">0. Layer · Anleitung</button>
+        <span class="crumb-sep" id="crumbSep0">›</span>
+        <button type="button" class="crumb-chip" id="crumbOverview">1. Layer · Bereiche</button>
         <span class="crumb-sep" id="crumbSep1" style="display:none;">›</span>
         <button type="button" class="crumb-chip" id="crumbArea" style="display:none;"></button>
         <span class="crumb-sep" id="crumbSep2" style="display:none;">›</span>
@@ -1704,8 +1937,108 @@
   <!-- ==================== MAIN ==================== -->
   <main class="main-container">
 
+    <!-- ===== 0. LAYER: ANLEITUNG & ZUGANG ZU LAYER 1 (2 GROSSE RECHTECKE) ===== -->
+    <section id="viewLayer0" class="view-panel is-visible" aria-label="0. Layer: Anleitung und Zugang zu Layer 1">
+      <div class="hero-block">
+        <div class="kicker-pill">0. Layer · Startpunkt</div>
+        <h1 class="hero-title">Gefahren durch kontaminiertes Grundwasser</h1>
+        <p class="hero-lead">
+          Rauchgasrückstände einer Müllverbrennungsanlage (MVA) können gefährliche Schadstoffe enthalten.
+          Lies kurz die Anleitung links und starte dann rechts in den 1. Layer.
+        </p>
+      </div>
+
+      <div class="layer0-grid">
+        <!-- Großes Rechteck 1: Anleitung mit Emojis -->
+        <article class="layer0-rect">
+          <div class="layer0-rect-head">
+            <span class="layer0-badge is-guide">📋 Anleitung</span>
+            <span class="layer0-meta-tag">4 einfache Schritte</span>
+          </div>
+          <h2 class="layer0-title">So bearbeitest du diese Lernapp</h2>
+
+          <div class="guide-list">
+            <div class="guide-item">
+              <div class="guide-emoji" aria-hidden="true">🧭</div>
+              <div class="guide-item-text">
+                <strong>1. Bereich frei wählen</strong>
+                Im 1. Layer entscheidest du selbst, ob du zuerst mit <b>Mensch</b>, <b>Tier</b> oder <b>Pflanzen</b> startest.
+              </div>
+            </div>
+
+            <div class="guide-item">
+              <div class="guide-emoji" aria-hidden="true">🎧</div>
+              <div class="guide-item-text">
+                <strong>2. Erst den Podcast anhören</strong>
+                Starte in deinem Bereich den Podcast und hör genau zu. Erst danach schaltet sich der Feedback-Chatbot frei.
+              </div>
+            </div>
+
+            <div class="guide-item">
+              <div class="guide-emoji" aria-hidden="true">💬</div>
+              <div class="guide-item-text">
+                <strong>3. Fragen A, B &amp; C mit dem Chatbot klären</strong>
+                Beantworte die drei Fragen direkt im Chat. Du bekommst sofort Rückmeldung und bei Bedarf hilfreiche Tipps.
+              </div>
+            </div>
+
+            <div class="guide-item">
+              <div class="guide-emoji" aria-hidden="true">📝</div>
+              <div class="guide-item-text">
+                <strong>4. Ergebnisse aufs Arbeitsblatt übertragen</strong>
+                Am Ende jedes Bereichs siehst du eine klare Übersicht fürs Arbeitsblatt. Bearbeite nacheinander alle drei Bereiche.
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-privacy-note">
+            🔒 <strong>Gut zu wissen:</strong> Deine Antworten bleiben nur solange im Speicher, wie diese Seite geöffnet ist – es wird nichts gespeichert.
+          </div>
+        </article>
+
+        <!-- Großes Rechteck 2: Zugang zu Layer 1 -->
+        <button type="button" class="layer0-rect layer0-portal-card" id="btnEnterLayer1">
+          <div class="layer0-rect-head">
+            <span class="layer0-badge is-portal">🚀 Zugang zu Layer 1</span>
+            <span class="layer0-meta-tag" id="layer0ProgressTag">0 / 3 Bereiche fertig</span>
+          </div>
+
+          <div class="portal-preview-strip" aria-hidden="true">
+            <div class="portal-preview-tile">
+              <img id="previewImgMensch" alt="">
+              <span class="portal-preview-caption">Mensch</span>
+            </div>
+            <div class="portal-preview-tile">
+              <img id="previewImgTier" alt="">
+              <span class="portal-preview-caption">Tier</span>
+            </div>
+            <div class="portal-preview-tile">
+              <img id="previewImgPflanzen" alt="">
+              <span class="portal-preview-caption">Pflanzen</span>
+            </div>
+          </div>
+
+          <h2 class="layer0-title">Zu den 3 Themenbereichen (Layer 1)</h2>
+          <p class="portal-desc">
+            Hier warten die drei großen Bereiche <strong>Mensch</strong>, <strong>Tier</strong> und <strong>Pflanzen</strong> mit ihren jeweiligen Podcasts und dem Feedback-Chatbot auf dich. Du bestimmst deine Reihenfolge selbst.
+          </p>
+
+          <div class="portal-chips">
+            <span class="portal-chip">🧑 1.1 Mensch</span>
+            <span class="portal-chip">🦊 1.2 Tier</span>
+            <span class="portal-chip">🌿 1.3 Pflanzen</span>
+          </div>
+
+          <div class="portal-cta" id="layer0CtaText">Weiter zu Layer 1 →</div>
+        </button>
+      </div>
+    </section>
+
     <!-- ===== 1. LAYER: AUSWAHL AUS 3 GROSSEN RECHTECKIGEN BEREICHEN ===== -->
-    <section id="viewOverview" class="view-panel is-visible" aria-label="1. Layer: Bereichsauswahl">
+    <section id="viewOverview" class="view-panel" aria-label="1. Layer: Bereichsauswahl">
+      <div class="layer1-back-row">
+        <button type="button" class="back-btn" id="btnBackLayer0">← Anleitung ansehen (0. Layer)</button>
+      </div>
       <div class="hero-block">
         <div class="kicker-pill">1. Layer · Freie Reihenfolge</div>
         <h1 class="hero-title">Gefahren durch kontaminiertes Grundwasser</h1>
@@ -2144,7 +2477,7 @@
       }
 
       const state = {
-        view: 'overview', // 'overview' | 'workspace'
+        view: 'layer0', // 'layer0' | 'overview' | 'workspace'
         activeArea: null, // 'mensch' | 'tier' | 'pflanzen'
         teacherMode: false,
         teacherBackup: null,
@@ -2495,11 +2828,19 @@
         teacherBtnLabel: document.getElementById('teacherBtnLabel'),
         btnReset: document.getElementById('btnReset'),
 
+        crumbLayer0: document.getElementById('crumbLayer0'),
+        crumbSep0: document.getElementById('crumbSep0'),
         crumbOverview: document.getElementById('crumbOverview'),
         crumbSep1: document.getElementById('crumbSep1'),
         crumbArea: document.getElementById('crumbArea'),
         crumbSep2: document.getElementById('crumbSep2'),
         crumbStep: document.getElementById('crumbStep'),
+
+        viewLayer0: document.getElementById('viewLayer0'),
+        btnEnterLayer1: document.getElementById('btnEnterLayer1'),
+        layer0ProgressTag: document.getElementById('layer0ProgressTag'),
+        layer0CtaText: document.getElementById('layer0CtaText'),
+        btnBackLayer0: document.getElementById('btnBackLayer0'),
 
         viewOverview: document.getElementById('viewOverview'),
         viewWorkspace: document.getElementById('viewWorkspace'),
@@ -2585,6 +2926,8 @@
       function renderGlobalHeaderAndOverview() {
         const doneCount = getCompletedCount();
         els.progressText.textContent = doneCount + ' / 3 fertig';
+        els.layer0ProgressTag.textContent = doneCount + ' / 3 Bereiche fertig';
+        els.layer0CtaText.textContent = doneCount > 0 ? 'Weiter in Layer 1 (' + doneCount + '/3 fertig) →' : 'Weiter zu Layer 1 →';
 
         AREA_ORDER.forEach((id) => {
           const done = isAreaComplete(id);
@@ -2626,10 +2969,23 @@
         }
 
         // Breadcrumbs & Unterzeile
-        if (state.view === 'overview') {
+        if (state.view === 'layer0') {
+          applyAccentTheme(null);
+          els.headerKicker.textContent = '10. KLASSE · LF3 · 9. AB · MVA-RÜCKSTÄNDE';
+          els.headerSub.textContent = '0. Layer · Anleitung & Einstieg';
+          els.crumbLayer0.className = 'crumb-chip is-active';
+          els.crumbSep0.style.display = 'inline';
+          els.crumbOverview.className = 'crumb-chip' + (doneCount === 3 ? ' is-done' : '');
+          els.crumbSep1.style.display = 'none';
+          els.crumbArea.style.display = 'none';
+          els.crumbSep2.style.display = 'none';
+          els.crumbStep.style.display = 'none';
+        } else if (state.view === 'overview') {
           applyAccentTheme(null);
           els.headerKicker.textContent = '10. KLASSE · LF3 · 9. AB · MVA-RÜCKSTÄNDE';
           els.headerSub.textContent = '1. Layer · Wähle frei zwischen Mensch, Tier und Pflanzen';
+          els.crumbLayer0.className = 'crumb-chip is-done';
+          els.crumbSep0.style.display = 'inline';
           els.crumbOverview.className = 'crumb-chip is-active';
           els.crumbSep1.style.display = 'none';
           els.crumbArea.style.display = 'none';
@@ -2641,6 +2997,8 @@
           applyAccentTheme(area.id);
           els.headerKicker.textContent = area.layerCode.toUpperCase() + ' · ' + area.shortName.toUpperCase();
           els.headerSub.textContent = area.title + ' · Erst Podcast, dann Chatbot-Feedback';
+          els.crumbLayer0.className = 'crumb-chip is-done';
+          els.crumbSep0.style.display = 'inline';
           els.crumbOverview.className = 'crumb-chip';
           els.crumbSep1.style.display = 'inline';
           els.crumbArea.style.display = 'inline-flex';
@@ -2662,9 +3020,20 @@
         }
       }
 
+      function showLayer0() {
+        state.view = 'layer0';
+        state.activeArea = null;
+        els.viewWorkspace.classList.remove('is-visible');
+        els.viewOverview.classList.remove('is-visible');
+        els.viewLayer0.classList.add('is-visible');
+        renderGlobalHeaderAndOverview();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
       function showOverview() {
         state.view = 'overview';
         state.activeArea = null;
+        els.viewLayer0.classList.remove('is-visible');
         els.viewWorkspace.classList.remove('is-visible');
         els.viewOverview.classList.add('is-visible');
         renderGlobalHeaderAndOverview();
@@ -2675,6 +3044,7 @@
         if (!AREAS[areaId]) return;
         state.view = 'workspace';
         state.activeArea = areaId;
+        els.viewLayer0.classList.remove('is-visible');
         els.viewOverview.classList.remove('is-visible');
         els.viewWorkspace.classList.add('is-visible');
         renderWorkspace();
@@ -3163,17 +3533,25 @@
         AREA_ORDER.forEach((id) => {
           state.areas[id] = createFreshAreaState();
         });
-        showOverview();
+        showLayer0();
       }
 
       /* ================================================================
          9. INITIALISIERUNG & EVENT-LISTENER
       ================================================================ */
       function init() {
-        // Eingebettete Base64-Bilder auf den 3 großen Karten setzen
+        // Eingebettete Base64-Bilder auf Layer 0 (Vorschau) und Layer 1 (große Karten) setzen
+        document.getElementById('previewImgMensch').src = IMAGES.mensch;
+        document.getElementById('previewImgTier').src = IMAGES.tier;
+        document.getElementById('previewImgPflanzen').src = IMAGES.pflanzen;
         document.getElementById('cardImgMensch').src = IMAGES.mensch;
         document.getElementById('cardImgTier').src = IMAGES.tier;
         document.getElementById('cardImgPflanzen').src = IMAGES.pflanzen;
+
+        // 0. Layer -> 1. Layer Zugang & Navigation
+        els.btnEnterLayer1.addEventListener('click', showOverview);
+        els.btnBackLayer0.addEventListener('click', showLayer0);
+        els.crumbLayer0.addEventListener('click', showLayer0);
 
         // 1. Layer Karten öffnen
         document.querySelectorAll('[data-open-area]').forEach((card) => {
@@ -3185,8 +3563,8 @@
           btn.addEventListener('click', () => openArea(btn.dataset.switchArea));
         });
 
-        // Navigation zurück zum 1. Layer
-        els.btnHomeBrand.addEventListener('click', showOverview);
+        // Navigation über Header & Wegweiser
+        els.btnHomeBrand.addEventListener('click', showLayer0);
         els.crumbOverview.addEventListener('click', showOverview);
         els.btnBackOverview.addEventListener('click', showOverview);
 
