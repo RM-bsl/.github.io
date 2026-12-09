@@ -95,7 +95,7 @@
       cursor: pointer;
     }
 
-    .num, .counter-pill, .timer-digits {
+    .num, .counter-pill {
       font-variant-numeric: tabular-nums;
     }
 
@@ -640,49 +640,29 @@
       gap: 12px;
     }
 
-    .progress-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ios-text-secondary);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      border-radius: var(--ios-radius-pill);
-      background: rgba(31, 36, 43, 0.09);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: var(--ios-radius-pill);
-      background: linear-gradient(90deg, var(--ios-blue), var(--ios-green));
-      transition: width 0.35s ease;
-    }
-
     .confirm-check {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 12px 13px;
+      padding: 13px 14px;
       border-radius: var(--ios-radius-md);
-      border: 1px solid var(--ios-separator-strong);
+      border: 1.5px solid var(--ios-separator-strong);
       background: #FAFBFD;
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 550;
       color: var(--ios-text-primary);
       cursor: pointer;
       user-select: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
 
-    .confirm-check.is-disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
+    .confirm-check:hover {
+      border-color: var(--ios-blue);
+    }
+
+    .confirm-check.is-checked {
+      border-color: var(--ios-green);
+      background: var(--ios-green-tint);
     }
 
     .confirm-check input {
@@ -1933,17 +1913,9 @@
           </ul>
 
           <div class="unlock-panel">
-            <div class="progress-head">
-              <span id="watch-label">Aktive Anschauzeit</span>
-              <span class="timer-digits" id="watch-timer-text">0:00 / 3:00 Min</span>
-            </div>
-            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="watch-progressbar">
-              <div class="progress-fill" id="watch-progress-fill"></div>
-            </div>
-
-            <label class="confirm-check is-disabled" id="watch-confirm-wrap">
-              <input type="checkbox" id="watch-confirm-check" disabled>
-              <span>Ich habe das Video aufmerksam angesehen und bin bereit für das Mind-Map-Sortierspiel.</span>
+            <label class="confirm-check" id="watch-confirm-wrap">
+              <input type="checkbox" id="watch-confirm-check">
+              <span>Ich bestätige, dass ich das Video aktiv angeschaut habe und bereit für das Mind-Map-Sortierspiel bin.</span>
             </label>
 
             <button type="button" id="proceed-to-game-btn" class="btn-primary btn-success" disabled>
@@ -1951,7 +1923,7 @@
             </button>
 
             <p class="unlock-hint" id="unlock-hint">
-              Starte links das Video. Die Zeit läuft nur weiter, solange dieses Fenster geöffnet ist. Lehrkräfte können das Spiel über „Lehrkraft“ direkt freischalten.
+              Bestätige oben nach dem Anschauen das Häkchen, um das Sortierspiel freizuschalten.
             </p>
           </div>
         </aside>
@@ -2195,7 +2167,7 @@
         <button type="button" class="modal-close" data-close-modal="teacher-code-modal" aria-label="Schließen">×</button>
       </div>
       <p style="margin: 0; font-size: 14px; color: var(--ios-text-secondary); text-align: left;">
-        Im Lehrkraft-Modus kannst du ohne Wartezeit direkt ins Sortierspiel wechseln und am Smartboard die Musterlösung einblenden.
+        Im Lehrkraft-Modus kannst du direkt ins Sortierspiel wechseln und am Smartboard die Musterlösung einblenden.
       </p>
       <input type="password" id="teacher-code-input" class="code-input" inputmode="numeric" autocomplete="off" placeholder="Code">
       <p class="code-error" id="teacher-code-error" role="alert"></p>
@@ -2293,7 +2265,6 @@
 
       /* ======================== DATENMODELLE (REIN IM RAM) ======================== */
       const YOUTUBE_EMBED_URL = 'https://www.youtube-nocookie.com/embed/tx2RYW-j8EA?si=UUwfB6Vj5FPG8k3-&rel=0';
-      const REQUIRED_WATCH_SECONDS = 180; // 3 Minuten aktive Sichtbarkeit vor Freigabe
 
       const GLOSSARY = {
         'Untertagedeponie': {
@@ -2379,7 +2350,6 @@
       const state = {
         activeStep: 'video',         // 'video' | 'game'
         videoLoaded: false,
-        watchedSeconds: 0,
         videoConfirmed: false,
         videoUnlocked: false,
 
@@ -2671,9 +2641,6 @@
         startVideoBtn: document.getElementById('start-video-btn'),
         startVideoBtnText: document.getElementById('start-video-btn-text'),
         videoStatusBadge: document.getElementById('video-status-badge'),
-        watchTimerText: document.getElementById('watch-timer-text'),
-        watchProgressBar: document.getElementById('watch-progressbar'),
-        watchProgressFill: document.getElementById('watch-progress-fill'),
         watchConfirmWrap: document.getElementById('watch-confirm-wrap'),
         watchConfirmCheck: document.getElementById('watch-confirm-check'),
         proceedToGameBtn: document.getElementById('proceed-to-game-btn'),
@@ -2758,12 +2725,6 @@
         return copy;
       }
 
-      function formatTime(sec) {
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        return `${m}:${String(s).padStart(2, '0')}`;
-      }
-
       function getConfidenceLabel(level) {
         if (level === 'sure') return 'bin sicher';
         if (level === 'unsure') return 'bin unsicher';
@@ -2788,8 +2749,6 @@
       }
 
       /* ======================== SCHRITT 1: VIDEO-GATE LOGIK ======================== */
-      let watchInterval = null;
-
       function loadYouTubeVideo() {
         if (state.videoLoaded) return;
         state.videoLoaded = true;
@@ -2805,51 +2764,21 @@
         el.videoGateCover.remove();
         el.videoShell.appendChild(iframe);
         el.videoStatusBadge.textContent = 'Status: Video geladen – schau es dir aufmerksam an';
-        startWatchTimer();
         updateVideoGateUI();
       }
 
-      function startWatchTimer() {
-        if (watchInterval) return;
-        watchInterval = window.setInterval(() => {
-          if (!state.videoLoaded || state.activeStep !== 'video' || document.hidden) return;
-          if (state.watchedSeconds < REQUIRED_WATCH_SECONDS) {
-            state.watchedSeconds++;
-            updateVideoGateUI();
-          }
-        }, 1000);
-      }
-
       function updateVideoGateUI() {
-        const pct = Math.min(100, Math.round((state.watchedSeconds / REQUIRED_WATCH_SECONDS) * 100));
-        el.watchProgressFill.style.width = `${state.teacherMode ? 100 : pct}%`;
-        el.watchProgressBar.setAttribute('aria-valuenow', String(state.teacherMode ? 100 : pct));
-
-        if (state.teacherMode) {
-          el.watchTimerText.textContent = 'Lehrkraft-Direktzugang aktiv';
-        } else {
-          el.watchTimerText.textContent = `${formatTime(state.watchedSeconds)} / ${formatTime(REQUIRED_WATCH_SECONDS)} Min`;
-        }
-
-        const timeReady = state.watchedSeconds >= REQUIRED_WATCH_SECONDS || state.teacherMode;
-        el.watchConfirmCheck.disabled = !timeReady;
-        el.watchConfirmWrap.classList.toggle('is-disabled', !timeReady);
-
-        const canUnlock = state.teacherMode || (timeReady && state.videoConfirmed);
+        const canUnlock = state.teacherMode || state.videoConfirmed;
         state.videoUnlocked = canUnlock;
         el.proceedToGameBtn.disabled = !canUnlock;
+        el.watchConfirmWrap.classList.toggle('is-checked', state.videoConfirmed);
 
         if (state.teacherMode) {
           el.unlockHint.textContent = 'Lehrkraft-Modus aktiv: Du kannst jederzeit direkt ins Sortierspiel wechseln.';
-        } else if (!state.videoLoaded) {
-          el.unlockHint.textContent = 'Starte links das Video. Die Zeit läuft nur weiter, solange dieses Fenster geöffnet ist.';
-        } else if (!timeReady) {
-          const rest = REQUIRED_WATCH_SECONDS - state.watchedSeconds;
-          el.unlockHint.textContent = `Noch ${formatTime(rest)} Min aktive Anschauzeit bis zur Freigabe des Sortierspiels.`;
-        } else if (!state.videoConfirmed) {
-          el.unlockHint.textContent = 'Super! Setze jetzt das Häkchen oben und starte das Sortierspiel.';
+        } else if (state.videoConfirmed) {
+          el.unlockHint.textContent = 'Bestätigt! Starte jetzt das Mind-Map-Sortierspiel.';
         } else {
-          el.unlockHint.textContent = 'Alles bereit! Starte jetzt das Mind-Map-Sortierspiel.';
+          el.unlockHint.textContent = 'Bestätige oben nach dem Anschauen das Häkchen, um das Sortierspiel freizuschalten.';
         }
 
         updateStepperUI();
